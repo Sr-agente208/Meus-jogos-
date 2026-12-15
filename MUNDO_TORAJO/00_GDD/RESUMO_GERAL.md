@@ -46,6 +46,10 @@ A narrativa começa como uma investigação de laboratório e cresce até revela
 
 Os detalhes técnicos existentes estão listados em [Sistemas](../03_SISTEMAS/README.md).
 
+## Formato visual — 2D
+
+O jogo será inteiramente 2D nos quatro capítulos: personagens, entidades, cenários, interface, efeitos e cutscenes. A exploração do protótipo usa visão top-down; enquadramentos diferentes podem aparecer em cenas 2D, sem modelos ou ambientes 3D. A direção completa está em [Diretriz visual 2D](DIRETRIZ_VISUAL_2D.md).
+
 ## Direção visual e sonora
 
 - Paleta de referência: azul, preto, roxo e tons neutros; usar cores de alerta com parcimônia.
