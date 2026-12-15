@@ -186,6 +186,7 @@ func _interact() -> void:
 	for i in range(RECORD_POSITIONS.size()):
 		if not records_found[i] and player.global_position.distance_to(RECORD_POSITIONS[i]) < 28.0:
 			records_found[i] = true
+			_save_progress()
 			status_message = "REGISTRO " + str(i + 1) + " coletado: pressione J para consultar."
 			_check_exit()
 			return
@@ -197,6 +198,7 @@ func _submit_terminal() -> void:
 	if terminal_input == "208":
 		terminal_solved = true
 		powered = true
+		_save_progress()
 		terminal_open = false
 		player.set_physics_process(true)
 		status_message = "ENERGIA RESTAURADA. MOVIMENTO DETECTADO."
@@ -209,6 +211,7 @@ func _submit_terminal() -> void:
 func _check_exit() -> void:
 	if terminal_solved and records_found[0] and records_found[1]:
 		door_open = true
+		_save_progress()
 		if is_instance_valid(door_body):
 			door_body.queue_free()
 		status_message = "OBJETIVOS concluídos. A saída foi liberada."
