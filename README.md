@@ -14,6 +14,7 @@ Projeto de terror psicológico e tecnológico, estruturado em quatro capítulos.
 Protótipo inicial em HTML, CSS e JavaScript puro; roda no navegador e não exige engine.
 
 - [GDD e visão geral](MUNDO_TORAJO/00_GDD/RESUMO_GERAL.md)
+- [Diretriz visual — jogo inteiramente em 2D](MUNDO_TORAJO/00_GDD/DIRETRIZ_VISUAL_2D.md)
 - [Mapa macro de Verade](MUNDO_TORAJO/00_GDD/MAPA_MACRO_VERADE.md)
 - [Capítulo 1 — O Primeiro Contato](MUNDO_TORAJO/01_CAPITULOS/CAPITULO_01_O_PRIMEIRO_CONTATO/PLANO_DE_PRODUCAO.md)
 - [Capítulo 2 — Ecos de Verade](MUNDO_TORAJO/01_CAPITULOS/CAPITULO_02_ECOS_DE_VERADE/PLANO_DE_PRODUCAO.md)
