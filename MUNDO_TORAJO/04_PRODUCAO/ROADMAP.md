@@ -9,7 +9,7 @@
 - [x] Definir puzzles, cutscenes, entidades e áudio em nível de design.
 - [x] Criar especificação compartilhada e plano de testes.
 - [ ] Revisar os conceitos com o usuário.
-- [ ] Confirmar engine e versão.
+- [x] Confirmar Godot 4.x como engine oficial; jogo integralmente 2D.
 
 ## Etapa 2 — Design detalhado
 - [x] Criar mapas esquemáticos e fluxo de áreas.
@@ -17,19 +17,20 @@
 - [x] Criar fichas iniciais de entidades e estados de IA.
 - [x] Planejar cutscenes com IDs e gatilhos.
 - [x] Criar matriz de áudio e assets.
-- [ ] Produzir mapas de greybox em engine.
+- [ ] Produzir e validar mapas de greybox em Godot 2D.
 - [ ] Escrever diálogos e documentos coletáveis definitivos.
 - [ ] Criar fichas visuais finais das entidades.
 
-## Etapa 3 — Protótipo técnico
-- [ ] Confirmar engine e versão.
-- [ ] Movimento e câmera do jogador.
-- [ ] Interação com objetos.
-- [ ] Inventário básico.
-- [ ] Um puzzle funcional.
-- [ ] Uma entidade em ambiente de teste.
-- [ ] Save e checkpoint.
-- [ ] HUD e configurações básicas.
+## Etapa 3 — Protótipo técnico Godot 2D
+- [x] Criar estrutura inicial do projeto Godot 4.x.
+- [x] Criar cena modular do jogador e script de movimento 2D.
+- [x] Criar primeira sala esquemática com colisões, terminal, dois registros, entidade perseguidora, integridade e saída.
+- [ ] Abrir o projeto no Godot e corrigir erros de importação/parser.
+- [ ] Testar movimento, colisões, interação, sequência do terminal e saída em execução real.
+- [ ] Separar sistemas em cenas e scripts modulares.
+- [ ] Criar inventário básico.
+- [ ] Criar HUD e configurações básicas.
+- [ ] Implementar save e checkpoint.
 
 ## Etapa 4 — Produção por capítulo
 - [ ] Capítulo 1 — O Primeiro Contato.
@@ -42,6 +43,7 @@
 - [ ] Testar progressão e checkpoints.
 - [ ] Testar acessibilidade e legibilidade.
 - [ ] Balancear áudio e efeitos visuais.
+- [ ] Validar builds exportadas para as plataformas escolhidas.
 - [ ] Corrigir bugs e softlocks.
 - [ ] Validar o final e a sequência pós-créditos.
 - [ ] Preparar build de teste.
