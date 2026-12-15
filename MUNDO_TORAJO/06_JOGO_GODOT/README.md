@@ -27,6 +27,7 @@
 - Projeto Godot 4 configurado para renderização 2D.
 - Cena principal e cena modular do jogador.
 - Movimento 2D com colisão.
+- Movimento 2D com colisão e animação procedural provisória do protagonista (oscilação leve ao andar e direção do olhar).
 - Sala inicial esquemática, terminal com sequência 208, dois registros, Vigia com patrulha/perseguição, Faísca Errante com ciclo de aviso/pulso, integridade e checkpoint local.
 - Estrutura separada para cenas e scripts.
 
