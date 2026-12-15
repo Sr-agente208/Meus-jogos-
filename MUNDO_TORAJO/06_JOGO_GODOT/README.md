@@ -17,6 +17,7 @@
 - Backspace: apagar dígito no terminal.
 - Esc: fechar o terminal.
 - R: reiniciar a demonstração.
+- B: abrir a arena de teste do chefe Protocolo de Contenção C-01.
 
 ## O que esta fundação contém
 - Projeto Godot 4 configurado para renderização 2D.
@@ -29,7 +30,7 @@
 - A arte é provisória e desenhada por código; ainda não existem sprites finais, tilesets ou animações.
 - A entidade é uma representação simples de protótipo, não a IA final do Vigia de Serviço.
 - Ainda não há áudio, salvamento persistente, menus completos, checkpoints reais, cutscenes ou suporte mobile.
-- As batalhas por turnos estão especificadas em documento, mas ainda não foram implementadas.
+- Arena inicial por turnos do Protocolo C-01 implementada como cena de teste; ainda precisa de validação no editor Godot e integração narrativa completa.
 - O projeto precisa ser aberto e testado no Godot para validar a execução na versão instalada.
 
 ## Organização planejada
@@ -45,6 +46,9 @@ Não adicionar modelos, cenários ou sistemas 3D. Toda profundidade visual será
 
 ## Controles e acessibilidade
 Consulte [CONTROLES_E_ACESSIBILIDADE.md](CONTROLES_E_ACESSIBILIDADE.md) para a especificação de teclado, touch, controle físico e opções de acessibilidade.
+
+## Artes dos capítulos
+Consulte `ARTES_DOS_CAPITULOS/` para o guia visual e os briefings dos quatro pôsteres. As imagens finais ainda precisam ser exportadas e adicionadas ao repositório.
 
 ## Combate e inimigos
 - [Catálogo de inimigos e encontros](../03_SISTEMAS/CATALOGO_DE_INIMIGOS_E_ENCONTROS.md): territórios, padrões, contrajogos e chefes de cada capítulo.
