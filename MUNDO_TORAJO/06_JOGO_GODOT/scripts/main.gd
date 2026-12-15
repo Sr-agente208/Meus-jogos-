@@ -40,8 +40,10 @@ var entity_patrol_origin := Vector2(690, 110)
 var spark_clock := 0.0
 var spark_state := 0 # 0 seguro, 1 aviso, 2 pulso ativo
 var spark_state_time := 0.0
+var journal_open := false
+var record_texts := ["REGISTRO 01 // O complexo perdeu comunicação externa após uma sequência de reinicializações não autorizadas.", "REGISTRO 02 // A equipe de contenção recebeu ordem para manter o setor isolado. A ordem foi assinada depois do incidente."]
 var status_message := "O complexo está sem energia. Encontre o terminal."
-var prompt_message := "WASD / setas: mover  |  E: interagir / checkpoint"
+var prompt_message := "WASD / setas: mover | E: interagir | J: registros | F5: salvar | F9: carregar"
 
 func _ready() -> void:
 	_create_colliders()
@@ -69,8 +71,26 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	if event.keycode == KEY_ESCAPE:
-		terminal_open = false
-		player.set_physics_process(true)
+		if terminal_open:
+			terminal_open = false
+			player.set_physics_process(true)
+		elif journal_open:
+			journal_open = false
+		return
+
+	if event.keycode == KEY_J and not terminal_open:
+		journal_open = not journal_open
+		return
+
+	if event.keycode == KEY_F5 and not terminal_open:
+		_save_progress()
+		return
+
+	if event.keycode == KEY_F9 and not terminal_open:
+		_load_progress()
+		return
+
+	if journal_open:
 		return
 
 	if event.keycode == KEY_E and not finished:
@@ -152,7 +172,8 @@ func _interact() -> void:
 	if player.global_position.distance_to(CHECKPOINT_POSITION) < 38.0:
 		checkpoint_active = true
 		checkpoint_position = CHECKPOINT_POSITION
-		status_message = "CHECKPOINT LOCAL ATIVADO."
+		_save_progress()
+		status_message = "CHECKPOINT LOCAL ATIVADO. PROGRESSO SALVO."
 		return
 
 	if not terminal_solved and player.global_position.distance_to(TERMINAL_POSITION) < 58.0:
@@ -165,7 +186,7 @@ func _interact() -> void:
 	for i in range(RECORD_POSITIONS.size()):
 		if not records_found[i] and player.global_position.distance_to(RECORD_POSITIONS[i]) < 28.0:
 			records_found[i] = true
-			status_message = "REGISTRO " + str(i + 1) + " coletado."
+			status_message = "REGISTRO " + str(i + 1) + " coletado: pressione J para consultar."
 			_check_exit()
 			return
 
@@ -191,6 +212,44 @@ func _check_exit() -> void:
 		if is_instance_valid(door_body):
 			door_body.queue_free()
 		status_message = "OBJETIVOS concluídos. A saída foi liberada."
+
+func _save_progress() -> void:
+	var data := ConfigFile.new()
+	data.set_value("progress", "player_x", player.global_position.x)
+	data.set_value("progress", "player_y", player.global_position.y)
+	data.set_value("progress", "records_found", records_found)
+	data.set_value("progress", "terminal_solved", terminal_solved)
+	data.set_value("progress", "powered", powered)
+	data.set_value("progress", "door_open", door_open)
+	data.set_value("progress", "integrity", integrity)
+	data.set_value("progress", "checkpoint_active", checkpoint_active)
+	data.set_value("progress", "checkpoint_x", checkpoint_position.x)
+	data.set_value("progress", "checkpoint_y", checkpoint_position.y)
+	var error := data.save("user://algorthomus_save.cfg")
+	status_message = "PROGRESSO SALVO." if error == OK else "ERRO AO SALVAR: " + str(error)
+
+func _load_progress() -> void:
+	var data := ConfigFile.new()
+	var error := data.load("user://algorthomus_save.cfg")
+	if error != OK:
+		status_message = "NENHUM SAVE ENCONTRADO. Ative um checkpoint ou use F5."
+		return
+	player.global_position = Vector2(data.get_value("progress", "player_x", PLAYER_START.x), data.get_value("progress", "player_y", PLAYER_START.y))
+	records_found = data.get_value("progress", "records_found", [false, false])
+	terminal_solved = data.get_value("progress", "terminal_solved", false)
+	powered = data.get_value("progress", "powered", false)
+	door_open = data.get_value("progress", "door_open", false)
+	integrity = data.get_value("progress", "integrity", 100.0)
+	checkpoint_active = data.get_value("progress", "checkpoint_active", false)
+	checkpoint_position = Vector2(data.get_value("progress", "checkpoint_x", PLAYER_START.x), data.get_value("progress", "checkpoint_y", PLAYER_START.y))
+	terminal_open = false
+	journal_open = false
+	player.set_physics_process(true)
+	if door_open and is_instance_valid(door_body):
+		door_body.queue_free()
+	elif not door_open and not is_instance_valid(door_body):
+		door_body = _add_wall(EXIT_RECT)
+	status_message = "PROGRESSO CARREGADO."
 
 func _reset_demo() -> void:
 	player.global_position = PLAYER_START
@@ -255,6 +314,15 @@ func _draw() -> void:
 	draw_string(ThemeDB.fallback_font, Vector2(24, 22), "ALGORTHOMUS.EXE  //  CAPÍTULO 01 — PROTÓTIPO GODOT 2D", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("#a98cff"))
 	draw_string(ThemeDB.fallback_font, Vector2(24, 510), "INTEGRIDADE DIGITAL: " + str(roundi(integrity)) + "%", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("#8feef2"))
 	draw_string(ThemeDB.fallback_font, Vector2(420, 510), "REGISTROS: " + str(records_found.count(true)) + " / 2", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("#8feef2"))
+
+	if journal_open:
+		draw_rect(Rect2(130, 95, 700, 350), Color("#090914", 0.97))
+		draw_rect(Rect2(130, 95, 700, 350), Color("#8feef2"), false, 2.0)
+		draw_string(ThemeDB.fallback_font, Vector2(165, 140), "ARQUIVO DE INCIDENTE // REGISTROS", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color("#8feef2"))
+		for i in range(record_texts.size()):
+			var record_status := record_texts[i] if records_found[i] else "REGISTRO " + str(i + 1) + " // DADOS CORROMPIDOS — AINDA NÃO COLETADO"
+			draw_string(ThemeDB.fallback_font, Vector2(165, 205 + i * 85), record_status, HORIZONTAL_ALIGNMENT_LEFT, 620, 15, Color.WHITE)
+		draw_string(ThemeDB.fallback_font, Vector2(165, 405), "J ou ESC: fechar arquivo", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("#b99cff"))
 
 	if terminal_open:
 		draw_rect(Rect2(250, 185, 460, 170), Color("#090914", 0.96))
