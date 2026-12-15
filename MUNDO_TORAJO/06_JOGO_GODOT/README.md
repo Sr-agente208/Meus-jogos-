@@ -1,0 +1,47 @@
+# ALGORTHOMUS.EXE — Projeto principal Godot 2D
+
+**Engine oficial:** Godot 4.x  
+**Formato:** jogo 2D integral  
+**Linguagem:** GDScript  
+**Estado:** fundação técnica inicial; não é o jogo completo.
+
+## Abrir
+1. Instale uma versão estável do Godot 4.x.
+2. Abra o Godot Project Manager.
+3. Escolha **Importar** e selecione este arquivo `project.godot`.
+4. Abra o projeto e pressione **F6** para testar a cena atual ou **F5** para executar o projeto.
+
+## Controles atuais
+- WASD ou setas: mover.
+- E: interagir com terminal e registros; confirmar a sequência do terminal.
+- Backspace: apagar dígito no terminal.
+- Esc: fechar o terminal.
+- R: reiniciar a demonstração.
+
+## O que esta fundação contém
+- Projeto Godot 4 configurado para renderização 2D.
+- Cena principal e cena modular do jogador.
+- Movimento 2D com colisão.
+- Sala inicial esquemática, terminal com sequência 208, dois registros, entidade perseguidora, integridade e saída.
+- Estrutura separada para cenas e scripts.
+
+## Limites conhecidos
+- A arte é provisória e desenhada por código; ainda não existem sprites finais, tilesets ou animações.
+- A entidade é uma representação simples de protótipo, não a IA final do Vigia de Serviço.
+- Ainda não há áudio, salvamento persistente, menus completos, checkpoints reais, cutscenes ou suporte mobile.
+- As batalhas por turnos estão especificadas em documento, mas ainda não foram implementadas.
+- O projeto precisa ser aberto e testado no Godot para validar a execução na versão instalada.
+
+## Organização planejada
+- `scenes/`: cenas principais, personagens, áreas, puzzles, interfaces e encontros.
+- `scripts/`: lógica em GDScript, separada por responsabilidade.
+- `assets/sprites/`: personagens, entidades, objetos e cenários 2D.
+- `assets/tilesets/`: tilesets e mapas 2D.
+- `assets/audio/`: música, ambientes e efeitos sonoros originais.
+- `assets/fonts/`: fontes e recursos de interface.
+- `resources/`: dados reutilizáveis, configurações e definições de entidades.
+
+Não adicionar modelos, cenários ou sistemas 3D. Toda profundidade visual será construída com composição, camadas, parallax, iluminação e efeitos 2D.
+
+## Referências de design
+Consulte os planos dos quatro capítulos em `../01_CAPITULOS/`, a [diretriz técnica Godot](../00_GDD/DIRETRIZ_TECNICA_GODOT.md) e o [sistema de batalhas por turnos](../03_SISTEMAS/SISTEMA_DE_BATALHAS_POR_TURNOS.md).
