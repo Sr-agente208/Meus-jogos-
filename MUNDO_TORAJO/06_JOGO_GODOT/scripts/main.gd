@@ -4,6 +4,8 @@ const PLAYER_START := Vector2(110, 430)
 const TERMINAL_POSITION := Vector2(310, 340)
 const RECORD_POSITIONS := [Vector2(320, 110), Vector2(510, 420)]
 const EXIT_RECT := Rect2(850, 250, 24, 100)
+const CHECKPOINT_POSITION := Vector2(110, 260)
+const SPARK_RECT := Rect2(470, 270, 220, 34)
 
 @onready var player: CharacterBody2D = $Player
 
@@ -31,9 +33,15 @@ var powered := false
 var door_open := false
 var finished := false
 var integrity := 100.0
+var checkpoint_active := false
+var checkpoint_position := PLAYER_START
 var entity_position := Vector2(690, 110)
+var entity_patrol_origin := Vector2(690, 110)
+var spark_clock := 0.0
+var spark_state := 0 # 0 seguro, 1 aviso, 2 pulso ativo
+var spark_state_time := 0.0
 var status_message := "O complexo está sem energia. Encontre o terminal."
-var prompt_message := "WASD / setas: mover  |  E: interagir"
+var prompt_message := "WASD / setas: mover  |  E: interagir / checkpoint"
 
 func _ready() -> void:
 	_create_colliders()
@@ -95,14 +103,39 @@ func _process(delta: float) -> void:
 		return
 
 	if powered:
-		var chase_direction := (player.global_position - entity_position).normalized()
-		entity_position += chase_direction * 62.0 * delta
-		if player.global_position.distance_to(entity_position) < 30.0:
-			integrity = maxf(0.0, integrity - 19.0 * delta)
+		# Vigia: patrulha em sua área e só acelera quando o jogador se aproxima.
+		var distance_to_player := player.global_position.distance_to(entity_position)
+		if distance_to_player < 250.0:
+			var chase_direction := (player.global_position - entity_position).normalized()
+			entity_position += chase_direction * 72.0 * delta
+		else:
+			var patrol_target := entity_patrol_origin + Vector2(sin(Time.get_ticks_msec() / 1300.0) * 48.0, 0.0)
+			entity_position = entity_position.move_toward(patrol_target, 24.0 * delta)
+		if distance_to_player < 30.0 and not terminal_open:
+			integrity = maxf(0.0, integrity - 14.0 * delta)
 			if integrity <= 0.0:
 				integrity = 55.0
-				player.global_position = PLAYER_START
-				status_message = "SINAL PERDIDO — retorno ao último ponto."
+				player.global_position = checkpoint_position
+				status_message = "SINAL PERDIDO — retorno ao último checkpoint."
+
+		# Faísca Errante: ameaça territorial com aviso visual antes do pulso.
+		spark_clock += delta
+		spark_state_time += delta
+		if spark_state == 0 and spark_state_time >= 2.8:
+			spark_state = 1
+			spark_state_time = 0.0
+		elif spark_state == 1 and spark_state_time >= 1.2:
+			spark_state = 2
+			spark_state_time = 0.0
+		elif spark_state == 2 and spark_state_time >= 1.0:
+			spark_state = 0
+			spark_state_time = 0.0
+		if spark_state == 2 and SPARK_RECT.grow(5.0).has_point(player.global_position):
+			integrity = maxf(0.0, integrity - 10.0 * delta)
+			if integrity <= 0.0:
+				integrity = 55.0
+				player.global_position = checkpoint_position
+				status_message = "SOBRECARGA — retorno ao último checkpoint."
 	
 	for i in range(RECORD_POSITIONS.size()):
 		if not records_found[i] and player.global_position.distance_to(RECORD_POSITIONS[i]) < 22.0:
@@ -116,6 +149,12 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _interact() -> void:
+	if player.global_position.distance_to(CHECKPOINT_POSITION) < 38.0:
+		checkpoint_active = true
+		checkpoint_position = CHECKPOINT_POSITION
+		status_message = "CHECKPOINT LOCAL ATIVADO."
+		return
+
 	if not terminal_solved and player.global_position.distance_to(TERMINAL_POSITION) < 58.0:
 		terminal_open = true
 		player.set_physics_process(false)
@@ -167,6 +206,12 @@ func _reset_demo() -> void:
 	finished = false
 	integrity = 100.0
 	entity_position = Vector2(690, 110)
+	entity_patrol_origin = entity_position
+	spark_clock = 0.0
+	spark_state = 0
+	spark_state_time = 0.0
+	checkpoint_active = false
+	checkpoint_position = PLAYER_START
 	status_message = "O complexo está sem energia. Encontre o terminal."
 	queue_redraw()
 
@@ -191,8 +236,7 @@ func _draw() -> void:
 
 	draw_rect(EXIT_RECT, Color("#65e5ed") if door_open else Color("#6b3d75"))
 
-	if powered:
-		draw_circle(entity_position, 17.0, Color("#ff557c"))
+	# Ponto de checkpoint com estado visual inequívoco.\n\tdraw_circle(CHECKPOINT_POSITION, 16.0, Color("#8feef2", 0.22))\n\tdraw_circle(CHECKPOINT_POSITION, 8.0, Color("#8feef2") if checkpoint_active else Color("#766b9c"))\n\tdraw_string(ThemeDB.fallback_font, CHECKPOINT_POSITION + Vector2(-35, 30), "CHECKPOINT", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#8feef2"))\n\n\t# Faixa da Faísca Errante: amarelo = aviso, vermelho = pulso ativo.\n\tvar spark_color := Color("#e7bd63", 0.22) if spark_state == 0 else (Color("#ffca58", 0.55) if spark_state == 1 else Color("#ff557c", 0.72))\n\tdraw_rect(SPARK_RECT, spark_color)\n\tdraw_rect(SPARK_RECT, Color("#ffca58") if spark_state == 1 else Color("#ff557c"), false, 2.0)\n\tdraw_string(ThemeDB.fallback_font, Vector2(SPARK_RECT.position.x, SPARK_RECT.position.y - 8), "FAISCA: " + ("AVISO" if spark_state == 1 else ("PULSO" if spark_state == 2 else "INATIVA")), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color.WHITE)\n\n\tif powered:\n\t\tdraw_circle(entity_position, 17.0, Color("#ff557c"))
 		draw_circle(entity_position + Vector2(-5, -3), 2.0, Color("#160b20"))
 		draw_circle(entity_position + Vector2(5, -3), 2.0, Color("#160b20"))
 
