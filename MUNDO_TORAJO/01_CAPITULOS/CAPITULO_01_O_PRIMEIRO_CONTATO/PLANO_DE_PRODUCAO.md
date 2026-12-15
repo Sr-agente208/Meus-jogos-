@@ -15,7 +15,7 @@ Ensinar exploração e interação, apresentar o Algorithomus sem explicar tudo 
 3. **Arquivo técnico:** encontrar três registros que explicam o fechamento do complexo.
 4. **Sala de energia:** puzzle de distribuição elétrica.
 5. **Laboratório de contenção:** primeira observação direta da corrupção.
-6. **Corredor de serviço:** sequência de tensão e perseguição curta, sem combate obrigatório.
+6. **Corredor de serviço:** sequência de tensão e perseguição curta contra o Vigia; o chefe ambiental já foi enfrentado no laboratório.
 7. **Elevador de carga:** cliffhanger e acesso ao subterrâneo.
 
 ## Mapa de navegação (esquemático)
@@ -112,3 +112,14 @@ O desenho representa conexões de gameplay, não escala arquitetônica. Criar ro
 - Nenhum puzzle exige adivinhação ou cor isolada como única pista.
 - A entidade é percebida antes de bloquear a rota.
 - O elevador conclui o capítulo e prepara o próximo sem revelar ZERAL.
+
+
+## Combate e inimigos — especificação adicionada
+**Identidade do capítulo:** energia, espaço apertado e segurança industrial.
+
+- **Vigia de Serviço:** inimigo comum de perseguição no Corredor de Serviço. Patrulha, detecta linha de visão e investiga ruídos. O jogador quebra a linha de visão, usa cobertura e portas corta-fogo; não existe batalha por turnos contra ele.
+- **Faísca Errante:** inimigo comum/ameaça de área na Sala de Energia e canaletas do Laboratório. Percorre cabos em pulsos; o jogador lê o aviso luminoso e desliga um circuito auxiliar ou atravessa o trecho isolado.
+- **Chefe — Protocolo de Contenção C-01:** encontro ambiental em arena lateral na Sala de Contenção. É o sistema automatizado do laboratório, não um monstro novo. Fases: selecionar válvulas pela pressão; defender-se de sobrecarga e identificar circuito; sincronizar a sequência para estabilizar a contenção.
+- **Função de design:** ensinar os quatro comandos de chefe de forma simples. O Vigia permanece separado como ameaça de exploração.
+
+Detalhes completos: [Catálogo de inimigos e encontros](../../../03_SISTEMAS/CATALOGO_DE_INIMIGOS_E_ENCONTROS.md) e [Sistema de batalhas](../../../03_SISTEMAS/SISTEMA_DE_BATALHAS_POR_TURNOS.md).
