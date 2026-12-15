@@ -88,3 +88,18 @@ Abrir: [index.html](../05_PROTOTIPO_WEB/index.html) · [CSS](../05_PROTOTIPO_WEB
 Projeto: https://github.com/Sr-agente208/Meus-jogos-
 
 Este arquivo é o índice de transferência. Em caso de conflito, decisões explícitas do responsável e documentos de decisão mais recentes prevalecem sobre ideias antigas ou sugestões ainda não aprovadas.
+
+
+## 9. Novo padrão de chefes — batalhas 2D por turnos
+Foi definido um sistema de confrontos inspirado na estrutura de RPGs portáteis clássicos: arena lateral 2D, sprites, menu de comandos e turnos. É apenas referência de formato; não copiar personagens, interface, efeitos, sons ou regras específicas de outra franquia.
+
+Comandos-base: **ANALISAR**, **AÇÃO**, **DEFENDER** e **SINCRONIZAR**. O jogador escolhe sem limite de tempo no modo padrão. Chefes anunciam ataques, têm fases com padrões aprendíveis e podem ser contidos ou estabilizados em vez de destruídos.
+
+- Capítulo 1: Vigia de Serviço continua como encontro de observação/perseguição, não chefe de batalha.
+- Capítulo 2: Repetidor — Núcleo de Transmissão.
+- Capítulo 3: Arquivista — Instância de Segurança.
+- Capítulo 4: Reflexo — Protocolo Espelho, confronto narrativo final.
+
+Documento central: [Sistema de batalhas por turnos](../03_SISTEMAS/SISTEMA_DE_BATALHAS_POR_TURNOS.md). Os planos dos capítulos 2, 3 e 4 detalham seus respectivos confrontos.
+
+**Status:** documentação de design criada e sincronizada; o sistema ainda não foi implementado no código do jogo.
