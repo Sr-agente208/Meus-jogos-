@@ -7,6 +7,8 @@ const EXIT_RECT := Rect2(850, 250, 24, 100)
 
 @onready var player: CharacterBody2D = $Player
 
+var door_body: StaticBody2D
+
 var wall_rects: Array[Rect2] = [
 	Rect2(0, 0, 960, 24),
 	Rect2(0, 516, 960, 24),
@@ -41,9 +43,9 @@ func _ready() -> void:
 func _create_colliders() -> void:
 	for rect in wall_rects:
 		_add_wall(rect)
-	_add_wall(EXIT_RECT)
+	door_body = _add_wall(EXIT_RECT)
 
-func _add_wall(rect: Rect2) -> void:
+func _add_wall(rect: Rect2) -> StaticBody2D:
 	var body := StaticBody2D.new()
 	body.position = rect.position + rect.size / 2.0
 	var collision := CollisionShape2D.new()
@@ -52,6 +54,7 @@ func _add_wall(rect: Rect2) -> void:
 	collision.shape = shape
 	body.add_child(collision)
 	add_child(body)
+	return body
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo:
@@ -139,6 +142,8 @@ func _submit_terminal() -> void:
 func _check_exit() -> void:
 	if terminal_solved and records_found.all(func(found: bool) -> bool: return found):
 		door_open = true
+		if is_instance_valid(door_body):
+			door_body.queue_free()
 		status_message = "OBJETIVOS concluídos. A saída foi liberada."
 
 func _reset_demo() -> void:
@@ -149,6 +154,8 @@ func _reset_demo() -> void:
 	terminal_open = false
 	powered = false
 	door_open = false
+	if not is_instance_valid(door_body):
+		door_body = _add_wall(EXIT_RECT)
 	finished = false
 	integrity = 100.0
 	entity_position = Vector2(690, 110)
