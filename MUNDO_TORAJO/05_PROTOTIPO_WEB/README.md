@@ -1,6 +1,9 @@
 # Protótipo Web — ALGORTHOMUS.EXE
 
-Primeiro protótipo jogável do Capítulo 1, feito com **HTML, CSS e JavaScript puro**. Não usa Godot, Unity, bibliotecas externas ou instalação.
+Primeiro protótipo jogável 2D do Capítulo 1, feito com **HTML, CSS e JavaScript puro**. A decisão oficial é manter todo o jogo em 2D nos quatro capítulos. Não usa Godot, Unity, bibliotecas externas ou instalação.
+
+## Direção 2D
+A exploração deste protótipo usa visão top-down. A versão final continuará 2D, com sprites, animações, tilesets, iluminação e efeitos também em 2D. Não haverá modelos ou cenários 3D.
 
 ## Como executar
 1. Abra `index.html` em um navegador moderno.
