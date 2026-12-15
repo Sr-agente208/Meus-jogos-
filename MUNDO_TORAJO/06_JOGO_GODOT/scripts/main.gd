@@ -6,10 +6,14 @@ const RECORD_POSITIONS := [Vector2(320, 110), Vector2(510, 420)]
 const EXIT_RECT := Rect2(850, 250, 24, 100)
 const CHECKPOINT_POSITION := Vector2(110, 260)
 const SPARK_RECT := Rect2(470, 270, 220, 34)
+const VIGIA_SCENE: PackedScene = preload("res://scenes/vigia.tscn")
+const FAISCA_SCENE: PackedScene = preload("res://scenes/faisca.tscn")
 
 @onready var player: CharacterBody2D = $Player
 
 var door_body: StaticBody2D
+var vigia_visual: Node2D
+var faisca_visual: Node2D
 
 var wall_rects: Array[Rect2] = [
 	Rect2(0, 0, 960, 24),
@@ -48,6 +52,13 @@ var prompt_message := "WASD / setas: mover | E: interagir | J: registros | F5: s
 func _ready() -> void:
 	_create_colliders()
 	player.global_position = PLAYER_START
+	vigia_visual = VIGIA_SCENE.instantiate() as Node2D
+	vigia_visual.position = entity_position
+	vigia_visual.visible = false
+	add_child(vigia_visual)
+	faisca_visual = FAISCA_SCENE.instantiate() as Node2D
+	faisca_visual.position = SPARK_RECT.position
+	add_child(faisca_visual)
 	queue_redraw()
 
 func _create_colliders() -> void:
@@ -133,6 +144,9 @@ func _process(delta: float) -> void:
 		else:
 			var patrol_target := entity_patrol_origin + Vector2(sin(Time.get_ticks_msec() / 1300.0) * 48.0, 0.0)
 			entity_position = entity_position.move_toward(patrol_target, 24.0 * delta)
+		vigia_visual.position = entity_position
+		vigia_visual.visible = true
+		vigia_visual.call("set_alert", distance_to_player < 250.0)
 		if distance_to_player < 30.0 and not terminal_open:
 			integrity = maxf(0.0, integrity - 14.0 * delta)
 			if integrity <= 0.0:
@@ -152,6 +166,7 @@ func _process(delta: float) -> void:
 		elif spark_state == 2 and spark_state_time >= 1.0:
 			spark_state = 0
 			spark_state_time = 0.0
+		faisca_visual.call("set_state", spark_state)
 		if spark_state == 2 and SPARK_RECT.grow(5.0).has_point(player.global_position):
 			integrity = maxf(0.0, integrity - 10.0 * delta)
 			if integrity <= 0.0:
@@ -305,17 +320,6 @@ func _draw() -> void:
 	draw_circle(CHECKPOINT_POSITION, 16.0, Color("#8feef2", 0.22))
 	draw_circle(CHECKPOINT_POSITION, 8.0, Color("#8feef2") if checkpoint_active else Color("#766b9c"))
 	draw_string(ThemeDB.fallback_font, CHECKPOINT_POSITION + Vector2(-35, 30), "CHECKPOINT", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#8feef2"))
-
-	# Faixa da Faísca Errante: amarelo = aviso, vermelho = pulso ativo.
-	var spark_color := Color("#e7bd63", 0.22) if spark_state == 0 else (Color("#ffca58", 0.55) if spark_state == 1 else Color("#ff557c", 0.72))
-	draw_rect(SPARK_RECT, spark_color)
-	draw_rect(SPARK_RECT, Color("#ffca58") if spark_state == 1 else Color("#ff557c"), false, 2.0)
-	draw_string(ThemeDB.fallback_font, Vector2(SPARK_RECT.position.x, SPARK_RECT.position.y - 8), "FAISCA: " + ("AVISO" if spark_state == 1 else ("PULSO" if spark_state == 2 else "INATIVA")), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color.WHITE)
-
-	if powered:
-		draw_circle(entity_position, 17.0, Color("#ff557c"))
-		draw_circle(entity_position + Vector2(-5, -3), 2.0, Color("#160b20"))
-		draw_circle(entity_position + Vector2(5, -3), 2.0, Color("#160b20"))
 
 	# HUD: cabeçalho, objetivos e integridade sempre legíveis.
 	draw_rect(Rect2(0, 0, 960, 62), Color("#080812", 0.88))
