@@ -110,6 +110,7 @@ Documento central: [Sistema de batalhas por turnos](../03_SISTEMAS/SISTEMA_DE_BA
 A decisão mais recente do responsável pelo projeto substitui a orientação antiga: **Godot 4.x é a engine oficial do jogo principal**. Todo o conteúdo jogável, incluindo exploração, puzzles, cutscenes, interfaces e batalhas por turnos, deve ser implementado em Godot e permanecer 2D.
 
 - Projeto: [06_JOGO_GODOT](../06_JOGO_GODOT/README.md)
+- Controles: [CONTROLES_E_ACESSIBILIDADE.md](../06_JOGO_GODOT/CONTROLES_E_ACESSIBILIDADE.md)
 - Diretriz técnica: [DIRETRIZ_TECNICA_GODOT.md](DIRETRIZ_TECNICA_GODOT.md)
 - Protótipo web: manter em `05_PROTOTIPO_WEB/` como referência, sem tratá-lo como versão principal.
 - Estado atual: existe uma fundação inicial de projeto, cena principal, cena do jogador e scripts básicos. Ainda precisa ser aberta e validada no editor Godot; não declarar como build testada antes disso.
