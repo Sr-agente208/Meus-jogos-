@@ -14,8 +14,8 @@ Este documento é o ponto de entrada para qualquer pessoa ou assistente que vá 
 ## 2. Decisões que não devem ser alteradas sem autorização
 1. O jogo é **100% 2D**. Não criar modelos, cenários ou fases 3D, nem converter o projeto para 3D.
 2. Personagens em sprites/rigs 2D, tilesets, planos, partículas, iluminação, sombras, parallax, interface e cutscenes 2D.
-3. **Não usar Godot.** A decisão anterior foi manter o projeto sem essa engine.
-4. O protótipo existente usa HTML, CSS e JavaScript puros, sem engine ou bibliotecas externas. É uma referência funcional inicial, não o jogo completo.
+3. **Godot 4.x é a engine oficial do jogo principal.** Todo o jogo será desenvolvido em GDScript e cenas 2D. Não usar outra engine para a implementação principal.
+4. O protótipo HTML/CSS/JS existente é legado e deve ser preservado como referência de mecânicas. A implementação principal está em `06_JOGO_GODOT/`.
 5. Não transformar ZERAL no antagonista principal deste primeiro jogo. ZERAL está reservado para a sequência e deve aparecer apenas como mistério/gancho pós-créditos.
 6. Não apagar nem reescrever lore, capítulos ou sistemas sem comparar com os documentos de referência e registrar a mudança.
 7. Não afirmar que algo está implementado, testado ou jogável sem verificar o código/build correspondente.
@@ -51,7 +51,8 @@ Referências: [Sistemas técnicos](../03_SISTEMAS/README.md) · [Especificação
 ### Já existe no repositório
 - Documentação de pré-produção e planos dos quatro capítulos.
 - Diretriz visual 2D, mapa macro, lore, especificações, roadmap e plano de testes.
-- Protótipo web inicial em 05_PROTOTIPO_WEB/, com HTML/CSS/JavaScript.
+- Fundação inicial do projeto Godot 4.x em `06_JOGO_GODOT/`, com `project.godot`, cenas 2D e scripts GDScript.
+- Protótipo web anterior em `05_PROTOTIPO_WEB/`, preservado como referência legada.
 - O protótipo inclui movimento por teclado, colisões, terminal com código 208, dois registros coletáveis, perseguição de entidade, medidor de integridade, porta final e tela de conclusão.
 - Novos documentos de produção: plano de implementação, especificação de controles mobile e roteiro da cutscene de abertura. São planos, não recursos implementados.
 
@@ -62,16 +63,16 @@ Referências: [Sistemas técnicos](../03_SISTEMAS/README.md) · [Especificação
 - É uma prova de conceito do primeiro capítulo, não os quatro capítulos completos.
 - Testar no navegador real antes de declarar qualquer correção ou recurso como validado.
 
-Abrir: [index.html](../05_PROTOTIPO_WEB/index.html) · [CSS](../05_PROTOTIPO_WEB/style.css) · [JavaScript](../05_PROTOTIPO_WEB/game.js) · [Instruções e planejamento](../05_PROTOTIPO_WEB/README.md)
+Abrir o projeto principal: [README Godot](../06_JOGO_GODOT/README.md) · [project.godot](../06_JOGO_GODOT/project.godot) · [Cena principal](../06_JOGO_GODOT/scenes/main.tscn) · [Script principal](../06_JOGO_GODOT/scripts/main.gd). Referência legada: [protótipo web](../05_PROTOTIPO_WEB/README.md).
 
 ## 6. Ordem recomendada para continuar
 1. Ler este pacote, o GDD, a diretriz 2D e os quatro planos de capítulo.
-2. Inspecionar o protótipo atual antes de modificar sua arquitetura.
+2. Abrir e validar `06_JOGO_GODOT/` no Godot 4.x antes de ampliar o projeto.
 3. Listar o que está implementado, parcialmente implementado e apenas planejado.
-4. Corrigir bugs e estabilizar o ciclo principal do Capítulo 1.
-5. Evoluir a apresentação com sprites, tilesets, animações e efeitos 2D consistentes.
-6. Implementar áudio original, controles para teclado e telas menores, checkpoints e salvamento, com testes.
-7. Expandir os capítulos mantendo continuidade de puzzles, entidades, pistas e evolução narrativa.
+4. Estabilizar o ciclo principal do Capítulo 1 em GDScript e cenas 2D.
+5. Substituir formas provisórias por sprites, tilesets, animações e efeitos 2D consistentes.
+6. Implementar áudio original, controles touch, checkpoints e salvamento, com testes.
+7. Migrar e expandir os capítulos mantendo continuidade de puzzles, entidades, pistas e evolução narrativa.
 8. Atualizar os READMEs e este documento sempre que uma decisão estrutural mudar.
 
 ## 7. Regras de colaboração e entrega
@@ -103,3 +104,12 @@ Comandos-base: **ANALISAR**, **AÇÃO**, **DEFENDER** e **SINCRONIZAR**. O jogad
 Documento central: [Sistema de batalhas por turnos](../03_SISTEMAS/SISTEMA_DE_BATALHAS_POR_TURNOS.md). Os planos dos capítulos 2, 3 e 4 detalham seus respectivos confrontos.
 
 **Status:** documentação de design criada e sincronizada; o sistema ainda não foi implementado no código do jogo.
+
+
+## 10. Tecnologia oficial — Godot 2D
+A decisão mais recente do responsável pelo projeto substitui a orientação antiga: **Godot 4.x é a engine oficial do jogo principal**. Todo o conteúdo jogável, incluindo exploração, puzzles, cutscenes, interfaces e batalhas por turnos, deve ser implementado em Godot e permanecer 2D.
+
+- Projeto: [06_JOGO_GODOT](../06_JOGO_GODOT/README.md)
+- Diretriz técnica: [DIRETRIZ_TECNICA_GODOT.md](DIRETRIZ_TECNICA_GODOT.md)
+- Protótipo web: manter em `05_PROTOTIPO_WEB/` como referência, sem tratá-lo como versão principal.
+- Estado atual: existe uma fundação inicial de projeto, cena principal, cena do jogador e scripts básicos. Ainda precisa ser aberta e validada no editor Godot; não declarar como build testada antes disso.
