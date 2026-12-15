@@ -36,7 +36,7 @@
 - O checkpoint pode ser ativado com E no marcador próximo ao ponto inicial; ao perder Integridade, o jogador retorna a ele.
 - O arquivo de incidente (J) mostra os textos dos registros já coletados.
 - F5/F9 salvam e carregam posição, registros, terminal, energia, saída, integridade e checkpoint usando `user://algorthomus_save.cfg`.
-- Inimigos ficam pausados enquanto o terminal ou o arquivo de registros está aberto.
+- Jogador e inimigos ficam pausados enquanto o terminal ou o arquivo de registros está aberto; fechar o painel com J ou ESC restaura o movimento.
 - Estes sistemas são protótipos de gameplay e ainda precisam de teste no editor Godot.
 
 ## Limites conhecidos
