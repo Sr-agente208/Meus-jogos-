@@ -18,6 +18,12 @@ Projeto de terror psicológico e tecnológico ambientado em uma interpretação 
 10. [Plano de produção](04_PRODUCAO/ROADMAP.md)
 11. [Plano de testes](04_PRODUCAO/PLANO_DE_TESTES.md)
 
+## Projeto principal
+
+- [Abrir projeto Godot 2D](06_JOGO_GODOT/README.md)
+- [Diretriz técnica Godot](00_GDD/DIRETRIZ_TECNICA_GODOT.md)
+- [Projeto e cena principal](06_JOGO_GODOT/project.godot)
+
 ## Capítulos
 - [01 — O Primeiro Contato](01_CAPITULOS/CAPITULO_01_O_PRIMEIRO_CONTATO/PLANO_DE_PRODUCAO.md)
 - [02 — Ecos de Verade](01_CAPITULOS/CAPITULO_02_ECOS_DE_VERADE/PLANO_DE_PRODUCAO.md)
