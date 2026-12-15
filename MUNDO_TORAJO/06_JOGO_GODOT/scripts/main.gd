@@ -62,6 +62,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if event.keycode == KEY_ESCAPE:
 		terminal_open = false
+		player.set_physics_process(true)
 		return
 
 	if event.keycode == KEY_E and not finished:
@@ -74,7 +75,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if terminal_open:
 		if event.keycode >= KEY_0 and event.keycode <= KEY_9:
 			if terminal_input.length() < 3:
-				terminal_input += char(event.keycode)
+				terminal_input += str(event.keycode - KEY_0)
 				status_message = "Sequência: " + terminal_input + "  |  E: confirmar"
 		elif event.keycode == KEY_BACKSPACE:
 			terminal_input = terminal_input.left(maxi(0, terminal_input.length() - 1))
@@ -113,6 +114,7 @@ func _process(delta: float) -> void:
 func _interact() -> void:
 	if not terminal_solved and player.global_position.distance_to(TERMINAL_POSITION) < 58.0:
 		terminal_open = true
+		player.set_physics_process(false)
 		terminal_input = ""
 		status_message = "TERMINAL: digite 208 e pressione E para confirmar."
 		return
@@ -132,6 +134,7 @@ func _submit_terminal() -> void:
 		terminal_solved = true
 		powered = true
 		terminal_open = false
+		player.set_physics_process(true)
 		status_message = "ENERGIA RESTAURADA. MOVIMENTO DETECTADO."
 		_check_exit()
 	else:
@@ -140,7 +143,7 @@ func _submit_terminal() -> void:
 	queue_redraw()
 
 func _check_exit() -> void:
-	if terminal_solved and records_found.all(func(found: bool) -> bool: return found):
+	if terminal_solved and records_found[0] and records_found[1]:
 		door_open = true
 		if is_instance_valid(door_body):
 			door_body.queue_free()
@@ -152,6 +155,7 @@ func _reset_demo() -> void:
 	terminal_solved = false
 	terminal_input = ""
 	terminal_open = false
+	player.set_physics_process(true)
 	powered = false
 	door_open = false
 	if not is_instance_valid(door_body):
