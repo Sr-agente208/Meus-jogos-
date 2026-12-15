@@ -13,7 +13,7 @@
 
 ## Controles atuais
 - WASD ou setas: mover.
-- E: interagir com terminal e registros; confirmar a sequência do terminal.
+- E: interagir com terminal, registros e checkpoint; confirmar a sequência do terminal.
 - Backspace: apagar dígito no terminal.
 - Esc: fechar o terminal.
 - R: reiniciar a demonstração.
@@ -23,13 +23,13 @@
 - Projeto Godot 4 configurado para renderização 2D.
 - Cena principal e cena modular do jogador.
 - Movimento 2D com colisão.
-- Sala inicial esquemática, terminal com sequência 208, dois registros, entidade perseguidora, integridade e saída.
+- Sala inicial esquemática, terminal com sequência 208, dois registros, Vigia com patrulha/perseguição, Faísca Errante com ciclo de aviso/pulso, integridade e checkpoint local.
 - Estrutura separada para cenas e scripts.
 
-## Limites conhecidos
+## Estado atual do protótipo de Capítulo 1\n- O Vigia patrulha perto do ponto inicial e persegue quando o jogador entra em seu raio de atenção.\n- A Faísca Errante alterna entre estado seguro, aviso e pulso ativo em uma faixa do mapa.\n- O checkpoint pode ser ativado com E no marcador próximo ao ponto inicial; ao perder Integridade, o jogador retorna a ele.\n- Estes sistemas são protótipos de gameplay e ainda precisam de teste no editor Godot.\n\n## Limites conhecidos
 - A arte é provisória e desenhada por código; ainda não existem sprites finais, tilesets ou animações.
-- A entidade é uma representação simples de protótipo, não a IA final do Vigia de Serviço.
-- Ainda não há áudio, salvamento persistente, menus completos, checkpoints reais, cutscenes ou suporte mobile.
+- Vigia e Faísca são protótipos iniciais com lógica simplificada; ainda não têm sprites, animações ou IA final.
+- O checkpoint atual funciona apenas durante a sessão; salvamento persistente, menus completos, cutscenes e suporte mobile ainda não foram implementados.
 - Arena inicial por turnos do Protocolo C-01 implementada como cena de teste; ainda precisa de validação no editor Godot e integração narrativa completa.
 - O projeto precisa ser aberto e testado no Godot para validar a execução na versão instalada.
 
