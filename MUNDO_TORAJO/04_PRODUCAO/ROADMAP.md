@@ -22,6 +22,8 @@
 - [ ] Produzir e validar mapas de greybox em Godot 2D, incluindo os territórios de cada inimigo e as quatro arenas de chefe.
 - [ ] Escrever diálogos e documentos coletáveis definitivos.
 - [ ] Criar fichas visuais finais das entidades.
+- [x] Definir briefings visuais e identidade dos pôsteres dos quatro capítulos.
+- [ ] Gerar/exportar as quatro artes finais e adicioná-las ao repositório.
 
 ## Etapa 3 — Protótipo técnico Godot 2D
 - [x] Criar estrutura inicial do projeto Godot 4.x.
@@ -30,7 +32,8 @@
 - [ ] Abrir o projeto no Godot e corrigir erros de importação/parser.
 - [ ] Testar movimento, colisões, interação, sequência do terminal e saída em execução real.
 - [ ] Separar sistemas em cenas e scripts modulares.
-- [ ] Implementar primeiro o controlador compartilhado de batalhas por turnos e a arena do Protocolo C-01.
+- [x] Criar uma primeira arena de teste por turnos para o Protocolo C-01 (validação no Godot ainda pendente).
+- [ ] Evoluir a arena C-01 para controlador compartilhado de batalhas por turnos e integração narrativa.
 - [ ] Implementar a máquina de estados do Vigia e a Faísca Errante no mapa do Capítulo 1.
 - [ ] Criar testes de padrões, avisos, contrajogos, checkpoint e acessibilidade antes de avançar aos capítulos 2–4.
 - [ ] Criar inventário básico.
