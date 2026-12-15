@@ -28,5 +28,12 @@ A exploração deste protótipo usa visão top-down. A versão final continuará
 - O progresso é reiniciado ao atualizar a página.
 - A entidade e o mapa usam formas geométricas provisórias.
 
+## Documentos de produção
+- [Plano de implementação](PLANO_DE_IMPLEMENTACAO.md) — etapas técnicas e critérios de aceite.
+- [Especificação de controles mobile](ESPECIFICACAO_CONTROLES_MOBILE.md) — proposta de direcional virtual e interação touch.
+- [Roteiro da cutscene de abertura](../01_CAPITULOS/CAPITULO_01_O_PRIMEIRO_CONTATO/ROTEIRO_CUTSCENE_ABERTURA.md) — storyboard 2D do início do Capítulo 1.
+
+**Atenção:** os três documentos acima são especificações/planejamento. Eles não significam que esses recursos já estejam implementados.
+
 ## Próximo passo
-Testar controles e ritmo, depois implementar animações, áudio original, mais salas e a primeira cutscene. Toda a experiência permanece dentro da página; não acessa nem altera arquivos do dispositivo.
+Estabilizar o ciclo principal, validar controles e ritmo, depois implementar sprites, animações, áudio original, mais salas e cutscenes. Toda a experiência permanece dentro da página; não acessa nem altera arquivos do dispositivo.
