@@ -1,6 +1,6 @@
-# Protótipo Web — ALGORTHOMUS.EXE
+# Protótipo Web legado — ALGORTHOMUS.EXE
 
-Primeiro protótipo jogável 2D do Capítulo 1, feito com **HTML, CSS e JavaScript puro**. A decisão oficial é manter todo o jogo em 2D nos quatro capítulos. Não usa Godot, Unity, bibliotecas externas ou instalação.
+Protótipo inicial do Capítulo 1, feito com **HTML, CSS e JavaScript puro**. Foi preservado como referência de mecânicas; a implementação oficial do jogo agora é **Godot 4.x, integralmente 2D**. Não apagar este material sem autorização.
 
 ## Direção 2D
 A exploração deste protótipo usa visão top-down. A versão final continuará 2D, com sprites, animações, tilesets, iluminação e efeitos também em 2D. Não haverá modelos ou cenários 3D.
@@ -35,5 +35,5 @@ A exploração deste protótipo usa visão top-down. A versão final continuará
 
 **Atenção:** os três documentos acima são especificações/planejamento. Eles não significam que esses recursos já estejam implementados.
 
-## Próximo passo
-Estabilizar o ciclo principal, validar controles e ritmo, depois implementar sprites, animações, áudio original, mais salas e cutscenes. Toda a experiência permanece dentro da página; não acessa nem altera arquivos do dispositivo.
+## Situação atual
+Este protótipo não é mais a implementação principal. Consulte [Projeto principal Godot 2D](../06_JOGO_GODOT/README.md) e [Diretriz técnica Godot](../00_GDD/DIRETRIZ_TECNICA_GODOT.md). Use este código apenas para consultar ou comparar mecânicas durante a migração.
