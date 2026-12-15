@@ -2,6 +2,7 @@
 
 ## Documentos de design criados
 - [Especificação compartilhada](ESPECIFICACAO_COMPARTILHADA.md): flags, Integridade Digital, IA, cutscenes, save, áudio, acessibilidade e segurança.
+- [Sistema de batalhas por turnos](SISTEMA_DE_BATALHAS_POR_TURNOS.md): confrontos de chefes 2D inspirados na estrutura de RPGs clássicos.
 - [Matriz de áudio e assets](MATRIZ_DE_AUDIO_E_ASSETS.md): necessidades por capítulo, mixagem e convenção de nomes.
 
 ## Documentos técnicos existentes na raiz
