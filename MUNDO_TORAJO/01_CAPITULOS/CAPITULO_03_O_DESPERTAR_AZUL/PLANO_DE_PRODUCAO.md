@@ -108,3 +108,16 @@ O Setor de Memória deve ter uma rota principal legível e duas salas laterais o
 - Puzzles comunicam estados por mais de um canal.
 - O jogador pode encontrar contexto opcional sem ficar preso.
 - A frase “EU LEMBRO DE VOCÊ” é o foco do encerramento.
+
+
+## Confronto de chefe — Arquivista: Instância de Segurança
+**Status:** proposta de batalha por turnos; ainda não implementada.
+
+- **Formato:** arena 2D lateral no Anel de Contenção, com painéis de memória ao fundo.
+- **Fase 1 — Indexação:** o Arquivista apresenta uma sequência curta de símbolos. ANALISAR identifica a regra de ordenação.
+- **Fase 2 — Duplicação:** registros verdadeiros e cópias aparecem misturados. O jogador compara detalhes e escolhe AÇÃO para marcar os registros consistentes.
+- **Fase final — Restauração:** usar SINCRONIZAR para recompor a sequência de memória; DEFENDER protege contra a tentativa de embaralhar os comandos.
+- **Condição de vitória:** desativar a rotina de bloqueio e estabilizar o setor, não destruir o Arquivista.
+- **Recompensa narrativa:** liberar a Câmara do Núcleo e ativar `C3_ARCHIVIST_CONTAINED`.
+
+O encontro segue o [Sistema de batalhas por turnos](../../../03_SISTEMAS/SISTEMA_DE_BATALHAS_POR_TURNOS.md). Registros opcionais ajudam na análise, mas não são obrigatórios para vencer.
