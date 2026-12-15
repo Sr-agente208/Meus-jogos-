@@ -2,9 +2,10 @@
 
 Projeto de terror psicológico e tecnológico ambientado em uma interpretação de fã do universo Mundo Torajo.
 
-> **Estado atual:** pré-produção narrativa e design detalhado. Os mapas são esquemáticos e os sistemas estão especificados, mas ainda não existe uma build jogável neste repositório.
+> **Estado atual:** há documentação de pré-produção e um protótipo web 2D inicial do Capítulo 1. O protótipo é uma prova de conceito com formas provisórias; não representa os quatro capítulos completos nem uma versão final.
 
 ## Comece por aqui
+0. [Pacote de transferência para Muse](00_GDD/PACOTE_DE_TRANSFERENCIA_MUSE.md) — decisões obrigatórias, estado real, links e ordem de continuidade.
 1. [Visão geral e GDD](00_GDD/RESUMO_GERAL.md)
 2. [Diretriz visual — jogo inteiramente em 2D](00_GDD/DIRETRIZ_VISUAL_2D.md)
 3. [Guia de conteúdo](00_GDD/GUIA_DE_CONTEUDO.md)
