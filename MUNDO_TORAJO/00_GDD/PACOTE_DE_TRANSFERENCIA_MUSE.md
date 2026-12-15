@@ -114,3 +114,16 @@ A decisão mais recente do responsável pelo projeto substitui a orientação an
 - Diretriz técnica: [DIRETRIZ_TECNICA_GODOT.md](DIRETRIZ_TECNICA_GODOT.md)
 - Protótipo web: manter em `05_PROTOTIPO_WEB/` como referência, sem tratá-lo como versão principal.
 - Estado atual: existe uma fundação inicial de projeto, cena principal, cena do jogador e scripts básicos. Ainda precisa ser aberta e validada no editor Godot; não declarar como build testada antes disso.
+
+
+## 11. Diretriz obrigatória — inimigos e chefes com identidade própria
+O catálogo central agora define **um chefe por capítulo e dois inimigos comuns por capítulo**, cada um com local de gameplay, comportamento, sinal de preparação e contrajogo exclusivos.
+
+- Chefes: batalhas laterais 2D por turnos, com regras próprias.
+- Inimigos comuns: encontros de campo top-down integrados ao mapa, sem abrir a arena de chefe.
+- Capítulo 1: Protocolo de Contenção C-01; Vigia de Serviço e Faísca Errante.
+- Capítulo 2: Repetidor; Eco Isca e Nó Parasita.
+- Capítulo 3: Arquivista; Indexador e Duplicata de Memória.
+- Capítulo 4: Reflexo; Eco Desalinhado e Fragmento de Superfície.
+
+Leia [Catálogo de inimigos e encontros](../03_SISTEMAS/CATALOGO_DE_INIMIGOS_E_ENCONTROS.md) e [Sistema de batalhas](../03_SISTEMAS/SISTEMA_DE_BATALHAS_POR_TURNOS.md) antes de criar novos inimigos. Não reutilizar a mesma mecânica apenas trocando nome, velocidade ou sprite. Os documentos são especificações; só marcar como implementado depois de criar e testar cenas/scripts no Godot.
