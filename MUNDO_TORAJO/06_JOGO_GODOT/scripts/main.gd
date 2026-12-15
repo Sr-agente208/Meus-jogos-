@@ -41,8 +41,11 @@ var checkpoint_active := false
 var checkpoint_position := PLAYER_START
 var entity_position := Vector2(690, 110)
 var entity_patrol_origin := Vector2(690, 110)
-var spark_clock := 0.0
-var spark_state := 0 # 0 seguro, 1 aviso, 2 pulso ativo
+var vigia_state := "PATRULHA"
+var vigia_search_time := 0.0
+var noise_position := Vector2.ZERO
+var noise_time := 0.0
+var spark_state := 0 # 0 repouso, 1 aviso, 2 pulso, 3 recuperação
 var spark_state_time := 0.0
 var journal_open := false
 var record_texts := ["REGISTRO 01 // O complexo perdeu comunicação externa após uma sequência de reinicializações não autorizadas.", "REGISTRO 02 // A equipe de contenção recebeu ordem para manter o setor isolado. A ordem foi assinada depois do incidente."]
@@ -136,44 +139,10 @@ func _process(delta: float) -> void:
 		return
 
 	if powered and not terminal_open and not journal_open:
-		# Vigia: patrulha em sua área e só acelera quando o jogador se aproxima.
-		var distance_to_player := player.global_position.distance_to(entity_position)
-		if distance_to_player < 250.0:
-			var chase_direction := (player.global_position - entity_position).normalized()
-			entity_position += chase_direction * 72.0 * delta
-		else:
-			var patrol_target := entity_patrol_origin + Vector2(sin(Time.get_ticks_msec() / 1300.0) * 48.0, 0.0)
-			entity_position = entity_position.move_toward(patrol_target, 24.0 * delta)
-		vigia_visual.position = entity_position
-		vigia_visual.visible = true
-		vigia_visual.call("set_alert", distance_to_player < 250.0)
-		if distance_to_player < 30.0 and not terminal_open:
-			integrity = maxf(0.0, integrity - 14.0 * delta)
-			if integrity <= 0.0:
-				integrity = 55.0
-				player.global_position = checkpoint_position
-				status_message = "SINAL PERDIDO — retorno ao último checkpoint."
+		_update_vigia(delta)
+		_update_faisca(delta)
 
-		# Faísca Errante: ameaça territorial com aviso visual antes do pulso.
-		spark_clock += delta
-		spark_state_time += delta
-		if spark_state == 0 and spark_state_time >= 2.8:
-			spark_state = 1
-			spark_state_time = 0.0
-		elif spark_state == 1 and spark_state_time >= 1.2:
-			spark_state = 2
-			spark_state_time = 0.0
-		elif spark_state == 2 and spark_state_time >= 1.0:
-			spark_state = 0
-			spark_state_time = 0.0
-		faisca_visual.call("set_state", spark_state)
-		if spark_state == 2 and SPARK_RECT.grow(5.0).has_point(player.global_position):
-			integrity = maxf(0.0, integrity - 10.0 * delta)
-			if integrity <= 0.0:
-				integrity = 55.0
-				player.global_position = checkpoint_position
-				status_message = "SOBRECARGA — retorno ao último checkpoint."
-	
+
 	for i in range(RECORD_POSITIONS.size()):
 		if not records_found[i] and player.global_position.distance_to(RECORD_POSITIONS[i]) < 22.0:
 			status_message = "Registro próximo. Pressione E para coletar."
@@ -185,10 +154,124 @@ func _process(delta: float) -> void:
 
 	queue_redraw()
 
+func _update_vigia(delta: float) -> void:
+	var distance_to_player := player.global_position.distance_to(entity_position)
+	var has_line_of_sight := _vigia_can_see_player()
+	var heard_noise := noise_time > 0.0 and entity_position.distance_to(noise_position) < 300.0
+
+	if noise_time > 0.0:
+		noise_time = maxf(0.0, noise_time - delta)
+
+	if has_line_of_sight and distance_to_player < 190.0:
+		vigia_state = "PERSEGUIÇÃO"
+		vigia_search_time = 2.8
+	elif heard_noise and vigia_state != "PERSEGUIÇÃO":
+		vigia_state = "INVESTIGAÇÃO"
+		vigia_search_time = 2.4
+	elif vigia_state == "PERSEGUIÇÃO":
+		vigia_state = "BUSCA"
+		vigia_search_time = 2.2
+	elif vigia_state == "BUSCA" or vigia_state == "INVESTIGAÇÃO":
+		vigia_search_time -= delta
+		if vigia_search_time <= 0.0:
+			vigia_state = "RETORNO"
+
+	var target := entity_patrol_origin
+	var move_speed := 25.0
+	match vigia_state:
+		"PERSEGUIÇÃO":
+			target = player.global_position
+			move_speed = 76.0
+		"INVESTIGAÇÃO":
+			target = noise_position
+			move_speed = 52.0
+		"BUSCA":
+			target = player.global_position
+			move_speed = 36.0
+		"RETORNO":
+			target = entity_patrol_origin
+			move_speed = 48.0
+			if entity_position.distance_to(entity_patrol_origin) < 8.0:
+				vigia_state = "PATRULHA"
+		_:
+			target = entity_patrol_origin + Vector2(sin(Time.get_ticks_msec() / 1250.0) * 52.0, 0.0)
+
+	var step := entity_position.move_toward(target, move_speed * delta)
+	if not _vigia_position_blocked(step):
+		entity_position = step
+	else:
+		# Procura um pequeno desvio lateral em vez de atravessar paredes.
+		for offset in [Vector2(0, -24), Vector2(0, 24), Vector2(-24, 0), Vector2(24, 0)]:
+			var alternative := entity_position.move_toward(target, move_speed * delta) + offset
+			if not _vigia_position_blocked(alternative):
+				entity_position = alternative
+				break
+
+	vigia_visual.position = entity_position
+	vigia_visual.visible = true
+	vigia_visual.call("set_alert", vigia_state == "PERSEGUIÇÃO" or vigia_state == "INVESTIGAÇÃO")
+	if distance_to_player < 30.0 and vigia_state == "PERSEGUIÇÃO":
+		_apply_integrity_damage(12.0 * delta, "O VIGIA INTERCEPTOU VOCÊ")
+
+func _vigia_can_see_player() -> bool:
+	var distance := entity_position.distance_to(player.global_position)
+	if distance > 190.0:
+		return false
+	var query := PhysicsRayQueryParameters2D.create(entity_position, player.global_position)
+	query.exclude = [player.get_rid()]
+	var hit := get_world_2d().direct_space_state.intersect_ray(query)
+	return hit.is_empty()
+
+func _vigia_position_blocked(point: Vector2) -> bool:
+	for wall in wall_rects:
+		if wall.grow(15.0).has_point(point):
+			return true
+	return false
+
+func _emit_noise(at_position: Vector2, duration: float = 2.5) -> void:
+	noise_position = at_position
+	noise_time = duration
+
+func _update_faisca(delta: float) -> void:
+	spark_state_time += delta
+	match spark_state:
+		0: # repouso
+			if spark_state_time >= 2.8:
+				spark_state = 1
+				spark_state_time = 0.0
+		1: # aviso legível antes do pulso
+			if spark_state_time >= 1.4:
+				spark_state = 2
+				spark_state_time = 0.0
+		2: # pulso
+			if spark_state_time >= 0.85:
+				spark_state = 3
+				spark_state_time = 0.0
+		3: # recuperação; a área deixa de causar dano
+			if spark_state_time >= 2.4:
+				spark_state = 0
+				spark_state_time = 0.0
+
+	faisca_visual.call("set_state", spark_state)
+	if spark_state == 2 and SPARK_RECT.grow(5.0).has_point(player.global_position):
+		_apply_integrity_damage(10.0 * delta, "SOBRECARGA — afaste-se da faixa elétrica")
+
+func _apply_integrity_damage(amount: float, message: String) -> void:
+	integrity = maxf(0.0, integrity - amount)
+	if integrity <= 0.0:
+		integrity = 55.0
+		player.global_position = checkpoint_position
+		entity_position = entity_patrol_origin
+		vigia_state = "PATRULHA"
+		status_message = "SINAL PERDIDO — retorno ao último checkpoint."
+	else:
+		status_message = message
+
 func _interact() -> void:
 	if player.global_position.distance_to(CHECKPOINT_POSITION) < 38.0:
 		checkpoint_active = true
 		checkpoint_position = CHECKPOINT_POSITION
+		_emit_noise(player.global_position, 3.0)
 		_save_progress()
 		status_message = "CHECKPOINT LOCAL ATIVADO. PROGRESSO SALVO."
 		return
@@ -203,6 +286,7 @@ func _interact() -> void:
 	for i in range(RECORD_POSITIONS.size()):
 		if not records_found[i] and player.global_position.distance_to(RECORD_POSITIONS[i]) < 28.0:
 			records_found[i] = true
+			_emit_noise(player.global_position, 2.0)
 			_save_progress()
 			status_message = "REGISTRO " + str(i + 1) + " coletado: pressione J para consultar."
 			_check_exit()
@@ -215,6 +299,7 @@ func _submit_terminal() -> void:
 	if terminal_input == "208":
 		terminal_solved = true
 		powered = true
+		_emit_noise(TERMINAL_POSITION, 4.0)
 		_save_progress()
 		terminal_open = false
 		player.set_physics_process(true)
@@ -287,7 +372,6 @@ func _reset_demo() -> void:
 	integrity = 100.0
 	entity_position = Vector2(690, 110)
 	entity_patrol_origin = entity_position
-	spark_clock = 0.0
 	spark_state = 0
 	spark_state_time = 0.0
 	checkpoint_active = false
