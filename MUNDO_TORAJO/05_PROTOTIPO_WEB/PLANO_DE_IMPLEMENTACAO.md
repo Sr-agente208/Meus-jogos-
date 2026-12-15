@@ -1,11 +1,11 @@
-# Plano de implementação — Protótipo 2D
+# Plano legado — implementação do protótipo web
 
-Este plano transforma o protótipo atual em tarefas pequenas e verificáveis. Itens planejados ainda não estão implementados.
+Este plano foi escrito para a versão HTML/CSS/JS e está arquivado como histórico. A implementação principal migrou para Godot 4.x 2D. Não usar esta lista como arquitetura vigente.
 
-## Regras técnicas fixas
-- HTML, CSS e JavaScript puro, sem engine e sem bibliotecas externas.
-- Experiência integralmente 2D; câmera top-down como base da exploração.
-- Não usar Godot nem introduzir elementos 3D.
+## Regras técnicas históricas
+- O protótipo web foi feito em HTML, CSS e JavaScript puro.
+- A regra visual de jogo integralmente 2D continua válida.
+- A decisão atual é usar Godot 4.x para a implementação principal.
 - Manter o jogo dentro da página; não ler, alterar ou transmitir arquivos do dispositivo.
 - Separar recursos implementados, em desenvolvimento e planejados.
 
@@ -79,3 +79,6 @@ Este plano transforma o protótipo atual em tarefas pequenas e verificáveis. It
 
 ## Observação de colaboração
 Antes de editar arquivos executáveis, sincronizar com quem esteja implementando o jogo para evitar sobrescrever trabalho recente. Este plano pode ser usado como lista compartilhada de tarefas.
+
+
+**Plano vigente:** consulte [Projeto Godot 2D](../06_JOGO_GODOT/README.md) e [Diretriz técnica Godot](../00_GDD/DIRETRIZ_TECNICA_GODOT.md).
