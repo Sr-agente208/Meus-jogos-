@@ -1,43 +1,37 @@
 # MUNDO TORAJO — ALGORTHOMUS.EXE
 
-Projeto de jogo de terror psicológico e tecnológico ambientado em uma interpretação de fã do universo Mundo Torajo.
+Projeto de terror psicológico e tecnológico ambientado em uma interpretação de fã do universo Mundo Torajo.
 
-> **Estado do projeto:** documentação e pré-produção. Os documentos descrevem conceitos e planos; não significam que exista uma build jogável ou que todos os sistemas estejam implementados.
+> **Estado atual:** pré-produção narrativa e design detalhado. Os mapas são esquemáticos e os sistemas estão especificados, mas ainda não existe uma build jogável neste repositório.
 
 ## Comece por aqui
-
 1. [Visão geral e GDD](00_GDD/RESUMO_GERAL.md)
-2. [Lore e continuidade](02_LORE/LORE_E_CONTINUIDADE.md)
-3. [Capítulos](01_CAPITULOS/README.md)
-4. [Sistemas técnicos](03_SISTEMAS/README.md)
-5. [Plano de produção](04_PRODUCAO/ROADMAP.md)
+2. [Guia de conteúdo](00_GDD/GUIA_DE_CONTEUDO.md)
+3. [Mapa macro de Verade](00_GDD/MAPA_MACRO_VERADE.md)
+4. [Lore e continuidade](02_LORE/LORE_E_CONTINUIDADE.md)
+5. [Registros coletáveis — rascunho](02_LORE/REGISTROS_COLETAVEIS_RASCUNHO.md)
+6. [Capítulos](01_CAPITULOS/README.md)
+7. [Sistemas técnicos](03_SISTEMAS/README.md)
+8. [Plano de produção](04_PRODUCAO/ROADMAP.md)
+9. [Plano de testes](04_PRODUCAO/PLANO_DE_TESTES.md)
+
+## Capítulos
+- [01 — O Primeiro Contato](01_CAPITULOS/CAPITULO_01_O_PRIMEIRO_CONTATO/PLANO_DE_PRODUCAO.md)
+- [02 — Ecos de Verade](01_CAPITULOS/CAPITULO_02_ECOS_DE_VERADE/PLANO_DE_PRODUCAO.md)
+- [03 — O Despertar Azul](01_CAPITULOS/CAPITULO_03_O_DESPERTAR_AZUL/PLANO_DE_PRODUCAO.md)
+- [04 — O Eco Azul](01_CAPITULOS/CAPITULO_04_O_ECO_AZUL/PLANO_DE_PRODUCAO.md)
 
 ## Estrutura
-
 ```text
 MUNDO_TORAJO/
-├── README.md
-├── 00_GDD/
-│   └── RESUMO_GERAL.md
-├── 01_CAPITULOS/
-│   ├── README.md
-│   ├── CAPITULO_01_O_PRIMEIRO_CONTATO/
-│   ├── CAPITULO_02_ECOS_DE_VERADE/
-│   ├── CAPITULO_03_O_DESPERTAR_AZUL/
-│   └── CAPITULO_04_O_ECO_AZUL/
-├── 02_LORE/
-│   └── LORE_E_CONTINUIDADE.md
-├── 03_SISTEMAS/
-│   └── README.md
-└── 04_PRODUCAO/
-    └── ROADMAP.md
+├── 00_GDD/       visão geral, guia e mapa macro
+├── 01_CAPITULOS/ quatro planos completos de capítulo
+├── 02_LORE/      continuidade e documentos coletáveis
+├── 03_SISTEMAS/  especificação de sistemas e matriz de áudio/assets
+└── 04_PRODUCAO/  roadmap e plano de testes
 ```
 
-## Convenções
+## Escopo
+Cada plano de capítulo contém fluxo de áreas, mapa esquemático, objetivos, puzzles e soluções, entidade proposta, cutscenes, áudio, assets, flags, checkpoints e critérios de conclusão.
 
-- Documentação em Markdown (`.md`).
-- Código-fonte em pastas próprias por tecnologia/engine, quando a implementação começar.
-- Assets separados por tipo: modelos, texturas, imagens, áudio e fontes.
-- Cada capítulo mantém seus próprios mapas, cenas, puzzles, entidades, cutscenes e áudio.
-- Sistemas compartilhados ficam em `03_SISTEMAS`; os documentos técnicos antigos na raiz são mantidos como referências até uma migração revisada.
-- Não registrar como cânone oficial informações que sejam teorias, material de fã ou criações originais deste projeto.
+**ZERAL permanece reservado para a sequência.** A identificação `ZERAL_//` aparece somente como pista pós-créditos do primeiro jogo.
