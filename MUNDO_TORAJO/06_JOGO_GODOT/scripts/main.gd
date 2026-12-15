@@ -360,4 +360,4 @@ func _draw() -> void:
 		draw_string(ThemeDB.fallback_font, Vector2(190, 255), "CONEXÃO LOCAL: 02 USUÁRIOS", HORIZONTAL_ALIGNMENT_LEFT, -1, 28, Color("#8feef2"))
 		draw_string(ThemeDB.fallback_font, Vector2(300, 290), "FIM DO PROTÓTIPO", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color.WHITE)
 
-	draw_string(ThemeDB.fallback_font, Vector2(24, 485), status_message, HORIZONTAL_ALIGNMENT_LEFT, 900, 14, Color.WHITE)
+	draw_string(ThemeDB.fallback_font, Vector2(24, 447), status_message, HORIZONTAL_ALIGNMENT_LEFT, 900, 13, Color.WHITE)
