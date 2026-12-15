@@ -14,6 +14,9 @@
 ## Controles atuais
 - WASD ou setas: mover.
 - E: interagir com terminal, registros e checkpoint; confirmar a sequência do terminal.
+- J: abrir/fechar o arquivo de registros coletados.
+- F5: salvar progresso em arquivo local.
+- F9: carregar o último salvamento local.
 - Backspace: apagar dígito no terminal.
 - Esc: fechar o terminal.
 - R: reiniciar a demonstração.
@@ -30,12 +33,15 @@
 - O Vigia patrulha perto do ponto inicial e persegue quando o jogador entra em seu raio de atenção.
 - A Faísca Errante alterna entre estado seguro, aviso e pulso ativo em uma faixa do mapa.
 - O checkpoint pode ser ativado com E no marcador próximo ao ponto inicial; ao perder Integridade, o jogador retorna a ele.
+- O arquivo de incidente (J) mostra os textos dos registros já coletados.
+- F5/F9 salvam e carregam posição, registros, terminal, energia, saída, integridade e checkpoint usando `user://algorthomus_save.cfg`.
+- Inimigos ficam pausados enquanto o terminal ou o arquivo de registros está aberto.
 - Estes sistemas são protótipos de gameplay e ainda precisam de teste no editor Godot.
 
 ## Limites conhecidos
 - A arte é provisória e desenhada por código; ainda não existem sprites finais, tilesets ou animações.
 - Vigia e Faísca são protótipos iniciais com lógica simplificada; ainda não têm sprites, animações ou IA final.
-- O checkpoint atual funciona apenas durante a sessão; salvamento persistente, menus completos, cutscenes e suporte mobile ainda não foram implementados.
+- O salvamento local está implementado em GDScript, mas ainda precisa de teste real de gravação/leitura no Godot; menus completos, cutscenes e suporte mobile ainda não foram implementados.
 - Arena inicial por turnos do Protocolo C-01 implementada como cena de teste; ainda precisa de validação no editor Godot e integração narrativa completa.
 - O projeto precisa ser aberto e testado no Godot para validar a execução na versão instalada.
 
