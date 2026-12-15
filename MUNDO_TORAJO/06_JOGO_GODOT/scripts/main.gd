@@ -43,6 +43,7 @@ var entity_position := Vector2(690, 110)
 var entity_patrol_origin := Vector2(690, 110)
 var vigia_state := "PATRULHA"
 var vigia_search_time := 0.0
+var vigia_last_known_player_position := Vector2(690, 110)
 var noise_position := Vector2.ZERO
 var noise_time := 0.0
 var spark_state := 0 # 0 repouso, 1 aviso, 2 pulso, 3 recuperação
@@ -157,12 +158,13 @@ func _process(delta: float) -> void:
 func _update_vigia(delta: float) -> void:
 	var distance_to_player := player.global_position.distance_to(entity_position)
 	var has_line_of_sight := _vigia_can_see_player()
-	var heard_noise := noise_time > 0.0 and entity_position.distance_to(noise_position) < 300.0
+	var heard_noise := noise_time > 0.0 and entity_position.distance_to(noise_position) < 500.0
 
 	if noise_time > 0.0:
 		noise_time = maxf(0.0, noise_time - delta)
 
 	if has_line_of_sight and distance_to_player < 190.0:
+		vigia_last_known_player_position = player.global_position
 		vigia_state = "PERSEGUIÇÃO"
 		vigia_search_time = 2.8
 	elif heard_noise and vigia_state != "PERSEGUIÇÃO":
@@ -186,7 +188,7 @@ func _update_vigia(delta: float) -> void:
 			target = noise_position
 			move_speed = 52.0
 		"BUSCA":
-			target = player.global_position
+			target = vigia_last_known_player_position
 			move_speed = 36.0
 		"RETORNO":
 			target = entity_patrol_origin
