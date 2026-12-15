@@ -105,3 +105,16 @@ A praça funciona como hub. Cada rota fornece uma parte da frequência necessár
 - Toda pista sonora possui equivalente visual.
 - A imitação nunca fornece instrução indispensável sem confirmação.
 - A transferência do experimento é a revelação principal do capítulo.
+
+
+## Confronto de chefe — Repetidor: Núcleo de Transmissão
+**Status:** proposta de batalha por turnos; ainda não implementada.
+
+- **Formato:** arena 2D lateral na Central de Comunicações, com o Repetidor representado por alto-falantes, cabos e um núcleo abstrato.
+- **Fase 1 — Eco:** identificar qual dos três padrões visuais corresponde ao sinal real. ANALISAR revela uma pista sobre a sequência.
+- **Fase 2 — Falsificação:** o chefe mistura uma mensagem legítima com uma cópia. Usar ANALISAR para comparar o padrão com o registro encontrado na cidade.
+- **Fase final — Redirecionamento:** usar AÇÃO para redirecionar a transmissão e SINCRONIZAR para fixar a frequência correta; DEFENDER reduz o efeito do pulso de interferência.
+- **Condição de vitória:** interromper o ciclo de transmissão, sem destruir a entidade.
+- **Recompensa narrativa:** liberar o acesso ao terminal subterrâneo e ativar `C2_REPEATER_CONTAINED`.
+
+O encontro segue o [Sistema de batalhas por turnos](../../../03_SISTEMAS/SISTEMA_DE_BATALHAS_POR_TURNOS.md). As ações fortes devem ser anunciadas e o jogador escolhe sem limite de tempo no modo padrão.
