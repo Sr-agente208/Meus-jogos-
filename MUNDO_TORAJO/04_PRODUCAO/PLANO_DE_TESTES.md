@@ -51,3 +51,10 @@ Nenhum bloqueio de progressão, perda de save, pista obrigatória inacessível o
 - [ ] Confirmar que a cena independente da Faísca acompanha os estados segura, aviso e pulso.
 - [ ] Confirmar que os avisos visuais da Faísca continuam legíveis durante o ciclo completo.
 - [ ] Confirmar que reset e carregamento não deixam visuais de inimigos em posições/estados antigos.
+
+- [ ] Confirmar que o Vigia investiga ruídos emitidos por terminal, checkpoint e coleta de registros dentro do alcance.
+- [ ] Confirmar que paredes bloqueiam a linha de visão do Vigia e impedem perseguição através de obstáculos.
+- [ ] Confirmar que, ao perder a linha de visão, o Vigia busca a última posição conhecida antes de retornar à patrulha.
+- [ ] Confirmar que o Vigia não atravessa as paredes durante deslocamento e retorno.
+- [ ] Confirmar que a Faísca passa por repouso, aviso, pulso e recuperação, sem causar dano fora do pulso.
+- [ ] Confirmar que o aviso da Faísca permanece claro e antecede o pulso com tempo suficiente.
