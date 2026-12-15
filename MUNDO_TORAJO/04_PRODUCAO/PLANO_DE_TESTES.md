@@ -23,3 +23,13 @@ Para cada capítulo, validar:
 
 ## Critério de aprovação
 Nenhum bloqueio de progressão, perda de save, pista obrigatória inacessível ou evento que dependa exclusivamente de áudio/cor. Bugs críticos impedem marcar a build como pronta.
+
+
+## Testes específicos — protótipo Godot Capítulo 1
+- [ ] Confirmar que o jogador ativa o checkpoint usando E no marcador inicial.
+- [ ] Confirmar que o Vigia patrulha quando distante e persegue ao entrar no raio de atenção.
+- [ ] Confirmar que o Vigia não causa dano durante a leitura do terminal.
+- [ ] Confirmar que a Faísca exibe aviso antes do pulso e só causa dano durante a fase ativa.
+- [ ] Confirmar que perder Integridade retorna ao checkpoint sem travar movimento.
+- [ ] Confirmar que B abre a arena C-01 e ESC retorna à exploração.
+- [ ] Executar o projeto no Godot 4.x e corrigir erros de parser/runtime antes de marcar os itens como aprovados.
