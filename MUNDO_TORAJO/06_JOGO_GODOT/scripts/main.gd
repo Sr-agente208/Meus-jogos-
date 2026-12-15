@@ -76,10 +76,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			player.set_physics_process(true)
 		elif journal_open:
 			journal_open = false
+			player.set_physics_process(true)
 		return
 
 	if event.keycode == KEY_J and not terminal_open:
 		journal_open = not journal_open
+		player.set_physics_process(not journal_open)
 		return
 
 	if event.keycode == KEY_F5 and not terminal_open:
