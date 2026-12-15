@@ -35,7 +35,26 @@ DORMANT -> OBSERVE -> SIGNAL -> PRESSURE -> RETREAT
 
 Princípios: telegráfica, previsível após aprendizado, sem spawn injusto, sem perseguição infinita e com opção de acessibilidade para reduzir intensidade.
 
-## 4. Cutscenes
+## 4. Confrontos de chefes por turnos
+Os chefes designados usam batalhas 2D por turnos com menu de comandos, enquadramento lateral e sprites. A referência é a sensação de RPGs clássicos portáteis, não a reprodução de uma franquia existente.
+
+Comandos-base:
+- **ANALISAR:** revelar padrão, fraqueza lógica ou pista.
+- **AÇÃO:** usar ferramenta contextual obtida durante a exploração.
+- **DEFENDER:** reduzir o impacto da resposta do chefe.
+- **SINCRONIZAR:** executar uma ação especial após aprender padrões ou obter recurso.
+
+Regras obrigatórias:
+- Ações fortes do chefe são telegrafadas.
+- O jogador não precisa reagir rapidamente; pode escolher com calma.
+- Chefes têm 2 ou 3 fases com regras ensinadas antes de serem exigidas.
+- Derrota retorna ao checkpoint sem apagar progresso narrativo.
+- Vitória pode significar conter, interromper ou estabilizar a entidade, não necessariamente destruí-la.
+- Entidades que não foram designadas como chefes permanecem em perseguições e encontros de exploração.
+
+Documento detalhado: [Sistema de confrontos por turnos](SISTEMA_DE_BATALHAS_POR_TURNOS.md).
+
+## 5. Cutscenes
 Formato de dados recomendado:
 - ID, capítulo, gatilho, duração-alvo;
 - estado inicial do jogador;
@@ -47,7 +66,7 @@ Formato de dados recomendado:
 
 Ao terminar ou pular: restaurar câmera, HUD, controles e estado da IA.
 
-## 5. Save e checkpoints
+## 6. Save e checkpoints
 Estrutura lógica:
 ```json
 {
@@ -64,20 +83,20 @@ Estrutura lógica:
 ```
 Validar versão e tipos antes de carregar. Fazer gravação atômica (arquivo temporário e substituição segura) e manter backup do último save válido. Nunca tocar em arquivos fora da pasta de dados do próprio jogo.
 
-## 6. Áudio dinâmico
+## 7. Áudio dinâmico
 Buses sugeridos: Master, Music, Ambience, SFX, UI, Voice. Controles independentes, legendas para falas importantes e indicadores visuais para pistas sonoras essenciais. Não exigir microfone; não gravar nem transmitir áudio do jogador.
 
-## 7. Interface e acessibilidade
+## 8. Interface e acessibilidade
 - Legendas ajustáveis.
 - Opções para reduzir flicker, distorção, tremor de câmera e intensidade sonora.
 - Pistas essenciais não dependem apenas de cor ou audição.
 - Remapeamento de controles e sensibilidade ajustável.
 - Menu de pausa funcional em todas as áreas seguras.
 
-## 8. Segurança das interações meta
+## 9. Segurança das interações meta
 Toda distorção meta acontece dentro da janela do jogo. Não alterar arquivos pessoais, não simular desinstalação, não acessar câmera/microfone sem consentimento explícito e não enviar dados do jogador.
 
-## 9. Critérios globais de QA
+## 10. Critérios globais de QA
 - Nenhum softlock ao morrer, recarregar ou pular cutscene.
 - Todas as portas obrigatórias têm pista e feedback.
 - Salvar e carregar preserva flags e inventário.
