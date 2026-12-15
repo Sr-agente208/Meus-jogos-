@@ -26,7 +26,13 @@
 - Sala inicial esquemática, terminal com sequência 208, dois registros, Vigia com patrulha/perseguição, Faísca Errante com ciclo de aviso/pulso, integridade e checkpoint local.
 - Estrutura separada para cenas e scripts.
 
-## Estado atual do protótipo de Capítulo 1\n- O Vigia patrulha perto do ponto inicial e persegue quando o jogador entra em seu raio de atenção.\n- A Faísca Errante alterna entre estado seguro, aviso e pulso ativo em uma faixa do mapa.\n- O checkpoint pode ser ativado com E no marcador próximo ao ponto inicial; ao perder Integridade, o jogador retorna a ele.\n- Estes sistemas são protótipos de gameplay e ainda precisam de teste no editor Godot.\n\n## Limites conhecidos
+## Estado atual do protótipo de Capítulo 1
+- O Vigia patrulha perto do ponto inicial e persegue quando o jogador entra em seu raio de atenção.
+- A Faísca Errante alterna entre estado seguro, aviso e pulso ativo em uma faixa do mapa.
+- O checkpoint pode ser ativado com E no marcador próximo ao ponto inicial; ao perder Integridade, o jogador retorna a ele.
+- Estes sistemas são protótipos de gameplay e ainda precisam de teste no editor Godot.
+
+## Limites conhecidos
 - A arte é provisória e desenhada por código; ainda não existem sprites finais, tilesets ou animações.
 - Vigia e Faísca são protótipos iniciais com lógica simplificada; ainda não têm sprites, animações ou IA final.
 - O checkpoint atual funciona apenas durante a sessão; salvamento persistente, menus completos, cutscenes e suporte mobile ainda não foram implementados.
