@@ -114,3 +114,16 @@ Cada área revisitada retoma uma habilidade:
 - A ordem livre das áreas é preservada.
 - A fala final permanece clara e central.
 - O pós-créditos provoca curiosidade sem revelar a sequência.
+
+
+## Confronto final — Reflexo: Protocolo Espelho
+**Status:** proposta de confronto narrativo por turnos; ainda não implementada.
+
+- **Formato:** arena 2D lateral na Sala do Espelho, com composição simétrica que muda gradualmente.
+- **Fase 1 — Imitação:** o Reflexo repete o comando anterior com atraso. ANALISAR mostra a diferença de tempo.
+- **Fase 2 — Antecipação:** o Reflexo passa a antecipar escolhas repetidas. O jogador deve variar entre ANALISAR, DEFENDER e AÇÃO, usando pistas dos capítulos anteriores.
+- **Fase final — Ruptura da simetria:** SINCRONIZAR combina os três selos recuperados; a sequência correta interrompe o protocolo.
+- **Condição de vitória:** quebrar a sincronização e concluir o arco do Núcleo Azul. Não é uma luta para destruir o Reflexo.
+- **Recompensa narrativa:** iniciar a cutscene final “O Eco Azul” e ativar `C4_REFLECTION_RESOLVED`.
+
+O encontro segue o [Sistema de batalhas por turnos](../../../03_SISTEMAS/SISTEMA_DE_BATALHAS_POR_TURNOS.md). Não há limite de tempo nem teste de reflexo; a tensão vem da leitura de padrões e da narrativa. ZERAL continua restrito ao pós-créditos.
