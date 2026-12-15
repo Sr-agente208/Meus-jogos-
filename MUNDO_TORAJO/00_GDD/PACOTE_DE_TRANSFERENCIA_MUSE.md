@@ -53,6 +53,7 @@ Referências: [Sistemas técnicos](../03_SISTEMAS/README.md) · [Especificação
 - Diretriz visual 2D, mapa macro, lore, especificações, roadmap e plano de testes.
 - Protótipo web inicial em 05_PROTOTIPO_WEB/, com HTML/CSS/JavaScript.
 - O protótipo inclui movimento por teclado, colisões, terminal com código 208, dois registros coletáveis, perseguição de entidade, medidor de integridade, porta final e tela de conclusão.
+- Novos documentos de produção: plano de implementação, especificação de controles mobile e roteiro da cutscene de abertura. São planos, não recursos implementados.
 
 ### Limitações conhecidas do protótipo
 - Formas geométricas provisórias em vez de arte final.
@@ -61,7 +62,7 @@ Referências: [Sistemas técnicos](../03_SISTEMAS/README.md) · [Especificação
 - É uma prova de conceito do primeiro capítulo, não os quatro capítulos completos.
 - Testar no navegador real antes de declarar qualquer correção ou recurso como validado.
 
-Abrir: [index.html](../05_PROTOTIPO_WEB/index.html) · [CSS](../05_PROTOTIPO_WEB/style.css) · [JavaScript](../05_PROTOTIPO_WEB/game.js) · [Instruções](../05_PROTOTIPO_WEB/README.md)
+Abrir: [index.html](../05_PROTOTIPO_WEB/index.html) · [CSS](../05_PROTOTIPO_WEB/style.css) · [JavaScript](../05_PROTOTIPO_WEB/game.js) · [Instruções e planejamento](../05_PROTOTIPO_WEB/README.md)
 
 ## 6. Ordem recomendada para continuar
 1. Ler este pacote, o GDD, a diretriz 2D e os quatro planos de capítulo.
