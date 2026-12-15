@@ -50,6 +50,10 @@ Os detalhes técnicos existentes estão listados em [Sistemas](../03_SISTEMAS/RE
 
 O jogo será inteiramente 2D nos quatro capítulos: personagens, entidades, cenários, interface, efeitos e cutscenes. A exploração do protótipo usa visão top-down; enquadramentos diferentes podem aparecer em cenas 2D, sem modelos ou ambientes 3D. A direção completa está em [Diretriz visual 2D](DIRETRIZ_VISUAL_2D.md).
 
+## Tecnologia oficial
+
+O jogo principal será desenvolvido em **Godot 4.x com GDScript**, usando cenas e nós 2D. A engine está definida; a fundação técnica inicial está em `06_JOGO_GODOT/` e ainda precisa ser aberta e validada no editor. O protótipo web anterior permanece apenas como referência de mecânicas. Consulte [Diretriz técnica Godot](DIRETRIZ_TECNICA_GODOT.md).
+
 ## Direção visual e sonora
 
 - Paleta de referência: azul, preto, roxo e tons neutros; usar cores de alerta com parcimônia.
@@ -63,4 +67,4 @@ A campanha termina com o despertar do Núcleo Azul e uma revelação feita pelo 
 
 ## Escopo e status
 
-Este GDD reúne decisões narrativas e propostas de design. Mapas detalhados, diálogos finais, modelos, scripts, código e builds devem ser produzidos e validados em etapas futuras.
+Este GDD reúne decisões narrativas e propostas de design. A fundação inicial de cenas e scripts Godot existe, mas mapas finais, diálogos, sprites, animações, sistemas completos e builds ainda precisam ser produzidos e validados.
