@@ -46,3 +46,8 @@ Nenhum bloqueio de progressão, perda de save, pista obrigatória inacessível o
 - [ ] Confirmar que a direção do olhar acompanha as oito direções sem distorcer a colisão.
 - [ ] Confirmar que a animação visual não altera a posição física nem causa tremor em paredes.
 - [ ] Conferir a especificação de sprites antes de importar artes finais.
+- [ ] Confirmar que a cena independente do Vigia só aparece após a energia ser restaurada.
+- [ ] Confirmar que o Vigia alterna visualmente entre patrulha e alerta ao detectar o jogador.
+- [ ] Confirmar que a cena independente da Faísca acompanha os estados segura, aviso e pulso.
+- [ ] Confirmar que os avisos visuais da Faísca continuam legíveis durante o ciclo completo.
+- [ ] Confirmar que reset e carregamento não deixam visuais de inimigos em posições/estados antigos.
