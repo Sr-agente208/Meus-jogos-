@@ -118,3 +118,14 @@ A praça funciona como hub. Cada rota fornece uma parte da frequência necessár
 - **Recompensa narrativa:** liberar o acesso ao terminal subterrâneo e ativar `C2_REPEATER_CONTAINED`.
 
 O encontro segue o [Sistema de batalhas por turnos](../../../03_SISTEMAS/SISTEMA_DE_BATALHAS_POR_TURNOS.md). As ações fortes devem ser anunciadas e o jogador escolhe sem limite de tempo no modo padrão.
+
+
+## Combate e inimigos — especificação adicionada
+**Identidade do capítulo:** falsificação de informação, frequência e controle de rotas urbanas.
+
+- **Eco Isca:** Mercado Coberto e becos da Praça Central. Imita avisos e passos para conduzir o jogador a rotas falsas; a inconsistência visual do sinal permite identificar a origem verdadeira.
+- **Nó Parasita:** Passagem Pluvial e sala secundária de roteadores. Cria pulsos em faixas do chão; o jogador redireciona a interferência por caixas de distribuição e atravessa a faixa inativa.
+- **Chefe — Repetidor:** Central de Comunicações, arena lateral por turnos. Sua mecânica exclusiva é distinguir sinal legítimo de cópia, encaminhar frequências e redirecionar a transmissão. Não repetir a batalha de símbolos/memória do Arquivista.
+- **Vitória de campo:** os inimigos comuns recuam quando sua fonte é identificada ou desconectada; não exigem dano direto.
+
+Detalhes completos: [Catálogo de inimigos e encontros](../../../03_SISTEMAS/CATALOGO_DE_INIMIGOS_E_ENCONTROS.md).
