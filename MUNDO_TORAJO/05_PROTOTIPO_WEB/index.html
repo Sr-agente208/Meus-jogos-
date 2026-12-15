@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090914">
+  <title>ALGORTHOMUS.EXE — O Primeiro Contato</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div><span class="eyebrow">MUNDO TORAJO // PROTÓTIPO 01</span><h1>ALGORTHOMUS<span>.EXE</span></h1></div>
+      <div class="status"><i></i> SISTEMA INSTÁVEL</div>
+    </header>
+    <section class="game-layout">
+      <div class="screen-wrap">
+        <canvas id="game" width="960" height="540" aria-label="Área do jogo"></canvas>
+        <div class="scanlines"></div>
+        <div id="toast" class="toast" aria-live="polite">LOCAL: COMPLEXO DE PESQUISAS</div>
+      </div>
+      <aside class="panel">
+        <div class="panel-section"><span class="label">INTEGRIDADE DIGITAL</span><div class="meter"><div id="integrity-bar"></div></div><strong id="integrity">100%</strong></div>
+        <div class="panel-section"><span class="label">OBJETIVO ATUAL</span><p id="objective">Encontre o terminal e restaure a energia.</p></div>
+        <div class="panel-section"><span class="label">REGISTROS</span><strong id="records">0 / 2</strong><p class="muted">Fragmentos de pesquisa encontrados</p></div>
+        <div class="panel-section"><span class="label">CONTROLES</span><p><kbd>WASD</kbd> / <kbd>↑↓←→</kbd> mover</p><p><kbd>E</kbd> interagir</p><p><kbd>R</kbd> reiniciar</p></div>
+        <div class="message" id="message">O complexo está sem energia. Algo se move nos corredores.</div>
+      </aside>
+    </section>
+    <footer>DEMO DE NAVEGADOR • SEM INSTALAÇÃO • PROGRESSO NÃO É SALVO</footer>
+  </main>
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card"><span class="eyebrow">TERMINAL DE MANUTENÇÃO</span><h2 id="modal-title">RESTAURAR ENERGIA</h2><p>Digite a sequência exibida para reiniciar o circuito:</p><div id="sequence" class="sequence">2 — 0 — 8</div><input id="answer" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="•••"><button id="submit">CONFIRMAR</button><p id="terminal-feedback" class="muted"></p><button id="close-modal" class="quiet">FECHAR</button></div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
