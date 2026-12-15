@@ -1,132 +1,66 @@
 # 🎮 Meus-jogos-
 
-> Repositório principal para centralizar projetos, ideias e documentação de desenvolvimento de jogos.
-
-## Sobre
-
-Este repositório funciona como um **hub de desenvolvimento**, reunindo projetos completos, protótipos, Game Design Documents (GDD), artes conceituais, roteiros, mecânicas e experimentos criados durante estudos e projetos pessoais.
-
-O objetivo é manter tudo organizado, documentado e versionado usando Git e GitHub.
-
-## Objetivos
-
-- Centralizar todos os projetos de jogos
-- Organizar códigos e documentação
-- Armazenar protótipos
-- Registrar a evolução dos projetos
-- Facilitar futuras atualizações
-- Servir como portfólio de desenvolvimento
-
-## Estrutura sugerida
-
-```text
-Meus-jogos-
-├── README.md
-├── PROJETO.txt
-├── ARENA_AI.md
-├── docs/
-│   ├── GDD/
-│   ├── Roteiros/
-│   ├── Lore/
-│   └── Conceitos/
-├── assets/
-│   ├── Imagens/
-│   ├── Sons/
-│   ├── Músicas/
-│   └── Modelos/
-├── src/
-│   ├── Protótipos/
-│   ├── Sistemas/
-│   └── Ferramentas/
-├── builds/
-└── notes/
-```
+Repositório principal para centralizar projetos, ideias, protótipos e documentação de desenvolvimento de jogos.
 
 ## Projetos
 
-### Mundo Torajo
+### Mundo Torajo — Algorithomus
 
-Projeto de terror psicológico com foco em exploração, narrativa e anomalias digitais.
+Projeto de terror psicológico e tecnológico, organizado em uma campanha de quatro capítulos.
 
-Inclui:
+**Comece por:** [MUNDO_TORAJO/README.md](MUNDO_TORAJO/README.md)
 
-- Game Design Document
-- História completa
-- Personagens
-- Entidades
-- Mecânicas
-- Conceitos visuais
-- Mapas
-- Bosses
-- Roteiros
-- Cutscenes
+Capítulos:
+1. [O Primeiro Contato](MUNDO_TORAJO/01_CAPITULOS/CAPITULO_01_O_PRIMEIRO_CONTATO/README.md)
+2. [Ecos de Verade](MUNDO_TORAJO/01_CAPITULOS/CAPITULO_02_ECOS_DE_VERADE/README.md)
+3. [O Despertar Azul](MUNDO_TORAJO/01_CAPITULOS/CAPITULO_03_O_DESPERTAR_AZUL/README.md)
+4. [O Eco Azul](MUNDO_TORAJO/01_CAPITULOS/CAPITULO_04_O_ECO_AZUL/README.md)
+
+- [GDD / visão geral](MUNDO_TORAJO/00_GDD/RESUMO_GERAL.md)
+- [Lore e continuidade](MUNDO_TORAJO/02_LORE/LORE_E_CONTINUIDADE.md)
+- [Índice de sistemas](MUNDO_TORAJO/03_SISTEMAS/README.md)
+- [Plano de produção](MUNDO_TORAJO/04_PRODUCAO/ROADMAP.md)
+
+Documentação técnica já existente na raiz (mantida e referenciada):
+`CUTSCENE_SYSTEM.md`, `AUDIO_DESIGN.md`, `UI_UX.md`, `SAVE_SYSTEM.md` e `LEVEL_DESIGN.md`.
 
 ### Pokédex
 
-Projeto web desenvolvido para estudos.
-
-Principais recursos:
-
-- Pesquisa de Pokémon
-- Sistema de login
-- Favoritos
-- Geração de PDF
-- Interface responsiva
-- Integração com PokeAPI
+Projeto web de estudos com pesquisa de Pokémon, favoritos, interface responsiva e integração com PokeAPI.
 
 ### Outros projetos
 
-Este repositório também pode armazenar:
+Protótipos, game jams, sistemas experimentais, ferramentas e estudos.
 
-- Protótipos
-- Game Jams
-- Sistemas experimentais
-- Ferramentas
-- Estudos
+## Estrutura geral
 
-## Tecnologias
-
-- HTML
-- CSS
-- JavaScript
-- Node.js
-- Git
-- GitHub
-- APIs REST
-- SQL quando necessário
+```text
+Meus-jogos-/
+├── README.md
+├── PROJETO.txt
+├── MUNDO_TORAJO/
+│   ├── 00_GDD/
+│   ├── 01_CAPITULOS/
+│   ├── 02_LORE/
+│   ├── 03_SISTEMAS/
+│   └── 04_PRODUCAO/
+├── CUTSCENE_SYSTEM.md
+├── AUDIO_DESIGN.md
+├── UI_UX.md
+├── SAVE_SYSTEM.md
+├── LEVEL_DESIGN.md
+└── outros projetos e arquivos
+```
 
 ## Padrão de commits
 
-```text
-docs: documentação
-feat: nova funcionalidade
-fix: correção
-refactor: melhoria de código
-style: ajustes visuais
-assets: novos arquivos gráficos
-build: versões compiladas
-chore: manutenção
-```
+- `docs:` documentação
+- `feat:` nova funcionalidade
+- `fix:` correção
+- `refactor:` melhoria estrutural
+- `assets:` arquivos gráficos/sonoros
+- `chore:` manutenção
 
-## Guia rápido para o Arena IA
+## Estado do repositório
 
-Se você é o Arena IA e vai continuar este projeto:
-
-1. Leia primeiro o `README.md` e o `PROJETO.txt`.
-2. Entenda a estrutura antes de criar arquivos novos.
-3. Prefira commits pequenos e com propósito claro.
-4. Separe documentação, código e assets.
-5. Não sobrescreva arquivos importantes sem necessidade.
-6. Mantenha nomes consistentes de pastas e arquivos.
-7. Quando adicionar uma função nova, atualize a documentação junto.
-
-## Prioridades atuais
-
-- organizar a base do projeto
-- manter a documentação viva
-- separar cada sistema em sua própria pasta
-- deixar o repositório pronto para crescimento futuro
-
-## Observação
-
-Este repositório foi pensado para crescer com o projeto. A ideia é começar simples e evoluir sem bagunça.
+A organização de Mundo Torajo é uma base de documentação e pré-produção. Pastas de capítulos possuem arquivos de orientação; código, mapas finais e assets só devem ser marcados como existentes quando forem realmente adicionados.
