@@ -127,3 +127,14 @@ Cada área revisitada retoma uma habilidade:
 - **Recompensa narrativa:** iniciar a cutscene final “O Eco Azul” e ativar `C4_REFLECTION_RESOLVED`.
 
 O encontro segue o [Sistema de batalhas por turnos](../../../03_SISTEMAS/SISTEMA_DE_BATALHAS_POR_TURNOS.md). Não há limite de tempo nem teste de reflexo; a tensão vem da leitura de padrões e da narrativa. ZERAL continua restrito ao pós-créditos.
+
+
+## Combate e inimigos — especificação adicionada
+**Identidade do capítulo:** atraso, antecipação, escolhas e quebra de simetria.
+
+- **Eco Desalinhado:** Eco do Laboratório e Eco da Praça. Repete a última direção/interação com atraso; variar a sequência e esperar a cópia executar a ação antiga abre uma janela segura.
+- **Fragmento de Superfície:** Eco da Galeria e corredores espelhados da Matriz Central. Cria passagens refletidas falsas; comparar diferenças persistentes e alinhar painéis revela a rota real.
+- **Chefe final — Reflexo:** Sala do Espelho, arena lateral por turnos. Imita comandos com atraso, antecipa escolhas repetidas e exige combinar os três selos para quebrar a simetria.
+- **Limite narrativo:** Reflexo não é ZERAL. ZERAL continua restrito ao pós-créditos.
+
+Detalhes completos: [Catálogo de inimigos e encontros](../../../03_SISTEMAS/CATALOGO_DE_INIMIGOS_E_ENCONTROS.md).
