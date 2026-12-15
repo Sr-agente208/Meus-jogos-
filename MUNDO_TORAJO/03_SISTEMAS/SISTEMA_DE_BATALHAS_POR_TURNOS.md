@@ -123,6 +123,26 @@ O jogador não deve matar necessariamente a entidade. O objetivo pode ser interr
 - Indicadores por texto e símbolo, não apenas por cor.
 - Mensagens importantes podem ser revistas no registro de batalha.
 
+## 13. Diferença entre chefe e inimigo comum
+
+O sistema por turnos é reservado aos quatro confrontos de chefe. Inimigos comuns usam confrontos de campo integrados à exploração top-down: perseguição, varredura, controle de território, imitação ou engano ambiental. Eles não abrem a arena lateral e não são versões menores dos chefes.
+
+A lista oficial de territórios, padrões, avisos e contrajogos está em [Catálogo de inimigos e encontros](CATALOGO_DE_INIMIGOS_E_ENCONTROS.md).
+
+### Chefes por capítulo
+- **Capítulo 1 — Protocolo de Contenção C-01:** chefe ambiental tutorial no Laboratório de Contenção; válvulas, circuitos e estabilização. O Vigia de Serviço continua como perseguidor, não chefe.
+- **Capítulo 2 — Repetidor:** Central de Comunicações; autenticidade de sinal, frequência e roteamento.
+- **Capítulo 3 — Arquivista:** Anel de Contenção; ordenação, consistência e restauração de memória.
+- **Capítulo 4 — Reflexo:** Sala do Espelho; imitação, antecipação e quebra de simetria. ZERAL permanece fora da luta.
+
+### Inimigos comuns por capítulo
+- Capítulo 1: Vigia de Serviço e Faísca Errante.
+- Capítulo 2: Eco Isca e Nó Parasita.
+- Capítulo 3: Indexador e Duplicata de Memória.
+- Capítulo 4: Eco Desalinhado e Fragmento de Superfície.
+
+Cada inimigo comum precisa de território, sinal de preparação, padrão, contrajogo e condição de saída próprios. Não compartilhar o mesmo comportamento mudando apenas velocidade ou aparência.
+
 ## 12. Critérios de aceite
 - [ ] A transição entre exploração e batalha funciona sem recarregar a página.
 - [ ] Todos os comandos têm descrição contextual.
