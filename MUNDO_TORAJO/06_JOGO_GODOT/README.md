@@ -15,8 +15,9 @@
 - WASD ou setas: mover.
 - E: interagir com terminal, registros e checkpoint; confirmar a sequência do terminal.
 - J: abrir/fechar o arquivo de registros coletados.
-- F5: salvar progresso em arquivo local.
+- F5: salvar progresso manualmente em arquivo local.
 - F9: carregar o último salvamento local.
+- O jogo também salva automaticamente ao coletar registros, ativar energia e liberar a saída.
 - Backspace: apagar dígito no terminal.
 - Esc: fechar o terminal.
 - R: reiniciar a demonstração.
