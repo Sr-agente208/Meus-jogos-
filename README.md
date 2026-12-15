@@ -7,7 +7,7 @@ Repositório principal para projetos, protótipos e documentação de desenvolvi
 ### Mundo Torajo — Algorithomus
 Projeto de terror psicológico e tecnológico, estruturado em quatro capítulos.
 
-**[Abrir documentação completa](MUNDO_TORAJO/README.md)**
+**[Abrir documentação completa](MUNDO_TORAJO/README.md)** · **[Pacote de transferência para Muse](MUNDO_TORAJO/00_GDD/PACOTE_DE_TRANSFERENCIA_MUSE.md)**
 
 **[Jogar o protótipo web — Capítulo 1](MUNDO_TORAJO/05_PROTOTIPO_WEB/index.html)** · [Como executar](MUNDO_TORAJO/05_PROTOTIPO_WEB/README.md)
 
