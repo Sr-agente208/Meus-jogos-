@@ -31,5 +31,9 @@ Nenhum bloqueio de progressão, perda de save, pista obrigatória inacessível o
 - [ ] Confirmar que o Vigia não causa dano durante a leitura do terminal.
 - [ ] Confirmar que a Faísca exibe aviso antes do pulso e só causa dano durante a fase ativa.
 - [ ] Confirmar que perder Integridade retorna ao checkpoint sem travar movimento.
+- [ ] Confirmar que abrir o diário com J pausa o jogador e os inimigos.
+- [ ] Confirmar que fechar o diário com J ou ESC restaura o movimento normalmente.
+- [ ] Confirmar que abrir/fechar o terminal com E/ESC também restaura o movimento.
+- [ ] Confirmar que alternar diário e terminal não deixa o jogador permanentemente pausado.
 - [ ] Confirmar que B abre a arena C-01 e ESC retorna à exploração.
 - [ ] Executar o projeto no Godot 4.x e corrigir erros de parser/runtime antes de marcar os itens como aprovados.
