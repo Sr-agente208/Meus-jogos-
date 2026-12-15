@@ -34,11 +34,14 @@
 - [ ] Separar sistemas em cenas e scripts modulares.
 - [x] Criar uma primeira arena de teste por turnos para o Protocolo C-01 (validação no Godot ainda pendente).
 - [ ] Evoluir a arena C-01 para controlador compartilhado de batalhas por turnos e integração narrativa.
-- [ ] Implementar a máquina de estados do Vigia e a Faísca Errante no mapa do Capítulo 1.
+- [x] Implementar protótipos iniciais do Vigia e da Faísca Errante no mapa de teste do Capítulo 1.
+- [ ] Evoluir os protótipos para máquinas de estados completas, colisões de navegação e contrajogos do mapa final.
 - [ ] Criar testes de padrões, avisos, contrajogos, checkpoint e acessibilidade antes de avançar aos capítulos 2–4.
-- [ ] Criar inventário básico.
+- [x] Criar arquivo/diário básico para consultar registros coletados.
+- [ ] Criar inventário de itens e recursos.
 - [ ] Criar HUD e configurações básicas.
-- [ ] Implementar save e checkpoint.
+- [x] Implementar salvamento local manual (F5/F9) e checkpoint local.
+- [ ] Testar save/load em execução real e ampliar persistência para todos os estados de capítulo.
 
 ## Etapa 4 — Produção por capítulo
 - [ ] Capítulo 1 — O Primeiro Contato.
