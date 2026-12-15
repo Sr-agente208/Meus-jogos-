@@ -16,6 +16,7 @@ O jogo principal será desenvolvido em Godot 4.x, integralmente em 2D. O protót
 - [GDD e visão geral](MUNDO_TORAJO/00_GDD/RESUMO_GERAL.md)
 - [Diretriz visual — jogo inteiramente em 2D](MUNDO_TORAJO/00_GDD/DIRETRIZ_VISUAL_2D.md)
 - [Diretriz técnica — Godot 2D](MUNDO_TORAJO/00_GDD/DIRETRIZ_TECNICA_GODOT.md)
+- [Controles e acessibilidade — Godot](MUNDO_TORAJO/06_JOGO_GODOT/CONTROLES_E_ACESSIBILIDADE.md)
 - [Mapa macro de Verade](MUNDO_TORAJO/00_GDD/MAPA_MACRO_VERADE.md)
 - [Capítulo 1 — O Primeiro Contato](MUNDO_TORAJO/01_CAPITULOS/CAPITULO_01_O_PRIMEIRO_CONTATO/PLANO_DE_PRODUCAO.md)
 - [Capítulo 2 — Ecos de Verade](MUNDO_TORAJO/01_CAPITULOS/CAPITULO_02_ECOS_DE_VERADE/PLANO_DE_PRODUCAO.md)
