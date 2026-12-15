@@ -30,6 +30,7 @@
 - Movimento 2D com colisão e animação procedural provisória do protagonista (oscilação leve ao andar e direção do olhar).
 - Sala inicial esquemática, terminal com sequência 208, dois registros, Vigia com patrulha/perseguição, Faísca Errante com ciclo de aviso/pulso, integridade e checkpoint local.
 - Estrutura separada para cenas e scripts.
+- Vigia de Serviço e Faísca Errante agora possuem cenas e scripts visuais independentes (`scenes/vigia.tscn`, `scenes/faisca.tscn`), instanciados pela cena principal; a lógica de encontro permanece coordenada pelo protótipo do capítulo.
 
 ## Estado atual do protótipo de Capítulo 1
 - O Vigia patrulha perto do ponto inicial e persegue quando o jogador entra em seu raio de atenção.
