@@ -2,20 +2,21 @@
 
 Projeto de terror psicológico e tecnológico ambientado em uma interpretação de fã do universo Mundo Torajo.
 
-> **Estado atual:** há documentação de pré-produção e um protótipo web 2D inicial do Capítulo 1. O protótipo é uma prova de conceito com formas provisórias; não representa os quatro capítulos completos nem uma versão final.
+> **Estado atual:** documentação de pré-produção e fundação inicial do projeto principal em Godot 4.x 2D. O protótipo web anterior foi preservado como referência de mecânicas. Ainda não representa os quatro capítulos completos nem uma versão final.
 
 ## Comece por aqui
 0. [Pacote de transferência para Muse](00_GDD/PACOTE_DE_TRANSFERENCIA_MUSE.md) — decisões obrigatórias, estado real, links e ordem de continuidade.
 1. [Visão geral e GDD](00_GDD/RESUMO_GERAL.md)
 2. [Diretriz visual — jogo inteiramente em 2D](00_GDD/DIRETRIZ_VISUAL_2D.md)
-3. [Guia de conteúdo](00_GDD/GUIA_DE_CONTEUDO.md)
-4. [Mapa macro de Verade](00_GDD/MAPA_MACRO_VERADE.md)
-5. [Lore e continuidade](02_LORE/LORE_E_CONTINUIDADE.md)
-6. [Registros coletáveis — rascunho](02_LORE/REGISTROS_COLETAVEIS_RASCUNHO.md)
-7. [Capítulos](01_CAPITULOS/README.md)
-8. [Sistemas técnicos](03_SISTEMAS/README.md)
-9. [Plano de produção](04_PRODUCAO/ROADMAP.md)
-10. [Plano de testes](04_PRODUCAO/PLANO_DE_TESTES.md)
+3. [Diretriz técnica — Godot 2D](00_GDD/DIRETRIZ_TECNICA_GODOT.md)
+4. [Guia de conteúdo](00_GDD/GUIA_DE_CONTEUDO.md)
+5. [Mapa macro de Verade](00_GDD/MAPA_MACRO_VERADE.md)
+6. [Lore e continuidade](02_LORE/LORE_E_CONTINUIDADE.md)
+7. [Registros coletáveis — rascunho](02_LORE/REGISTROS_COLETAVEIS_RASCUNHO.md)
+8. [Capítulos](01_CAPITULOS/README.md)
+9. [Sistemas técnicos](03_SISTEMAS/README.md)
+10. [Plano de produção](04_PRODUCAO/ROADMAP.md)
+11. [Plano de testes](04_PRODUCAO/PLANO_DE_TESTES.md)
 
 ## Capítulos
 - [01 — O Primeiro Contato](01_CAPITULOS/CAPITULO_01_O_PRIMEIRO_CONTATO/PLANO_DE_PRODUCAO.md)
@@ -31,7 +32,8 @@ MUNDO_TORAJO/
 ├── 02_LORE/      continuidade e documentos coletáveis
 ├── 03_SISTEMAS/  especificação de sistemas e matriz de áudio/assets
 ├── 04_PRODUCAO/  roadmap e plano de testes
-└── 05_PROTOTIPO_WEB/ protótipo jogável 2D no navegador
+├── 05_PROTOTIPO_WEB/ protótipo web legado, preservado como referência
+└── 06_JOGO_GODOT/ projeto principal Godot 4.x, integralmente 2D
 ```
 
 ## Escopo
