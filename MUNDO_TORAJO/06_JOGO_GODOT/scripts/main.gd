@@ -122,7 +122,7 @@ func _process(delta: float) -> void:
 		queue_redraw()
 		return
 
-	if powered:
+	if powered and not terminal_open and not journal_open:
 		# Vigia: patrulha em sua área e só acelera quando o jogador se aproxima.
 		var distance_to_player := player.global_position.distance_to(entity_position)
 		if distance_to_player < 250.0:
@@ -235,7 +235,8 @@ func _load_progress() -> void:
 		status_message = "NENHUM SAVE ENCONTRADO. Ative um checkpoint ou use F5."
 		return
 	player.global_position = Vector2(data.get_value("progress", "player_x", PLAYER_START.x), data.get_value("progress", "player_y", PLAYER_START.y))
-	records_found = data.get_value("progress", "records_found", [false, false])
+	var loaded_records: Array = data.get_value("progress", "records_found", [false, false])
+	records_found = [bool(loaded_records[0]), bool(loaded_records[1])] if loaded_records.size() >= 2 else [false, false]
 	terminal_solved = data.get_value("progress", "terminal_solved", false)
 	powered = data.get_value("progress", "powered", false)
 	door_open = data.get_value("progress", "door_open", false)
