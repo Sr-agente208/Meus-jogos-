@@ -1,0 +1,13 @@
+# Godot editor/cache
+.godot/
+.import/
+.export/
+
+# Exported builds
+build/
+dist/
+*.exe
+*.apk
+*.aab
+*.pck
+*.zip
