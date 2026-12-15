@@ -1,7 +1,7 @@
-# Especificação — Controles mobile
+# Especificação legada — Controles mobile para web
 
-## Objetivo
-Permitir que a demo 2D seja jogada em celulares sem depender de teclado físico, mantendo a interface limpa e sem cobrir informações essenciais.
+## Situação
+Este documento descreve uma proposta para o protótipo web antigo. A implementação principal agora é Godot 4.x 2D; usar a especificação Godot vigente para novos controles.
 
 ## Layout proposto
 - Direcional virtual no canto inferior esquerdo.
@@ -44,3 +44,6 @@ Permitir que a demo 2D seja jogada em celulares sem depender de teclado físico,
 - [ ] Layout funciona em orientação retrato e paisagem.
 
 **Status:** especificação criada; controles ainda não implementados.
+
+
+**Especificação vigente:** [Controles e acessibilidade no Godot](../06_JOGO_GODOT/CONTROLES_E_ACESSIBILIDADE.md).
