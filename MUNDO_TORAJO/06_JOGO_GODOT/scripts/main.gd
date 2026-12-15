@@ -211,7 +211,7 @@ func _update_vigia(delta: float) -> void:
 
 	vigia_visual.position = entity_position
 	vigia_visual.visible = true
-	vigia_visual.call("set_alert", vigia_state == "PERSEGUIÇÃO" or vigia_state == "INVESTIGAÇÃO")
+	vigia_visual.call("set_behavior_state", vigia_state)
 	if distance_to_player < 30.0 and vigia_state == "PERSEGUIÇÃO":
 		_apply_integrity_damage(12.0 * delta, "O VIGIA INTERCEPTOU VOCÊ")
 
@@ -352,6 +352,14 @@ func _load_progress() -> void:
 	checkpoint_position = Vector2(data.get_value("progress", "checkpoint_x", PLAYER_START.x), data.get_value("progress", "checkpoint_y", PLAYER_START.y))
 	terminal_open = false
 	journal_open = false
+	vigia_state = "PATRULHA"
+	vigia_search_time = 0.0
+	vigia_last_known_player_position = entity_patrol_origin
+	noise_time = 0.0
+	vigia_visual.position = entity_position
+	vigia_visual.visible = powered
+	vigia_visual.call("set_behavior_state", "PATRULHA")
+	faisca_visual.call("set_state", spark_state)
 	player.set_physics_process(true)
 	if door_open and is_instance_valid(door_body):
 		door_body.queue_free()
@@ -374,6 +382,15 @@ func _reset_demo() -> void:
 	integrity = 100.0
 	entity_position = Vector2(690, 110)
 	entity_patrol_origin = entity_position
+	vigia_state = "PATRULHA"
+	vigia_search_time = 0.0
+	vigia_last_known_player_position = entity_patrol_origin
+	noise_position = Vector2.ZERO
+	noise_time = 0.0
+	vigia_visual.position = entity_position
+	vigia_visual.visible = false
+	vigia_visual.call("set_behavior_state", "PATRULHA")
+	faisca_visual.call("set_state", 0)
 	spark_state = 0
 	spark_state_time = 0.0
 	checkpoint_active = false
