@@ -37,3 +37,8 @@ Nenhum bloqueio de progressão, perda de save, pista obrigatória inacessível o
 - [ ] Confirmar que alternar diário e terminal não deixa o jogador permanentemente pausado.
 - [ ] Confirmar que B abre a arena C-01 e ESC retorna à exploração.
 - [ ] Executar o projeto no Godot 4.x e corrigir erros de parser/runtime antes de marcar os itens como aprovados.
+
+- [ ] Confirmar que a barra de Integridade Digital acompanha o valor atual e muda de faixa visual.
+- [ ] Confirmar que os objetivos do HUD atualizam após restaurar energia e coletar registros.
+- [ ] Confirmar que o HUD não cobre o jogador, os avisos da Faísca nem os painéis de leitura.
+- [ ] Confirmar que a mensagem de estado permanece legível acima da faixa inferior do HUD.
