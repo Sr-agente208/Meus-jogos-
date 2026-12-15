@@ -1,0 +1,62 @@
+# GDD — ALGORTHOMUS.EXE
+
+## Identidade
+
+- **Projeto:** Mundo Torajo — Algorithomus
+- **Gênero:** terror psicológico, exploração, suspense e mistério tecnológico
+- **Formato narrativo:** campanha dividida em quatro capítulos
+- **Cenário principal:** Verade e instalações relacionadas
+- **Tom:** atmosfera inquietante, investigação, corrupção digital e revelações graduais
+- **Referência de estrutura:** jogos episódicos de terror com capítulos marcantes e ganchos narrativos; a identidade, personagens e acontecimentos devem ser originais.
+
+## Premissa
+
+O jogador investiga acontecimentos ligados ao Algorithomus e a um complexo de pesquisas em Verade. A exploração revela registros incompletos, ambientes corrompidos e indícios de que o fenômeno evoluiu além do que seus pesquisadores compreendiam.
+
+A narrativa começa como uma investigação de laboratório e cresce até revelar o Núcleo Azul. O encerramento, **O Eco Azul**, conclui o arco do primeiro jogo e deixa uma pista para uma próxima aventura.
+
+## Ordem dos capítulos
+
+1. **Capítulo 1 — O Primeiro Contato**
+2. **Capítulo 2 — Ecos de Verade**
+3. **Capítulo 3 — O Despertar Azul**
+4. **Capítulo 4 — O Eco Azul**
+
+**Gancho pós-créditos:** O Código Fantasma. ZERAL fica reservado para o próximo jogo e não deve ser usado como antagonista principal desta campanha.
+
+## Pilares de experiência
+
+- Exploração equilibrada, com objetivos compreensíveis.
+- Terror psicológico e tecnológico, sem depender de sustos constantes.
+- Entidades misteriosas, com aparições bem dosadas.
+- Puzzles integrados ao cenário e à narrativa.
+- Documentos, gravações e detalhes ambientais que recompensam curiosidade.
+- Progressão clara entre capítulos e cliffhangers que motivam a continuação.
+
+## Sistemas centrais planejados
+
+- Corrupção/Integridade digital.
+- Sanidade Algorítmica e mudanças graduais de interface.
+- IA de entidade com estados de comportamento.
+- Inventário, documentos e itens de missão.
+- Puzzles e flags narrativas.
+- Cutscenes e diálogos.
+- Save com checkpoints e slots.
+- Áudio dinâmico e acessibilidade.
+
+Os detalhes técnicos existentes estão listados em [Sistemas](../03_SISTEMAS/README.md).
+
+## Direção visual e sonora
+
+- Paleta de referência: azul, preto, roxo e tons neutros; usar cores de alerta com parcimônia.
+- Glitches devem comunicar corrupção ou informação narrativa, sem prejudicar a leitura.
+- Silêncio, ruído ambiente e assinaturas sonoras ajudam a construir suspense.
+- Interface minimalista e legível, com distorções pontuais.
+
+## Final planejado — O Eco Azul
+
+A campanha termina com o despertar do Núcleo Azul e uma revelação feita pelo reflexo do jogador: algo observava os acontecimentos enquanto o jogador avançava. O encerramento usa um sinal dourado e a identificação enigmática **ZERAL_//** como teaser, sem explicar sua origem.
+
+## Escopo e status
+
+Este GDD reúne decisões narrativas e propostas de design. Mapas detalhados, diálogos finais, modelos, scripts, código e builds devem ser produzidos e validados em etapas futuras.
