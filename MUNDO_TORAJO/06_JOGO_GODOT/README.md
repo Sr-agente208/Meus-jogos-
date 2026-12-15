@@ -46,5 +46,11 @@ Não adicionar modelos, cenários ou sistemas 3D. Toda profundidade visual será
 ## Controles e acessibilidade
 Consulte [CONTROLES_E_ACESSIBILIDADE.md](CONTROLES_E_ACESSIBILIDADE.md) para a especificação de teclado, touch, controle físico e opções de acessibilidade.
 
+## Combate e inimigos
+- [Catálogo de inimigos e encontros](../03_SISTEMAS/CATALOGO_DE_INIMIGOS_E_ENCONTROS.md): territórios, padrões, contrajogos e chefes de cada capítulo.
+- [Sistema de batalhas por turnos](../03_SISTEMAS/SISTEMA_DE_BATALHAS_POR_TURNOS.md): arquitetura de encontros de chefe.
+
+Inimigos comuns são encontros de campo top-down; chefes usam arenas laterais por turnos. Os dois formatos não devem ser confundidos.
+
 ## Referências de design
 Consulte os planos dos quatro capítulos em `../01_CAPITULOS/`, a [diretriz técnica Godot](../00_GDD/DIRETRIZ_TECNICA_GODOT.md) e o [sistema de batalhas por turnos](../03_SISTEMAS/SISTEMA_DE_BATALHAS_POR_TURNOS.md).
