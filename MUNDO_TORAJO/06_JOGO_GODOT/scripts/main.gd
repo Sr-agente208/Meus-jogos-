@@ -236,7 +236,19 @@ func _draw() -> void:
 
 	draw_rect(EXIT_RECT, Color("#65e5ed") if door_open else Color("#6b3d75"))
 
-	# Ponto de checkpoint com estado visual inequívoco.\n\tdraw_circle(CHECKPOINT_POSITION, 16.0, Color("#8feef2", 0.22))\n\tdraw_circle(CHECKPOINT_POSITION, 8.0, Color("#8feef2") if checkpoint_active else Color("#766b9c"))\n\tdraw_string(ThemeDB.fallback_font, CHECKPOINT_POSITION + Vector2(-35, 30), "CHECKPOINT", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#8feef2"))\n\n\t# Faixa da Faísca Errante: amarelo = aviso, vermelho = pulso ativo.\n\tvar spark_color := Color("#e7bd63", 0.22) if spark_state == 0 else (Color("#ffca58", 0.55) if spark_state == 1 else Color("#ff557c", 0.72))\n\tdraw_rect(SPARK_RECT, spark_color)\n\tdraw_rect(SPARK_RECT, Color("#ffca58") if spark_state == 1 else Color("#ff557c"), false, 2.0)\n\tdraw_string(ThemeDB.fallback_font, Vector2(SPARK_RECT.position.x, SPARK_RECT.position.y - 8), "FAISCA: " + ("AVISO" if spark_state == 1 else ("PULSO" if spark_state == 2 else "INATIVA")), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color.WHITE)\n\n\tif powered:\n\t\tdraw_circle(entity_position, 17.0, Color("#ff557c"))
+	# Ponto de checkpoint com estado visual inequívoco.
+	draw_circle(CHECKPOINT_POSITION, 16.0, Color("#8feef2", 0.22))
+	draw_circle(CHECKPOINT_POSITION, 8.0, Color("#8feef2") if checkpoint_active else Color("#766b9c"))
+	draw_string(ThemeDB.fallback_font, CHECKPOINT_POSITION + Vector2(-35, 30), "CHECKPOINT", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#8feef2"))
+
+	# Faixa da Faísca Errante: amarelo = aviso, vermelho = pulso ativo.
+	var spark_color := Color("#e7bd63", 0.22) if spark_state == 0 else (Color("#ffca58", 0.55) if spark_state == 1 else Color("#ff557c", 0.72))
+	draw_rect(SPARK_RECT, spark_color)
+	draw_rect(SPARK_RECT, Color("#ffca58") if spark_state == 1 else Color("#ff557c"), false, 2.0)
+	draw_string(ThemeDB.fallback_font, Vector2(SPARK_RECT.position.x, SPARK_RECT.position.y - 8), "FAISCA: " + ("AVISO" if spark_state == 1 else ("PULSO" if spark_state == 2 else "INATIVA")), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color.WHITE)
+
+	if powered:
+		draw_circle(entity_position, 17.0, Color("#ff557c"))
 		draw_circle(entity_position + Vector2(-5, -3), 2.0, Color("#160b20"))
 		draw_circle(entity_position + Vector2(5, -3), 2.0, Color("#160b20"))
 
