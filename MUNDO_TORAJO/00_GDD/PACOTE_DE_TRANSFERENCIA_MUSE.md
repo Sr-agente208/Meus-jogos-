@@ -61,7 +61,7 @@ Referências: [Sistemas técnicos](../03_SISTEMAS/README.md) · [Especificação
 - Sem áudio, salvamento persistente, controles mobile ou suporte a controle físico.
 - O progresso reinicia ao atualizar a página.
 - É uma prova de conceito do primeiro capítulo, não os quatro capítulos completos.
-- Testar no navegador real antes de declarar qualquer correção ou recurso como validado.
+- Abrir o projeto no editor Godot 4.x e testar em execução real antes de declarar qualquer correção ou recurso como validado.
 
 Abrir o projeto principal: [README Godot](../06_JOGO_GODOT/README.md) · [project.godot](../06_JOGO_GODOT/project.godot) · [Cena principal](../06_JOGO_GODOT/scenes/main.tscn) · [Script principal](../06_JOGO_GODOT/scripts/main.gd). Referência legada: [protótipo web](../05_PROTOTIPO_WEB/README.md).
 
