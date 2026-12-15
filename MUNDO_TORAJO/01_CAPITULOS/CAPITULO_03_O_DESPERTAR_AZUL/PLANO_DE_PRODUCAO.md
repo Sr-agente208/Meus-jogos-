@@ -121,3 +121,14 @@ O Setor de Memória deve ter uma rota principal legível e duas salas laterais o
 - **Recompensa narrativa:** liberar a Câmara do Núcleo e ativar `C3_ARCHIVIST_CONTAINED`.
 
 O encontro segue o [Sistema de batalhas por turnos](../../../03_SISTEMAS/SISTEMA_DE_BATALHAS_POR_TURNOS.md). Registros opcionais ajudam na análise, mas não são obrigatórios para vencer.
+
+
+## Combate e inimigos — especificação adicionada
+**Identidade do capítulo:** memória, ordenação, duplicação e consistência.
+
+- **Indexador:** Arquivo de Pesquisa e corredores do Setor de Memória. Faz varreduras em cone, marca a última posição e fecha temporariamente uma porta; esconder-se atrás de painéis e desligar o projetor neutraliza a ameaça.
+- **Duplicata de Memória:** Galeria de Observação e salas laterais do Setor de Memória. Repete a última rota do jogador com atraso; mudar o caminho e usar um marcador de memória conduz a cópia para uma rota vazia.
+- **Chefe — Arquivista:** Anel de Contenção, arena lateral por turnos. Sua mecânica exclusiva é validar sequência, distinguir registros originais de duplicados e restaurar a ordem da memória.
+- **Vitória de campo:** os inimigos comuns são interrompidos por contrajogo ambiental; não se transformam em chefes menores.
+
+Detalhes completos: [Catálogo de inimigos e encontros](../../../03_SISTEMAS/CATALOGO_DE_INIMIGOS_E_ENCONTROS.md).
