@@ -114,7 +114,13 @@ O desenho representa conexões de gameplay, não escala arquitetônica. Criar ro
 - O elevador conclui o capítulo e prepara o próximo sem revelar ZERAL.
 
 
-## Implementação parcial no protótipo Godot\n- O Vigia já possui patrulha simplificada e perseguição por proximidade na sala de teste.\n- A Faísca já possui ciclo visual de aviso e pulso em uma faixa de perigo.\n- Há um checkpoint local ativável próximo ao ponto inicial, com retorno após perda de Integridade.\n- Estes elementos ainda usam formas e cores provisórias; não equivalem à implementação final de áreas, sprites e IA.\n\n## Combate e inimigos — especificação adicionada
+## Implementação parcial no protótipo Godot
+- O Vigia já possui patrulha simplificada e perseguição por proximidade na sala de teste.
+- A Faísca já possui ciclo visual de aviso e pulso em uma faixa de perigo.
+- Há um checkpoint local ativável próximo ao ponto inicial, com retorno após perda de Integridade.
+- Estes elementos ainda usam formas e cores provisórias; não equivalem à implementação final de áreas, sprites e IA.
+
+## Combate e inimigos — especificação adicionada
 **Identidade do capítulo:** energia, espaço apertado e segurança industrial.
 
 - **Vigia de Serviço:** inimigo comum de perseguição no Corredor de Serviço. Patrulha, detecta linha de visão e investiga ruídos. O jogador quebra a linha de visão, usa cobertura e portas corta-fogo; não existe batalha por turnos contra ele.
