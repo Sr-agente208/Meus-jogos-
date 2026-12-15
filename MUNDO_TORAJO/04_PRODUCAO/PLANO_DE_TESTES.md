@@ -42,3 +42,7 @@ Nenhum bloqueio de progressão, perda de save, pista obrigatória inacessível o
 - [ ] Confirmar que os objetivos do HUD atualizam após restaurar energia e coletar registros.
 - [ ] Confirmar que o HUD não cobre o jogador, os avisos da Faísca nem os painéis de leitura.
 - [ ] Confirmar que a mensagem de estado permanece legível acima da faixa inferior do HUD.
+- [ ] Confirmar que a animação procedural do protagonista só oscila durante movimento e retorna ao repouso ao parar.
+- [ ] Confirmar que a direção do olhar acompanha as oito direções sem distorcer a colisão.
+- [ ] Confirmar que a animação visual não altera a posição física nem causa tremor em paredes.
+- [ ] Conferir a especificação de sprites antes de importar artes finais.
