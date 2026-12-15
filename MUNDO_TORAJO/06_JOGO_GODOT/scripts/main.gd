@@ -82,6 +82,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		queue_redraw()
 		return
 
+	if event.keycode == KEY_B:
+		get_tree().change_scene_to_file("res://scenes/battle_arena.tscn")
+		return
+
 	if event.keycode == KEY_R:
 		_reset_demo()
 
