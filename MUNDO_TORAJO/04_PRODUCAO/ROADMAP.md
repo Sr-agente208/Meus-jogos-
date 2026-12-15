@@ -15,9 +15,11 @@
 - [x] Criar mapas esquemáticos e fluxo de áreas.
 - [x] Especificar puzzles e soluções.
 - [x] Criar fichas iniciais de entidades e estados de IA.
+- [x] Definir um chefe e dois inimigos comuns exclusivos por capítulo, com território e contrajogo.
+- [x] Separar batalhas de chefe por turnos de encontros de campo top-down.
 - [x] Planejar cutscenes com IDs e gatilhos.
 - [x] Criar matriz de áudio e assets.
-- [ ] Produzir e validar mapas de greybox em Godot 2D.
+- [ ] Produzir e validar mapas de greybox em Godot 2D, incluindo os territórios de cada inimigo e as quatro arenas de chefe.
 - [ ] Escrever diálogos e documentos coletáveis definitivos.
 - [ ] Criar fichas visuais finais das entidades.
 
@@ -28,6 +30,9 @@
 - [ ] Abrir o projeto no Godot e corrigir erros de importação/parser.
 - [ ] Testar movimento, colisões, interação, sequência do terminal e saída em execução real.
 - [ ] Separar sistemas em cenas e scripts modulares.
+- [ ] Implementar primeiro o controlador compartilhado de batalhas por turnos e a arena do Protocolo C-01.
+- [ ] Implementar a máquina de estados do Vigia e a Faísca Errante no mapa do Capítulo 1.
+- [ ] Criar testes de padrões, avisos, contrajogos, checkpoint e acessibilidade antes de avançar aos capítulos 2–4.
 - [ ] Criar inventário básico.
 - [ ] Criar HUD e configurações básicas.
 - [ ] Implementar save e checkpoint.
