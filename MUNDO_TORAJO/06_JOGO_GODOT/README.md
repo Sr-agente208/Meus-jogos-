@@ -43,5 +43,8 @@
 
 Não adicionar modelos, cenários ou sistemas 3D. Toda profundidade visual será construída com composição, camadas, parallax, iluminação e efeitos 2D.
 
+## Controles e acessibilidade
+Consulte [CONTROLES_E_ACESSIBILIDADE.md](CONTROLES_E_ACESSIBILIDADE.md) para a especificação de teclado, touch, controle físico e opções de acessibilidade.
+
 ## Referências de design
 Consulte os planos dos quatro capítulos em `../01_CAPITULOS/`, a [diretriz técnica Godot](../00_GDD/DIRETRIZ_TECNICA_GODOT.md) e o [sistema de batalhas por turnos](../03_SISTEMAS/SISTEMA_DE_BATALHAS_POR_TURNOS.md).
