@@ -317,9 +317,27 @@ func _draw() -> void:
 		draw_circle(entity_position + Vector2(-5, -3), 2.0, Color("#160b20"))
 		draw_circle(entity_position + Vector2(5, -3), 2.0, Color("#160b20"))
 
-	draw_string(ThemeDB.fallback_font, Vector2(24, 22), "ALGORTHOMUS.EXE  //  CAPÍTULO 01 — PROTÓTIPO GODOT 2D", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("#a98cff"))
-	draw_string(ThemeDB.fallback_font, Vector2(24, 510), "INTEGRIDADE DIGITAL: " + str(roundi(integrity)) + "%", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("#8feef2"))
-	draw_string(ThemeDB.fallback_font, Vector2(420, 510), "REGISTROS: " + str(records_found.count(true)) + " / 2", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("#8feef2"))
+	# HUD: cabeçalho, objetivos e integridade sempre legíveis.
+	draw_rect(Rect2(0, 0, 960, 62), Color("#080812", 0.88))
+	draw_rect(Rect2(0, 0, 960, 62), Color("#514878", 0.9), false, 1.0)
+	draw_string(ThemeDB.fallback_font, Vector2(24, 25), "ALGORTHOMUS.EXE", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color("#b99cff"))
+	draw_string(ThemeDB.fallback_font, Vector2(24, 46), "CAPÍTULO 01 // O PRIMEIRO CONTATO", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#8feef2"))
+	draw_string(ThemeDB.fallback_font, Vector2(650, 24), "OBJETIVOS", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#b99cff"))
+	var objective_terminal := "✓ Energia restaurada" if terminal_solved else "○ Restaurar energia"
+	var objective_records := "✓ Registros 2/2" if records_found.count(true) == 2 else "○ Registros " + str(records_found.count(true)) + "/2"
+	draw_string(ThemeDB.fallback_font, Vector2(650, 43), objective_terminal + "  |  " + objective_records, HORIZONTAL_ALIGNMENT_LEFT, 290, 10, Color.WHITE)
+
+	draw_rect(Rect2(18, 465, 924, 58), Color("#080812", 0.9))
+	draw_rect(Rect2(18, 465, 924, 58), Color("#514878", 0.8), false, 1.0)
+	draw_string(ThemeDB.fallback_font, Vector2(32, 488), "INTEGRIDADE DIGITAL", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#8feef2"))
+	draw_rect(Rect2(32, 497, 190, 10), Color("#282747"))
+	var integrity_color := Color("#8feef2") if integrity > 60.0 else (Color("#ffca58") if integrity > 30.0 else Color("#ff557c"))
+	draw_rect(Rect2(32, 497, 190.0 * clampf(integrity / 100.0, 0.0, 1.0), 10), integrity_color)
+	draw_string(ThemeDB.fallback_font, Vector2(232, 507), str(roundi(integrity)) + "%", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, integrity_color)
+	draw_string(ThemeDB.fallback_font, Vector2(330, 488), "REGISTROS: " + str(records_found.count(true)) + " / 2", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#8feef2"))
+	draw_string(ThemeDB.fallback_font, Vector2(330, 508), "CHECKPOINT: " + ("ATIVO" if checkpoint_active else "INATIVO"), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#b99cff"))
+	draw_string(ThemeDB.fallback_font, Vector2(570, 488), "WASD/SETAS: mover  |  E: interagir  |  J: arquivo", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
+	draw_string(ThemeDB.fallback_font, Vector2(570, 508), "F5: salvar  |  F9: carregar  |  B: chefe", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#c9c5ef"))
 
 	if journal_open:
 		draw_rect(Rect2(130, 95, 700, 350), Color("#090914", 0.97))
