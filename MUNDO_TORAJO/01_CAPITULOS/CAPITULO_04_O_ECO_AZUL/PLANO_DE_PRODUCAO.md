@@ -1,0 +1,116 @@
+# Capítulo 4 — O Eco Azul
+**Documento de produção | Status: planejado**
+
+## Objetivo do capítulo
+Concluir o primeiro jogo com uma resolução emocional e um mistério maior: o reflexo do jogador não está apenas repetindo seus movimentos. ZERAL permanece somente como pista pós-créditos.
+
+**Duração-alvo:** 50–70 minutos.  
+**Ritmo:** instabilidade → revisita de lugares → integração de mecânicas → confronto de ideias → epílogo.
+
+## Fluxo de áreas
+1. **Matriz central:** hub de transição e mapa dos setores em colapso.
+2. **Eco do laboratório:** versão alterada de uma área do Capítulo 1.
+3. **Eco da praça:** versão alterada da praça do Capítulo 2.
+4. **Eco da galeria:** versão alterada da Galeria do Capítulo 3.
+5. **Câmara de convergência:** puzzle final com as três mecânicas centrais.
+6. **Sala do espelho:** cena final.
+7. **Pós-créditos:** sinal breve e enigmático.
+
+## Mapa de navegação
+```text
+             [Eco do Laboratório]
+                    |
+[Matriz] -- [Câmara de Convergência] -- [Eco da Praça]
+                    |
+              [Eco da Galeria]
+                    |
+               [Sala do Espelho]
+                    |
+                  [Final]
+```
+As três áreas Eco podem ser visitadas em qualquer ordem. Cada uma fornece um selo de sincronização.
+
+## Objetivos
+- Investigar a Matriz central.
+- Recuperar três selos em áreas revisitadas.
+- Resolver a convergência.
+- Encontrar o reflexo na sala final.
+- Concluir o arco e assistir ao pós-créditos.
+
+## Puzzles
+### P1 — Três ecos
+Cada área revisitada retoma uma habilidade:
+- Laboratório: sequência lógica de energia.
+- Praça: identificação de sinal confiável.
+- Galeria: alinhamento de ondas.
+
+**Solução:** concluir um desafio curto em cada área e recuperar um selo. A ordem é livre.
+
+### P2 — Câmara de convergência
+**Objetivo:** combinar os três selos na sequência indicada por símbolos recorrentes dos capítulos anteriores.  
+**Solução:** energia → sinal → sincronização.  
+**Feedback:** a Matriz estabiliza temporariamente e abre a Sala do Espelho.
+
+### P3 — Reflexo independente
+**Objetivo:** observar três diferenças entre o ambiente e o reflexo.  
+**Solução:** interagir com os pontos em que o reflexo apresenta informação que não existe no cenário físico.  
+**Regra:** não é um teste de velocidade; o jogador pode observar com calma.
+
+## Presença proposta: O Reflexo
+- **Papel:** manifestação narrativa ligada ao Protocolo Espelho.
+- **Visual:** reflexo com atraso variável; depois, movimento independente e postura distinta.
+- **Estados:** imita → atrasa → antecipa → age por conta própria → fala.
+- **Regra de justiça:** os sinais de mudança são visíveis e graduais; nenhuma ação obrigatória depende de reação instantânea.
+- **Nota de continuidade:** não identificar o Reflexo como ZERAL.
+
+## Cutscenes
+### C4-01 — Matriz em colapso
+**Gatilho:** ativar o painel central.  
+**Duração:** 20 s.  
+**Ação:** mapa de Verade aparece em camadas e algumas áreas ficam fora de sincronia.
+
+### C4-02 — A sala do espelho
+**Gatilho:** entrar na sala.  
+**Duração:** 15 s.  
+**Ação:** o reflexo repete o movimento do jogador, para por um instante e então olha diretamente para a câmera.
+
+### C4-03 — O Eco Azul
+**Gatilho:** concluir a sequência final.  
+**Duração:** 35–45 s.  
+**Ação:** o Núcleo Azul ilumina a sala. O reflexo fala.  
+**Fala principal:** “Ele não acordou sozinho. Algo o observava… enquanto você jogava.”  
+**Ação final:** a interface perde sincronização; surge um símbolo dourado por poucos segundos.
+
+### Pós-créditos — O Código Fantasma
+**Duração:** 5–8 s.  
+**Tela:** fundo escuro, ruído breve e a identificação `ZERAL_//`.  
+**Regra:** não mostrar rosto, corpo, voz ou motivação de ZERAL neste jogo.
+
+## Plano de áudio
+- Matriz: camadas de ambientes dos três capítulos, filtradas.
+- Ecos: temas antigos com notas ausentes e ritmo alterado.
+- Convergência: três motivos musicais se unem.
+- Sala do espelho: silêncio antes da fala.
+- Pós-créditos: um único pulso digital e corte seco.
+
+## Assets necessários
+- Releituras dos cenários dos capítulos 1, 2 e 3.
+- Matriz central, sala do espelho e interfaces de sincronização.
+- Shader de reflexo com estados configuráveis.
+- Símbolos dos três selos e sequência final.
+- Áudio adaptativo, voz final e stinger pós-créditos.
+
+## Flags e checkpoints
+- `C4_SEAL_LAB`
+- `C4_SEAL_CITY`
+- `C4_SEAL_GALLERY`
+- `C4_CONVERGENCE_SOLVED`
+- `C4_REFLECTION_SCENE`
+- `C4_ENDING_SEEN`
+- Checkpoint ao obter cada selo e antes da Sala do Espelho.
+
+## Critérios de conclusão
+- As revisitas recompensam memória do jogador e não parecem repetição vazia.
+- A ordem livre das áreas é preservada.
+- A fala final permanece clara e central.
+- O pós-créditos provoca curiosidade sem revelar a sequência.
