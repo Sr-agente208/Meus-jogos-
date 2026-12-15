@@ -1,23 +1,22 @@
 # Capítulos — Algorithomus
 
-A campanha está organizada em quatro capítulos. Cada pasta deve concentrar os arquivos específicos daquele trecho do jogo.
+A campanha possui quatro capítulos, com pastas próprias para narrativa, mapas, puzzles, cutscenes, entidades, áudio, assets e scripts.
 
-## Índice
-
-| Ordem | Título | Foco narrativo |
+| Ordem | Título | Documento de produção |
 |---|---|---|
-| 01 | O Primeiro Contato | Investigação do laboratório e primeiro contato com a anomalia |
-| 02 | Ecos de Verade | Exploração da cidade e expansão do mistério |
-| 03 | O Despertar Azul | Descoberta do Núcleo Azul |
-| 04 | O Eco Azul | Conclusão do arco e gancho para a sequência |
+| 01 | O Primeiro Contato | [Plano completo](CAPITULO_01_O_PRIMEIRO_CONTATO/PLANO_DE_PRODUCAO.md) |
+| 02 | Ecos de Verade | [Plano completo](CAPITULO_02_ECOS_DE_VERADE/PLANO_DE_PRODUCAO.md) |
+| 03 | O Despertar Azul | [Plano completo](CAPITULO_03_O_DESPERTAR_AZUL/PLANO_DE_PRODUCAO.md) |
+| 04 | O Eco Azul | [Plano completo](CAPITULO_04_O_ECO_AZUL/PLANO_DE_PRODUCAO.md) |
 
-## Organização interna recomendada
+## Conteúdo dos planos
+Cada plano contém objetivo e duração-alvo, fluxo de áreas, mapa esquemático, objetivos do jogador, puzzles e soluções, entidade proposta, cutscenes, plano de áudio, lista de assets, flags e checkpoints, além de critérios de conclusão.
 
-Cada pasta de capítulo pode receber:
-
+## Organização interna para implementação
 ```text
 CAPITULO_XX_NOME/
 ├── README.md
+├── PLANO_DE_PRODUCAO.md
 ├── narrativa/
 ├── mapas/
 ├── cenas/
@@ -28,12 +27,10 @@ CAPITULO_XX_NOME/
 ├── assets/
 └── scripts/
 ```
-
-As pastas de conteúdo podem ser criadas conforme os arquivos reais forem produzidos. Evite adicionar arquivos vazios só para simular implementação.
+As pastas de implementação devem receber arquivos reais quando a engine for definida; não criar placeholders vazios que pareçam conteúdo pronto.
 
 ## Regras de continuidade
-
-- Manter a ordem dos quatro títulos.
-- Registrar mudanças de história no documento de lore.
-- Reutilizar sistemas compartilhados em vez de criar versões incompatíveis por capítulo.
-- ZERAL permanece apenas como pista/gancho para a sequência.
+- Manter a ordem e os títulos definidos.
+- Registrar alterações narrativas em `02_LORE/LORE_E_CONTINUIDADE.md`.
+- Sistemas comuns ficam em `03_SISTEMAS`.
+- ZERAL permanece apenas como pista pós-créditos para a sequência.
