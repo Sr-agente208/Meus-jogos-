@@ -2,7 +2,8 @@
 
 ## Documentos de design criados
 - [Especificação compartilhada](ESPECIFICACAO_COMPARTILHADA.md): flags, Integridade Digital, IA, cutscenes, save, áudio, acessibilidade e segurança.
-- [Sistema de batalhas por turnos](SISTEMA_DE_BATALHAS_POR_TURNOS.md): confrontos de chefes 2D inspirados na estrutura de RPGs clássicos.
+- [Sistema de batalhas por turnos](SISTEMA_DE_BATALHAS_POR_TURNOS.md): confrontos exclusivos de chefes em arenas 2D.
+- [Catálogo de inimigos e encontros](CATALOGO_DE_INIMIGOS_E_ENCONTROS.md): dois inimigos comuns e um chefe por capítulo, com territórios, padrões, avisos e contrajogos exclusivos.
 - [Matriz de áudio e assets](MATRIZ_DE_AUDIO_E_ASSETS.md): necessidades por capítulo, mixagem e convenção de nomes.
 
 ## Documentos técnicos existentes na raiz
