@@ -216,13 +216,12 @@ func _update_vigia(delta: float) -> void:
 		_apply_integrity_damage(12.0 * delta, "O VIGIA INTERCEPTOU VOCÊ")
 
 func _vigia_can_see_player() -> bool:
-	var distance := entity_position.distance_to(player.global_position)
-	if distance > 190.0:
+	if entity_position.distance_to(player.global_position) > 190.0:
 		return false
-	var query := PhysicsRayQueryParameters2D.create(entity_position, player.global_position)
-	query.exclude = [player.get_rid()]
-	var hit := get_world_2d().direct_space_state.intersect_ray(query)
-	return hit.is_empty()
+	for wall in wall_rects:
+		if wall.intersects_segment(entity_position, player.global_position):
+			return false
+	return true
 
 func _vigia_position_blocked(point: Vector2) -> bool:
 	for wall in wall_rects:
