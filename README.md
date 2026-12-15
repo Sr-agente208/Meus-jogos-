@@ -9,6 +9,10 @@ Projeto de terror psicológico e tecnológico, estruturado em quatro capítulos.
 
 **[Abrir documentação completa](MUNDO_TORAJO/README.md)**
 
+**[Jogar o protótipo web — Capítulo 1](MUNDO_TORAJO/05_PROTOTIPO_WEB/index.html)** · [Como executar](MUNDO_TORAJO/05_PROTOTIPO_WEB/README.md)
+
+Protótipo inicial em HTML, CSS e JavaScript puro; roda no navegador e não exige engine.
+
 - [GDD e visão geral](MUNDO_TORAJO/00_GDD/RESUMO_GERAL.md)
 - [Mapa macro de Verade](MUNDO_TORAJO/00_GDD/MAPA_MACRO_VERADE.md)
 - [Capítulo 1 — O Primeiro Contato](MUNDO_TORAJO/01_CAPITULOS/CAPITULO_01_O_PRIMEIRO_CONTATO/PLANO_DE_PRODUCAO.md)
