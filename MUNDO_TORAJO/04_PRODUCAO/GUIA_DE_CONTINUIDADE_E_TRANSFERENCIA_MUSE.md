@@ -143,3 +143,10 @@ O documento detalha a cidade como hub, rotas flexíveis, três fragmentos de fre
 [Mundo Torajo — Capítulo 3: Manual de gameplay para Muse](../01_CAPITULOS/CAPITULO_03_O_DESPERTAR_AZUL/MANUAL_DE_GAMEPLAY_PARA_MUSE.md).
 
 O manual detalha cenas, linha do tempo, galeria, sincronização, setor de memória, Indexador, Duplicata de Memória, chefe Arquivista, flags, checkpoints e assets mínimos. Preserva a ambiguidade do Núcleo Azul e o escopo simples 2D em pixel art.
+
+
+## 13. Manual de gameplay — Capítulo 4
+
+[Mundo Torajo — Capítulo 4: Manual de gameplay para Muse](../01_CAPITULOS/CAPITULO_04_O_ECO_AZUL/MANUAL_DE_GAMEPLAY_PARA_MUSE.md).
+
+O manual detalha a Matriz Central, três áreas Eco em ordem livre, os selos de Energia/Sinal/Sincronização, a Câmara de Convergência, os inimigos comuns, a Sala do Espelho, o chefe final, encerramento, créditos, pós-créditos, flags, checkpoints e assets mínimos. Preserva ZERAL_// exclusivamente como gancho pós-créditos e mantém o escopo simples 2D em pixel art.
