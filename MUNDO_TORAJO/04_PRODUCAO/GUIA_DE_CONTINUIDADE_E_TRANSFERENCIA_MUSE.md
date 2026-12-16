@@ -96,3 +96,26 @@ Quando uma decisão for confirmada:
 5. Registrar o que foi realmente implementado e testado, sem confundir planejamento com entrega.
 
 **Objetivo final:** permitir que Muse continue o desenvolvimento do ALGORTHOMUS.EXE com autonomia de produção, mantendo a história, os quatro capítulos e as decisões centrais consistentes.
+
+
+## 8. Pacotes narrativos prontos para integração
+
+Além dos planos de produção, cada capítulo possui um roteiro de integração para Muse:
+
+- [Capítulo 1 — roteiro narrativo e coletáveis](../01_CAPITULOS/CAPITULO_01_O_PRIMEIRO_CONTATO/ROTEIRO_NARRATIVO_E_COLETAVEIS.md): cenas C1, textos de sistema, quatro registros e flags.
+- [Capítulo 2 — roteiro narrativo e coletáveis](../01_CAPITULOS/CAPITULO_02_ECOS_DE_VERADE/ROTEIRO_NARRATIVO_E_COLETAVEIS.md): cenas C2, mensagens da cidade, quatro registros e revelação da transferência.
+- [Capítulo 3 — roteiro narrativo e coletáveis](../01_CAPITULOS/CAPITULO_03_O_DESPERTAR_AZUL/ROTEIRO_NARRATIVO_E_COLETAVEIS.md): cenas C3, quatro registros, sincronização, Arquivista e despertar.
+- [Capítulo 4 — roteiro narrativo e coletáveis](../01_CAPITULOS/CAPITULO_04_O_ECO_AZUL/ROTEIRO_NARRATIVO_E_COLETAVEIS.md): cenas C4, quatro registros, três selos, Reflexo e pós-créditos.
+
+Esses pacotes complementam os planos, não os substituem. Em caso de conflito, preservar a Bíblia Narrativa e registrar a divergência antes de alterar o cânone.
+
+## 9. Escopo visual da primeira versão
+
+A primeira versão é um jogo simples, integralmente 2D em pixel art. O remake é uma etapa futura e não faz parte do escopo atual.
+
+- Usar sprites, tiles, cenários, objetos e interface em pixel art.
+- Priorizar animações curtas e legíveis, colisões simples e efeitos econômicos.
+- O Reflexo pode usar uma camada/sprite duplicado com atraso; não exigir shader complexo.
+- Não produzir modelos 3D, arte vetorial suavizada ou efeitos avançados como requisito.
+- Manter a organização dos assets para permitir substituição visual futura sem reescrever os sistemas.
+
