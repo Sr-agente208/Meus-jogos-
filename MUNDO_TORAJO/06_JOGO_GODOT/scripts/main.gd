@@ -572,8 +572,53 @@ func _reset_demo() -> void:
 	status_message = "O complexo está sem energia. Encontre o terminal."
 	queue_redraw()
 
+func _draw_environment_details() -> void:
+	# Recepção: balcão, monitor e arquivo de atendimento.
+	draw_rect(Rect2(55, 300, 112, 28), Color("#393653"))
+	draw_rect(Rect2(68, 286, 34, 14), Color("#66608c"))
+	draw_rect(Rect2(74, 289, 22, 8), Color("#65e5ed", 0.75))
+	draw_rect(Rect2(48, 350, 54, 22), Color("#282640"))
+	draw_line(Vector2(48, 350), Vector2(102, 350), Color("#8179aa"), 2.0)
+
+	# Arquivo técnico: estantes modulares com etiquetas frias.
+	for shelf_y in [135.0, 185.0, 235.0]:
+		draw_rect(Rect2(258, shelf_y, 112, 12), Color("#37324f"))
+		for book_x in range(264, 365, 18):
+			draw_rect(Rect2(book_x, shelf_y - 13, 10, 13), Color("#70618f") if int(book_x) % 2 == 0 else Color("#426477"))
+		draw_line(Vector2(258, shelf_y + 13), Vector2(370, shelf_y + 13), Color("#8b7ab4"), 1.0)
+
+	# Sala de energia: gerador, conduítes e luz de alerta.
+	draw_rect(Rect2(450, 120, 92, 70), Color("#302b49"))
+	draw_rect(Rect2(460, 130, 72, 38), Color("#111a2a"), false, 2.0)
+	for cable_y in [205.0, 217.0, 229.0]:
+		draw_line(Vector2(440, cable_y), Vector2(565, cable_y), Color("#5d4e83"), 3.0)
+	var pulse := 0.55 + 0.35 * sin(Time.get_ticks_msec() / 420.0)
+	draw_circle(Vector2(520, 145), 5.0, Color(0.45, 0.9, 0.95, pulse))
+	draw_rect(Rect2(548, 125, 12, 42), Color("#5b456d"))
+
+	# Laboratório: vidro de contenção, consoles e marcação de segurança.
+	draw_rect(Rect2(635, 115, 94, 118), Color("#26364b", 0.7), false, 3.0)
+	draw_line(Vector2(682, 118), Vector2(682, 230), Color("#65e5ed", 0.55), 2.0)
+	draw_line(Vector2(638, 174), Vector2(726, 174), Color("#65e5ed", 0.35), 1.0)
+	draw_rect(Rect2(785, 130, 92, 34), Color("#302b49"))
+	draw_rect(Rect2(795, 138, 24, 12), Color("#65e5ed", 0.7))
+	draw_rect(Rect2(826, 138, 42, 12), Color("#a58cff", 0.7))
+	for stripe_x in range(640, 720, 20):
+		draw_line(Vector2(stripe_x, 245), Vector2(stripe_x + 10, 245), Color("#ffca58", 0.75), 4.0)
+
+	# Luzes de emergência: pulsação visual suave, sem flashes rápidos.
+	var emergency_alpha := 0.35 + 0.18 * sin(Time.get_ticks_msec() / 900.0)
+	draw_circle(Vector2(190, 70), 5.0, Color(1.0, 0.35, 0.48, emergency_alpha))
+	draw_circle(Vector2(570, 70), 5.0, Color(1.0, 0.35, 0.48, emergency_alpha))
+	draw_circle(Vector2(900, 70), 5.0, Color(1.0, 0.35, 0.48, emergency_alpha))
+
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, 960, 540), Color("#101020"))
+	# Pisos por setor: a leitura espacial não depende apenas dos rótulos.
+	draw_rect(Rect2(25, 25, 184, 488), Color("#17182b"))
+	draw_rect(Rect2(235, 25, 164, 488), Color("#1b1930"))
+	draw_rect(Rect2(425, 25, 164, 488), Color("#171d31"))
+	draw_rect(Rect2(615, 25, 320, 488), Color("#1c1930"))
 	for x in range(24, 960, 48):
 		draw_line(Vector2(x, 24), Vector2(x, 516), Color("#252544"), 1.0)
 	for y in range(24, 540, 48):
@@ -581,6 +626,8 @@ func _draw() -> void:
 
 	for rect in wall_rects:
 		draw_rect(rect, Color("#282747"))
+
+	_draw_environment_details()
 
 	draw_rect(Rect2(TERMINAL_POSITION - Vector2(21, 21), Vector2(42, 42)), Color("#4e4777"))
 	draw_rect(Rect2(TERMINAL_POSITION - Vector2(12, 12), Vector2(24, 7)), Color("#65e5ed") if terminal_solved else Color("#a58cff"))
