@@ -102,6 +102,23 @@ func _add_wall(rect: Rect2) -> StaticBody2D:
 	return body
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventJoypadButton:
+		if not event.pressed:
+			return
+		match event.button_index:
+			JOY_BUTTON_A:
+				_on_touch_interact()
+			JOY_BUTTON_B:
+				_on_touch_close()
+			JOY_BUTTON_X:
+				if not terminal_open and not journal_open:
+					get_tree().change_scene_to_file("res://scenes/battle_arena.tscn")
+			JOY_BUTTON_Y:
+				_on_touch_journal()
+			JOY_BUTTON_START:
+				_on_touch_close()
+		return
+
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
 
