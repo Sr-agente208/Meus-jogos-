@@ -1,0 +1,98 @@
+# Guia de continuidade e transferência — Muse
+
+**Projeto:** Mundo Torajo — ALGORTHOMUS.EXE  
+**Finalidade:** ponto de entrada para continuar o desenvolvimento sem perder decisões já tomadas.  
+**Status:** guia de organização; os documentos técnicos e narrativos vinculados continuam sendo as fontes detalhadas.
+
+## 1. Identidade confirmada do projeto
+
+- O primeiro jogo chama-se **ALGORTHOMUS.EXE**.
+- A campanha tem **quatro capítulos**, nesta ordem:
+  1. O Primeiro Contato
+  2. Ecos de Verade
+  3. O Despertar Azul
+  4. O Eco Azul
+- **O Código Fantasma** é o gancho pós-créditos e o título provisório da sequência, não um quinto capítulo do primeiro jogo.
+- **ZERAL_//** aparece apenas como identificação enigmática no pós-créditos. Não é o chefe final nem o Reflexo.
+- O jogo é inteiramente **2D**, desenvolvido em **Godot 4.x com GDScript**.
+- A exploração principal usa visão top-down. As batalhas de chefes acontecem em arenas 2D laterais por turnos.
+- Inimigos comuns são encontros de campo integrados à exploração; não devem ser convertidos automaticamente em chefes.
+
+## 2. Ordem de leitura recomendada
+
+Leia nesta ordem para entender o projeto rapidamente:
+
+1. [GDD — Resumo geral](../00_GDD/RESUMO_GERAL.md) — visão, escopo e pilares.
+2. [Bíblia narrativa completa](../02_LORE/BIBLIA_NARRATIVA_COMPLETA_MUSE.md) — história, revelações, personagens e continuidade.
+3. [Roadmap de produção](ROADMAP.md) — tarefas, andamento e critérios de status.
+4. [Mapa macro de Verade](../00_GDD/MAPA_MACRO_VERADE.md) — organização espacial.
+5. Planos de produção dos capítulos:
+   - [Capítulo 1 — O Primeiro Contato](../01_CAPITULOS/CAPITULO_01_O_PRIMEIRO_CONTATO/PLANO_DE_PRODUCAO.md)
+   - [Capítulo 2 — Ecos de Verade](../01_CAPITULOS/CAPITULO_02_ECOS_DE_VERADE/PLANO_DE_PRODUCAO.md)
+   - [Capítulo 3 — O Despertar Azul](../01_CAPITULOS/CAPITULO_03_O_DESPERTAR_AZUL/PLANO_DE_PRODUCAO.md)
+   - [Capítulo 4 — O Eco Azul](../01_CAPITULOS/CAPITULO_04_O_ECO_AZUL/PLANO_DE_PRODUCAO.md)
+6. [Catálogo de inimigos e encontros](../03_SISTEMAS/CATALOGO_DE_INIMIGOS_E_ENCONTROS.md) e [Sistema de batalhas por turnos](../03_SISTEMAS/SISTEMA_DE_BATALHAS_POR_TURNOS.md).
+7. [Diretriz visual 2D](../00_GDD/DIRETRIZ_VISUAL_2D.md) e [Diretriz técnica Godot](../00_GDD/DIRETRIZ_TECNICA_GODOT.md).
+
+O roteiro e os coletáveis do Capítulo 2 também estão detalhados em [Roteiro narrativo e coletáveis](../01_CAPITULOS/CAPITULO_02_ECOS_DE_VERADE/ROTEIRO_NARRATIVO_E_COLETAVEIS.md).
+
+## 3. Regras para preservar o cânone
+
+- Não acrescentar capítulos ao primeiro jogo: são quatro.
+- Não misturar elementos de outras franquias ou jogos com a história de Mundo Torajo.
+- Não transformar teorias de fãs em fatos oficiais.
+- Não revelar completamente a origem, a intenção ou a identidade do Núcleo Azul no Capítulo 3.
+- Não revelar quem é o observador no final do Capítulo 4.
+- Não explicar ZERAL no primeiro jogo.
+- Preservar as falas e revelações identificadas como exatas na Bíblia Narrativa.
+- Melhorias de ritmo, encenação, animação, interface e implementação são bem-vindas desde que não alterem os acontecimentos centrais.
+- Quando uma ideia nova mudar o cânone, registrá-la como proposta e aguardar validação antes de substituir uma decisão confirmada.
+
+## 4. Prioridades de produção
+
+Use o [Roadmap](ROADMAP.md) como fonte oficial do andamento. Na última consolidação registrada, há estrutura inicial de Godot e protótipos, mas a validação no editor e em execução real ainda está pendente.
+
+Ordem prática recomendada:
+
+1. Abrir o projeto Godot 4.x e resolver erros de importação, parser e configuração.
+2. Testar em execução o movimento, colisões, interações, terminais, registros, saída e salvamento.
+3. Consolidar os sistemas reutilizáveis: interação, inventário, diário, checkpoints, HUD, integridade/corrupção e diálogos.
+4. Finalizar o ciclo de gameplay do Capítulo 1 antes de expandir os demais: mapa, puzzles, perseguidor, ameaça de área e chefe ambiental.
+5. Validar o controlador compartilhado de batalhas por turnos e a diferença entre batalhas de chefe e encontros comuns.
+6. Produzir os capítulos 2, 3 e 4 reutilizando sistemas estáveis, sem apagar suas identidades próprias.
+7. Criar/exportar as artes finais dos quatro capítulos e validar acessibilidade, progressão, checkpoints e build.
+
+Essa ordem é uma recomendação de execução baseada nas pendências do Roadmap; não significa que tarefas não verificadas já estejam concluídas.
+
+## 5. Critério obrigatório para declarar progresso
+
+Use os estados definidos no Roadmap:
+
+- **Ideia:** conceito em discussão.
+- **Planejado:** escopo descrito, sem implementação.
+- **Em desenvolvimento:** implementação em andamento.
+- **Implementado:** funcionalidade presente no projeto.
+- **Testado:** funcionalidade verificada em execução/build.
+
+Não marcar algo como implementado ou testado apenas porque existe um documento, mockup ou script inicial. Registrar bugs, limitações e testes pendentes com clareza.
+
+## 6. Limites técnicos e de experiência
+
+- Não exigir microfone, câmera ou periféricos especiais.
+- Toda pista importante de áudio deve ter alternativa visual ou textual.
+- Efeitos meta devem acontecer somente dentro da janela do jogo.
+- Não alterar arquivos, configurações ou dados reais do dispositivo do jogador.
+- Não afirmar que o jogo acessou o aparelho.
+- Priorizar legibilidade, controles consistentes, checkpoints justos e opções de acessibilidade.
+
+## 7. Como manter este pacote atualizado
+
+Quando uma decisão for confirmada:
+
+1. Atualizar primeiro o documento específico responsável pelo assunto.
+2. Atualizar a Bíblia Narrativa ou o GDD se a mudança afetar o cânone ou o escopo global.
+3. Atualizar o Roadmap quando o estado de produção mudar.
+4. Manter este guia como índice e resumo, sem duplicar roteiros inteiros.
+5. Registrar o que foi realmente implementado e testado, sem confundir planejamento com entrega.
+
+**Objetivo final:** permitir que Muse continue o desenvolvimento do ALGORTHOMUS.EXE com autonomia de produção, mantendo a história, os quatro capítulos e as decisões centrais consistentes.
