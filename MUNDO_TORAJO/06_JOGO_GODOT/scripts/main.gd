@@ -8,6 +8,7 @@ const CHECKPOINT_POSITION := Vector2(110, 260)
 const SPARK_RECT := Rect2(470, 270, 220, 34)
 const SECURITY_DOOR_RECT := Rect2(400, 174, 24, 96)
 const SECURITY_PANEL_POSITION := Vector2(360, 220)
+const SPARK_BREAKER_POSITION := Vector2(720, 330)
 const HIDE_SPOTS := [Rect2(270, 405, 42, 42), Rect2(700, 395, 42, 42)]
 const VIGIA_SCENE: PackedScene = preload("res://scenes/vigia.tscn")
 const FAISCA_SCENE: PackedScene = preload("res://scenes/faisca.tscn")
@@ -17,6 +18,7 @@ const FAISCA_SCENE: PackedScene = preload("res://scenes/faisca.tscn")
 var door_body: StaticBody2D
 var security_door_body: StaticBody2D
 var security_door_open := false
+var spark_disabled := false
 var hidden_spot_index := -1
 var vigia_visual: Node2D
 var faisca_visual: Node2D
@@ -247,6 +249,11 @@ func _emit_noise(at_position: Vector2, duration: float = 2.5) -> void:
 	noise_time = duration
 
 func _update_faisca(delta: float) -> void:
+	if spark_disabled:
+		spark_state = 0
+		spark_state_time = 0.0
+		faisca_visual.call("set_state", 0)
+		return
 	spark_state_time += delta
 	match spark_state:
 		0: # repouso
@@ -313,6 +320,21 @@ func _interact() -> void:
 		_save_progress()
 		return
 
+	if player.global_position.distance_to(SPARK_BREAKER_POSITION) < 46.0:
+		if not powered:
+			status_message = "DISJUNTOR AUXILIAR: restaure a energia primeiro."
+		elif spark_disabled:
+			status_message = "O circuito da Faísca já está isolado."
+		else:
+			spark_disabled = true
+			spark_state = 0
+			spark_state_time = 0.0
+			faisca_visual.call("set_state", 0)
+			_emit_noise(SPARK_BREAKER_POSITION, 3.5)
+			status_message = "CIRCUITO ISOLADO. A Faísca Errante foi neutralizada."
+		_save_progress()
+		return
+
 	if player.global_position.distance_to(CHECKPOINT_POSITION) < 38.0:
 		checkpoint_active = true
 		checkpoint_position = CHECKPOINT_POSITION
@@ -372,6 +394,7 @@ func _save_progress() -> void:
 	data.set_value("progress", "powered", powered)
 	data.set_value("progress", "door_open", door_open)
 	data.set_value("progress", "security_door_open", security_door_open)
+	data.set_value("progress", "spark_disabled", spark_disabled)
 	data.set_value("progress", "integrity", integrity)
 	data.set_value("progress", "checkpoint_active", checkpoint_active)
 	data.set_value("progress", "checkpoint_x", checkpoint_position.x)
@@ -392,6 +415,7 @@ func _load_progress() -> void:
 	powered = data.get_value("progress", "powered", false)
 	door_open = data.get_value("progress", "door_open", false)
 	security_door_open = data.get_value("progress", "security_door_open", false)
+	spark_disabled = data.get_value("progress", "spark_disabled", false)
 	integrity = data.get_value("progress", "integrity", 100.0)
 	checkpoint_active = data.get_value("progress", "checkpoint_active", false)
 	checkpoint_position = Vector2(data.get_value("progress", "checkpoint_x", PLAYER_START.x), data.get_value("progress", "checkpoint_y", PLAYER_START.y))
@@ -410,7 +434,7 @@ func _load_progress() -> void:
 	vigia_visual.position = entity_position
 	vigia_visual.visible = powered
 	vigia_visual.call("set_behavior_state", "PATRULHA")
-	faisca_visual.call("set_state", spark_state)
+	faisca_visual.call("set_state", 0 if spark_disabled else spark_state)
 	player.set_physics_process(true)
 	if door_open and is_instance_valid(door_body):
 		door_body.queue_free()
@@ -433,6 +457,7 @@ func _reset_demo() -> void:
 	integrity = 100.0
 	hidden_spot_index = -1
 	security_door_open = false
+	spark_disabled = false
 	if is_instance_valid(security_door_body):
 		security_door_body.queue_free()
 	security_door_body = _add_wall(SECURITY_DOOR_RECT)
@@ -478,6 +503,15 @@ func _draw() -> void:
 	draw_rect(SECURITY_DOOR_RECT, Color("#65e5ed", 0.18) if security_door_open else Color("#9b5575"))
 	draw_rect(Rect2(SECURITY_PANEL_POSITION - Vector2(8, 8), Vector2(16, 16)), Color("#65e5ed") if powered else Color("#6b3d75"))
 	draw_string(ThemeDB.fallback_font, SECURITY_PANEL_POSITION + Vector2(-30, 24), "PORTA", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#c9c5ef"))
+	# Sinalização simples das salas para orientar o jogador.
+	draw_string(ThemeDB.fallback_font, Vector2(48, 390), "RECEPÇÃO", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#77749e"))
+	draw_string(ThemeDB.fallback_font, Vector2(260, 82), "ARQUIVO TÉCNICO", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#77749e"))
+	draw_string(ThemeDB.fallback_font, Vector2(445, 82), "SALA DE ENERGIA", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#77749e"))
+	draw_string(ThemeDB.fallback_font, Vector2(635, 380), "LABORATÓRIO", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#77749e"))
+	# Disjuntor auxiliar que neutraliza a Faísca após restaurar energia.
+	draw_rect(Rect2(SPARK_BREAKER_POSITION - Vector2(10, 12), Vector2(20, 24)), Color("#65e5ed") if spark_disabled else Color("#a58cff"))
+	draw_rect(Rect2(SPARK_BREAKER_POSITION - Vector2(10, 12), Vector2(20, 24)), Color("#d7d0f4"), false, 1.5)
+	draw_string(ThemeDB.fallback_font, SPARK_BREAKER_POSITION + Vector2(-38, 25), "DISJUNTOR", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color("#c9c5ef"))
 	# Armários de esconderijo.
 	for i in range(HIDE_SPOTS.size()):
 		var hide_rect: Rect2 = HIDE_SPOTS[i]
