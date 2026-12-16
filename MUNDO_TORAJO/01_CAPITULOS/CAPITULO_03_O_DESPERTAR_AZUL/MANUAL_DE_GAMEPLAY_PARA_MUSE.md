@@ -359,3 +359,7 @@ Usar sinais e dados configuráveis. Se o projeto já tiver estrutura equivalente
 - [ ] Build testada no Godot 4.x; registrar versão, plataforma e problemas reais.
 
 **Este manual não marca o capítulo como implementado ou testado.** A integração e validação em execução real continuam pendentes com Muse.
+
+## 14. Adaptação do chefe Arquivista
+
+O Arquivista registra a frequência de escolhas durante a batalha e tenta classificar o estilo recente do jogador. Pode reorganizar sequências de ataques já ensinadas, sempre com pista visual/textual. ANALISAR revela a nova regra e variar decisões evita que o Arquivista antecipe tudo. Não inventar fase adicional nem esconder informações obrigatórias.
