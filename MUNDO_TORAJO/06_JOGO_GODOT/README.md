@@ -28,7 +28,7 @@
 - Cena principal e cena modular do jogador.
 - Movimento 2D com colisão.
 - Movimento 2D com colisão e animação procedural provisória do protagonista (oscilação leve ao andar e direção do olhar).
-- Sala inicial esquemática com terminal 208, registros, checkpoint, dois esconderijos funcionais e porta corta-fogo interativa com painel de energia; Vigia com patrulha, investigação de ruídos, perseguição, busca e retorno; Faísca com repouso, aviso, pulso e recuperação.
+- Sala inicial esquemática com terminal 208, registros, checkpoint, dois esconderijos funcionais, porta corta-fogo interativa e disjuntor auxiliar para neutralizar a Faísca; Vigia com patrulha, investigação de ruídos, perseguição, busca e retorno; Faísca com repouso, aviso, pulso e recuperação.
 - Estrutura separada para cenas e scripts.
 - Vigia de Serviço e Faísca Errante agora possuem cenas e scripts visuais independentes (`scenes/vigia.tscn`, `scenes/faisca.tscn`), instanciados pela cena principal; a lógica de encontro permanece coordenada pelo protótipo do capítulo.
 
@@ -36,7 +36,7 @@
 - O Vigia usa estados de patrulha, investigação, perseguição, busca e retorno. Interações importantes emitem ruídos temporários; o Vigia investiga ruídos próximos, precisa de linha de visão para iniciar/continuar a perseguição e procura a última posição conhecida quando perde o jogador. Obstáculos do mapa bloqueiam sua movimentação simplificada.
 - A Faísca Errante ocupa uma faixa territorial e alterna entre repouso, aviso visual, pulso danoso e recuperação; só causa dano durante o pulso.
 - Dois esconderijos permitem pausar o movimento e quebrar a linha de visão do Vigia; E permite sair. O Vigia continua procurando a última posição conhecida.
-- A porta corta-fogo bloqueia a passagem central até a energia ser restaurada; seu painel permite abrir/fechar a porta, e a operação gera ruído investigável. O estado da porta é salvo.
+- A porta corta-fogo bloqueia a passagem central até a energia ser restaurada; seu painel permite abrir/fechar a porta, e a operação gera ruído investigável. O estado da porta é salvo. O disjuntor auxiliar também salva a neutralização da Faísca; o HUD mostra esse objetivo opcional.
 - O checkpoint pode ser ativado com E no marcador próximo ao ponto inicial; ao perder Integridade, o jogador retorna a ele.
 - O arquivo de incidente (J) mostra os textos dos registros já coletados.
 - HUD 2D com barra de Integridade Digital, objetivos dinâmicos, contagem de registros, estado do checkpoint e lembretes de controles.
