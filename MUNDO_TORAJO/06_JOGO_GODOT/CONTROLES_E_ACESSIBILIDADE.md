@@ -21,9 +21,23 @@ Permitir que ALGORTHOMUS.EXE seja jogado em PC e dispositivos móveis, mantendo 
 - Interface reorganizada para retrato e paisagem.
 - Não depender de vibração ou sensores do aparelho.
 
-## Controle físico
-- Navegação completa por direcional e botões principais quando suportado.
-- Foco visual claro no elemento selecionado.
+## Controle físico (gamepad)
+### Exploração
+- Analógico esquerdo ou direcional digital: movimentar; o analógico usa a zona morta padrão do InputMap do Godot.
+- A (Cross no PlayStation): interagir, confirmar e entrar/sair de esconderijos.
+- B (Circle): fechar painel/arquivo quando aberto.
+- X (Square): abrir a arena de teste do chefe enquanto estiver explorando.
+- Y (Triangle): abrir/fechar o arquivo de registros.
+- Start: fechar painel/arquivo.
+
+### Batalhas por turnos
+- A: ANALISAR.
+- X: AÇÃO.
+- B: DEFENDER.
+- Y: SINCRONIZAR.
+- Na tela de vitória, A ou Start retorna à exploração; Esc continua disponível no teclado.
+- O comando de defesa B é uma ação de batalha, não um botão de voltar durante o combate.
+- Compatibilidade depende do controle e do sistema operacional reconhecerem o dispositivo como gamepad padrão do Godot.
 - Nenhuma ação obrigatória deve depender exclusivamente de mouse.
 
 ## Acessibilidade
@@ -40,6 +54,9 @@ Permitir que ALGORTHOMUS.EXE seja jogado em PC e dispositivos móveis, mantendo 
 - [ ] Confirmar direcional simultâneo e liberação de todos os botões em Android.
 - [ ] Confirmar teclado numérico virtual no terminal em Android.
 - [ ] Menus e batalhas podem ser navegados por teclado.
+- [ ] Testar analógico esquerdo e direcional digital em controles compatíveis.
+- [ ] Testar os quatro botões de ação na exploração e na arena.
+- [ ] Confirmar retorno da arena após vitória com A ou Start.
 - [ ] Controles físicos são reconhecidos quando disponíveis.
 - [ ] Perda de foco limpa entradas pressionadas.
 - [ ] Abrir menus e terminais pausa a movimentação quando necessário.
