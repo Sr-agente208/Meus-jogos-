@@ -78,3 +78,9 @@ Nenhum bloqueio de progressão, perda de save, pista obrigatória inacessível o
 - [ ] Confirmar que o botão ARQ abre/fecha registros e VOLTAR fecha o painel ativo.
 - [ ] Confirmar que o teclado numérico virtual permite digitar 208, apagar e confirmar no terminal.
 - [ ] Confirmar que os controles touch não aparecem em desktop sem touchscreen.
+
+- [ ] Com gamepad conectado, testar movimentação pelo analógico esquerdo e pelo direcional digital.
+- [ ] Na exploração, testar A para interagir, B para fechar painéis, X para abrir a arena e Y para abrir/fechar o arquivo.
+- [ ] Na arena, testar A/ANALISAR, X/AÇÃO, B/DEFENDER e Y/SINCRONIZAR em cada fase.
+- [ ] Após a vitória, testar A ou Start para retornar à exploração.
+- [ ] Desconectar e reconectar o gamepad durante a execução e confirmar que teclado e touch continuam funcionando.
