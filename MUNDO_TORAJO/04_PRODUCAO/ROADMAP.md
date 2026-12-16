@@ -99,3 +99,7 @@ Não marcar como implementado ou testado sem evidência no código ou em uma bui
 - [ ] Capítulo 4 — manual de gameplay detalhado.
 - [ ] Integração e validação dos manuais no projeto Godot pelo Muse.
 
+
+
+- [x] Capítulo 2 — manual de gameplay detalhado para Muse: áreas, rotas, puzzles, inimigos, chefe, mapa, diário, persistência, checkpoints e critérios de aceite.
+- [ ] Integrar o manual do Capítulo 2 no projeto Godot e validar em execução real.
