@@ -150,3 +150,10 @@ O manual detalha cenas, linha do tempo, galeria, sincronização, setor de memó
 [Mundo Torajo — Capítulo 4: Manual de gameplay para Muse](../01_CAPITULOS/CAPITULO_04_O_ECO_AZUL/MANUAL_DE_GAMEPLAY_PARA_MUSE.md).
 
 O manual detalha a Matriz Central, três áreas Eco em ordem livre, os selos de Energia/Sinal/Sincronização, a Câmara de Convergência, os inimigos comuns, a Sala do Espelho, o chefe final, encerramento, créditos, pós-créditos, flags, checkpoints e assets mínimos. Preserva ZERAL_// exclusivamente como gancho pós-créditos e mantém o escopo simples 2D em pixel art.
+
+
+## 14. Validação integrada dos quatro capítulos
+
+Antes de considerar a campanha pronta, usar o [Checklist de QA de integração geral](QA_CHECKLIST_INTEGRACAO_GERAL.md). Ele cobre continuidade entre capítulos, flags e salvamento, sistemas compartilhados, teclado/controle/toque, acessibilidade, estabilidade e consistência visual.
+
+A regra de pixel art 2D vale para todos os capítulos e todos os tipos de asset. Os checklists individuais dos capítulos 1 a 4 também devem verificar essa regra. A existência dos roteiros de QA não significa que os testes tenham sido executados; Muse deve registrar build, plataforma, evidências e bugs reais.
