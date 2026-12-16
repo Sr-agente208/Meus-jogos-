@@ -1,6 +1,6 @@
 # Sistema de confrontos — Batalhas 2D por turnos
 
-**Status:** conceito de design; ainda não implementado no protótipo.  
+**Status:** regras gerais de design; protótipo inicial do chefe C-01 implementado em Godot 4.x, aguardando validação no editor/runtime.  
 **Referência de sensação:** batalhas por turnos de RPGs portáteis clássicos, com enquadramento lateral, sprites 2D, comandos em menu e leitura clara de estados.  
 **Identidade:** sistema original de ALGORTHOMUS.EXE. Não reproduzir interface, nomes, criaturas, animações, sons ou regras específicas de Pokémon.
 
@@ -129,7 +129,7 @@ O sistema por turnos é reservado aos quatro confrontos de chefe. Inimigos comun
 
 A lista oficial de territórios, padrões, avisos e contrajogos está em [Catálogo de inimigos e encontros](CATALOGO_DE_INIMIGOS_E_ENCONTROS.md).
 
-### Chefes por capítulo
+### Implementação inicial — C-01 no Godot\nA arena de teste já aplica uma sequência obrigatória de leitura e resposta, sem limite de tempo:\n1. **Válvulas:** ANALISAR revela a válvula central II; AÇÃO só avança depois da análise.\n2. **Sobrecarga:** ANALISAR identifica o circuito superior e avisa do pulso; DEFENDER absorve o pulso; AÇÃO isola o circuito. Agir sem defender causa perda moderada de Integridade Digital e permite tentar novamente.\n3. **Estabilização:** ANALISAR confirma os três indicadores; SINCRONIZAR conclui o protocolo.\n\nA arena usa teclado (1–4) e gamepad (A/X/B/Y). O comando não é aceito fora da sequência prevista. O protótipo ainda não implementa animações finais, resposta avançada do chefe, checkpoint de retorno ou integração completa das flags da exploração.\n\n### Chefes por capítulo
 - **Capítulo 1 — Protocolo de Contenção C-01:** chefe ambiental tutorial no Laboratório de Contenção; válvulas, circuitos e estabilização. O Vigia de Serviço continua como perseguidor, não chefe.
 - **Capítulo 2 — Repetidor:** Central de Comunicações; autenticidade de sinal, frequência e roteamento.
 - **Capítulo 3 — Arquivista:** Anel de Contenção; ordenação, consistência e restauração de memória.
