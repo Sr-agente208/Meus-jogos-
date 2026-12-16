@@ -88,4 +88,4 @@ Consulte os planos dos quatro capítulos em `../01_CAPITULOS/`, a [diretriz téc
 
 ## Seleção de capítulo e perfil de sinal
 
-A especificação para o menu de seleção de capítulo e os três perfis temáticos está em [SELECAO_DE_CAPITULO_E_PERFIL_DE_SINAL.md](SELECAO_DE_CAPITULO_E_PERFIL_DE_SINAL.md). A tela deve ser implementada em pixel art 2D e oferecer navegação por teclado, controle físico e touch. O documento descreve desbloqueios, replay sem sobrescrever o save principal e critérios de aceite. Ainda é uma tarefa pendente de implementação e teste.
+A especificação para o menu de seleção de capítulo e os três perfis — **Sinal Estável**, **Sinal Oscilante** e **Sinal Crítico** — está em [SELECAO_DE_CAPITULO_E_PERFIL_DE_SINAL.md](SELECAO_DE_CAPITULO_E_PERFIL_DE_SINAL.md). A tela deve ser implementada em pixel art 2D e oferecer navegação por teclado, controle físico e touch. O documento descreve desbloqueios, replay sem sobrescrever o save principal e critérios de aceite. Ainda é uma tarefa pendente de implementação e teste.
