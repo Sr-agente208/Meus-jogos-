@@ -53,3 +53,11 @@ O jogo é integralmente 2D e sua arte é integralmente pixel art. Isso inclui sp
 ## Conclusão
 
 A documentação está alinhada em narrativa, estrutura dos encontros e direção visual após as correções acima. O próximo gargalo é validação e implementação no Godot, sob responsabilidade de produção do Muse. Este relatório serve como checklist de continuidade, não como declaração de que o jogo está pronto ou testado.
+
+
+## Atualização da auditoria — QA e documentação técnica
+
+- Os checklists individuais dos capítulos 1, 2 e 3 agora incluem verificação visual obrigatória de pixel art 2D, alinhada ao checklist do Capítulo 4.
+- Foi criado o [Checklist de QA de integração geral](QA_CHECKLIST_INTEGRACAO_GERAL.md) para validar a campanha completa, continuidade, sistemas compartilhados, controles, acessibilidade e consistência visual.
+- As quebras de linha literais da seção de implementação inicial C-01 no documento de batalhas foram corrigidas para formatação Markdown normal.
+- Essas alterações são correções documentais. Não representam implementação, execução de build ou aprovação dos testes.
