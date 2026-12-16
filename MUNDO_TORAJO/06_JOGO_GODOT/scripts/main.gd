@@ -6,12 +6,18 @@ const RECORD_POSITIONS := [Vector2(320, 110), Vector2(510, 420)]
 const EXIT_RECT := Rect2(850, 250, 24, 100)
 const CHECKPOINT_POSITION := Vector2(110, 260)
 const SPARK_RECT := Rect2(470, 270, 220, 34)
+const SECURITY_DOOR_RECT := Rect2(400, 174, 24, 96)
+const SECURITY_PANEL_POSITION := Vector2(360, 220)
+const HIDE_SPOTS := [Rect2(270, 405, 42, 42), Rect2(700, 395, 42, 42)]
 const VIGIA_SCENE: PackedScene = preload("res://scenes/vigia.tscn")
 const FAISCA_SCENE: PackedScene = preload("res://scenes/faisca.tscn")
 
 @onready var player: CharacterBody2D = $Player
 
 var door_body: StaticBody2D
+var security_door_body: StaticBody2D
+var security_door_open := false
+var hidden_spot_index := -1
 var vigia_visual: Node2D
 var faisca_visual: Node2D
 
@@ -69,6 +75,7 @@ func _create_colliders() -> void:
 	for rect in wall_rects:
 		_add_wall(rect)
 	door_body = _add_wall(EXIT_RECT)
+	security_door_body = _add_wall(SECURITY_DOOR_RECT)
 
 func _add_wall(rect: Rect2) -> StaticBody2D:
 	var body := StaticBody2D.new()
@@ -216,6 +223,8 @@ func _update_vigia(delta: float) -> void:
 		_apply_integrity_damage(12.0 * delta, "O VIGIA INTERCEPTOU VOCÊ")
 
 func _vigia_can_see_player() -> bool:
+	if hidden_spot_index >= 0:
+		return false
 	if entity_position.distance_to(player.global_position) > 190.0:
 		return false
 	for wall in wall_rects:
@@ -269,6 +278,37 @@ func _apply_integrity_damage(amount: float, message: String) -> void:
 		status_message = message
 
 func _interact() -> void:
+	if hidden_spot_index >= 0:
+		hidden_spot_index = -1
+		player.set_physics_process(true)
+		status_message = "VOCÊ SAIU DO ESCONDERIJO."
+		return
+
+	for i in range(HIDE_SPOTS.size()):
+		var hide_rect: Rect2 = HIDE_SPOTS[i]
+		if hide_rect.grow(22.0).has_point(player.global_position):
+			hidden_spot_index = i
+			player.set_physics_process(false)
+			status_message = "ESCONDIDO. O Vigia não consegue ver você. Pressione E para sair."
+			return
+
+	if player.global_position.distance_to(SECURITY_PANEL_POSITION) < 48.0:
+		if not powered:
+			status_message = "PORTA CORTA-FOGO: energia necessária para liberar o painel."
+		elif security_door_open:
+			security_door_open = false
+			security_door_body = _add_wall(SECURITY_DOOR_RECT)
+			_emit_noise(SECURITY_PANEL_POSITION, 3.5)
+			status_message = "PORTA CORTA-FOGO FECHADA."
+		else:
+			security_door_open = true
+			if is_instance_valid(security_door_body):
+				security_door_body.queue_free()
+			_emit_noise(SECURITY_PANEL_POSITION, 3.5)
+			status_message = "PORTA CORTA-FOGO ABERTA. O ruído chamou atenção."
+		_save_progress()
+		return
+
 	if player.global_position.distance_to(CHECKPOINT_POSITION) < 38.0:
 		checkpoint_active = true
 		checkpoint_position = CHECKPOINT_POSITION
@@ -327,6 +367,7 @@ func _save_progress() -> void:
 	data.set_value("progress", "terminal_solved", terminal_solved)
 	data.set_value("progress", "powered", powered)
 	data.set_value("progress", "door_open", door_open)
+	data.set_value("progress", "security_door_open", security_door_open)
 	data.set_value("progress", "integrity", integrity)
 	data.set_value("progress", "checkpoint_active", checkpoint_active)
 	data.set_value("progress", "checkpoint_x", checkpoint_position.x)
@@ -346,11 +387,18 @@ func _load_progress() -> void:
 	terminal_solved = data.get_value("progress", "terminal_solved", false)
 	powered = data.get_value("progress", "powered", false)
 	door_open = data.get_value("progress", "door_open", false)
+	security_door_open = data.get_value("progress", "security_door_open", false)
 	integrity = data.get_value("progress", "integrity", 100.0)
 	checkpoint_active = data.get_value("progress", "checkpoint_active", false)
 	checkpoint_position = Vector2(data.get_value("progress", "checkpoint_x", PLAYER_START.x), data.get_value("progress", "checkpoint_y", PLAYER_START.y))
 	terminal_open = false
 	journal_open = false
+	hidden_spot_index = -1
+	player.set_physics_process(true)
+	if security_door_open and is_instance_valid(security_door_body):
+		security_door_body.queue_free()
+	elif not security_door_open and not is_instance_valid(security_door_body):
+		security_door_body = _add_wall(SECURITY_DOOR_RECT)
 	vigia_state = "PATRULHA"
 	vigia_search_time = 0.0
 	vigia_last_known_player_position = entity_patrol_origin
@@ -379,6 +427,11 @@ func _reset_demo() -> void:
 		door_body = _add_wall(EXIT_RECT)
 	finished = false
 	integrity = 100.0
+	hidden_spot_index = -1
+	security_door_open = false
+	if is_instance_valid(security_door_body):
+		security_door_body.queue_free()
+	security_door_body = _add_wall(SECURITY_DOOR_RECT)
 	entity_position = Vector2(690, 110)
 	entity_patrol_origin = entity_position
 	vigia_state = "PATRULHA"
@@ -417,6 +470,18 @@ func _draw() -> void:
 			draw_circle(RECORD_POSITIONS[i], 7.0, Color("#65e5ed"))
 
 	draw_rect(EXIT_RECT, Color("#65e5ed") if door_open else Color("#6b3d75"))
+	# Porta corta-fogo e painel de controle.
+	draw_rect(SECURITY_DOOR_RECT, Color("#65e5ed", 0.18) if security_door_open else Color("#9b5575"))
+	draw_rect(Rect2(SECURITY_PANEL_POSITION - Vector2(8, 8), Vector2(16, 16)), Color("#65e5ed") if powered else Color("#6b3d75"))
+	draw_string(ThemeDB.fallback_font, SECURITY_PANEL_POSITION + Vector2(-30, 24), "PORTA", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#c9c5ef"))
+	# Armários de esconderijo.
+	for i in range(HIDE_SPOTS.size()):
+		var hide_rect: Rect2 = HIDE_SPOTS[i]
+		draw_rect(hide_rect, Color("#514878"))
+		draw_rect(hide_rect, Color("#a58cff"), false, 2.0)
+		draw_line(hide_rect.position + Vector2(21, 5), hide_rect.position + Vector2(21, 37), Color("#8feef2"), 2.0)
+		if hidden_spot_index == i:
+			draw_circle(hide_rect.position + Vector2(21, 21), 4.0, Color("#8feef2"))
 
 	# Ponto de checkpoint com estado visual inequívoco.
 	draw_circle(CHECKPOINT_POSITION, 16.0, Color("#8feef2", 0.22))
@@ -444,6 +509,7 @@ func _draw() -> void:
 	draw_string(ThemeDB.fallback_font, Vector2(330, 508), "CHECKPOINT: " + ("ATIVO" if checkpoint_active else "INATIVO"), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#b99cff"))
 	draw_string(ThemeDB.fallback_font, Vector2(570, 488), "WASD/SETAS: mover  |  E: interagir  |  J: arquivo", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
 	draw_string(ThemeDB.fallback_font, Vector2(570, 508), "F5: salvar  |  F9: carregar  |  B: chefe", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#c9c5ef"))
+	draw_string(ThemeDB.fallback_font, Vector2(24, 80), "VIGIA: " + vigia_state + (" | OCULTO" if hidden_spot_index >= 0 else ""), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#ffca58") if vigia_state != "PATRULHA" else Color("#8feef2"))
 
 	if journal_open:
 		draw_rect(Rect2(130, 95, 700, 350), Color("#090914", 0.97))
