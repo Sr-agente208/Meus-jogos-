@@ -228,3 +228,14 @@ O Capítulo 3 só pode ser considerado validado quando:
 
 ---
 **Nota de status:** este arquivo define o que testar. A criação do checklist não comprova implementação, execução de testes ou aprovação do capítulo.
+
+## Verificação visual obrigatória — pixel art 2D
+
+- [ ] Todos os personagens, inimigos, chefes, objetos, tiles, cenários, partículas, efeitos, ícones e elementos de interface usam pixel art.
+- [ ] Nenhum asset apresenta suavização, interpolação borrada ou aparência vetorial/3D incompatível com a direção visual.
+- [ ] Sprites e tiles mantêm escala e nitidez coerentes entre tamanho nativo e escala de jogo.
+- [ ] Animações preservam a leitura dos pixels e não escondem pistas, comandos ou texto.
+- [ ] A interface mantém legibilidade sem abandonar a linguagem pixel art.
+- [ ] O capítulo foi revisado em captura da build e no dispositivo/plataforma-alvo.
+
+**Referência:** [Diretrizes globais de arte pixel art](DIRETRIZES_ARTE_PIXEL_ART.md). A resolução-base e a grade exatas devem seguir a configuração confirmada no projeto Godot; não inventar valores durante o QA.
