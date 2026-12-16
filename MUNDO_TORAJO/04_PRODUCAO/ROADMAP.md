@@ -103,3 +103,7 @@ Não marcar como implementado ou testado sem evidência no código ou em uma bui
 
 - [x] Capítulo 2 — manual de gameplay detalhado para Muse: áreas, rotas, puzzles, inimigos, chefe, mapa, diário, persistência, checkpoints e critérios de aceite.
 - [ ] Integrar o manual do Capítulo 2 no projeto Godot e validar em execução real.
+
+
+- [x] Capítulo 3 — manual de gameplay detalhado para Muse: áreas, puzzles, inimigos, chefe, despertar, diário, persistência, checkpoints e critérios de aceite.
+- [ ] Integrar o manual do Capítulo 3 no projeto Godot e validar em execução real.
