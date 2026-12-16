@@ -136,3 +136,10 @@ A produção dos manuais seguirá um capítulo por vez. O escopo atual é a vers
 [Mundo Torajo — Capítulo 2: Manual de gameplay para Muse](../01_CAPITULOS/CAPITULO_02_ECOS_DE_VERADE/MANUAL_DE_GAMEPLAY_PARA_MUSE.md).
 
 O documento detalha a cidade como hub, rotas flexíveis, três fragmentos de frequência, puzzles, Eco Isca, Nó Parasita, chefe Repetidor, mapa, diário, flags, checkpoints e assets mínimos em pixel art 2D. Complementa o plano e o roteiro narrativo do capítulo.
+
+
+## 12. Manual de gameplay — Capítulo 3
+
+[Mundo Torajo — Capítulo 3: Manual de gameplay para Muse](../01_CAPITULOS/CAPITULO_03_O_DESPERTAR_AZUL/MANUAL_DE_GAMEPLAY_PARA_MUSE.md).
+
+O manual detalha cenas, linha do tempo, galeria, sincronização, setor de memória, Indexador, Duplicata de Memória, chefe Arquivista, flags, checkpoints e assets mínimos. Preserva a ambiguidade do Núcleo Azul e o escopo simples 2D em pixel art.
