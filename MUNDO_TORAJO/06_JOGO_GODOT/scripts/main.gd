@@ -105,13 +105,28 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventJoypadButton:
 		if not event.pressed:
 			return
+		if terminal_open:
+			match event.button_index:
+				JOY_BUTTON_A:
+					_submit_terminal()
+				JOY_BUTTON_B:
+					_on_touch_backspace()
+				JOY_BUTTON_START:
+					_on_touch_close()
+				JOY_BUTTON_DPAD_UP:
+					_on_touch_digit("2")
+				JOY_BUTTON_DPAD_DOWN:
+					_on_touch_digit("0")
+				JOY_BUTTON_DPAD_RIGHT:
+					_on_touch_digit("8")
+			return
 		match event.button_index:
 			JOY_BUTTON_A:
 				_on_touch_interact()
 			JOY_BUTTON_B:
 				_on_touch_close()
 			JOY_BUTTON_X:
-				if not terminal_open and not journal_open:
+				if not journal_open:
 					get_tree().change_scene_to_file("res://scenes/battle_arena.tscn")
 			JOY_BUTTON_Y:
 				_on_touch_journal()
