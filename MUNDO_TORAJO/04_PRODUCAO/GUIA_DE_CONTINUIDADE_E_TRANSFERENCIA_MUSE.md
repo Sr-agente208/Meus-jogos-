@@ -119,3 +119,13 @@ A primeira versão é um jogo simples, integralmente 2D em pixel art. O remake �
 - Não produzir modelos 3D, arte vetorial suavizada ou efeitos avançados como requisito.
 - Manter a organização dos assets para permitir substituição visual futura sem reescrever os sistemas.
 
+
+
+## 10. Manual de gameplay — produção capítulo por capítulo
+
+O manual de gameplay do Capítulo 1 está disponível em:
+[Mundo Torajo — Capítulo 1: Manual de gameplay para Muse](../01_CAPITULOS/CAPITULO_01_O_PRIMEIRO_CONTATO/MANUAL_DE_GAMEPLAY_PARA_MUSE.md).
+
+Ele detalha cenas, controles de teclado e controle, progressão por área, comportamento do Vigia e da Faísca, chefe C-01, HUD, diário, persistência, checkpoints, assets mínimos e critérios de aceite.
+
+A produção dos manuais seguirá um capítulo por vez. O escopo atual é a versão simples 2D em pixel art; o remake é futuro e não deve ampliar os requisitos desta entrega.
