@@ -121,3 +121,21 @@ A campanha só pode ser declarada integrada e testada quando:
 8. O final, os créditos e o pós-créditos forem validados.
 
 **Importante:** preencher este documento não significa aprovação. Marcar cada item somente após execução real e evidência.
+
+
+## 10. Seleção de capítulo e perfil de sinal
+
+- [ ] Iniciar abre seleção de capítulo; Continuar retoma diretamente o save.
+- [ ] Capítulo 1 começa desbloqueado e cada capítulo seguinte só libera após concluir o anterior.
+- [ ] Capítulos bloqueados aparecem com aviso textual e não aceitam confirmação.
+- [ ] Selecionar capítulo abre a tela de perfis: Sinal Estável, Sinal Oscilante e Sinal Crítico.
+- [ ] Os nomes não são substituídos por Fácil/Normal/Difícil.
+- [ ] Cada perfil altera os parâmetros previstos sem remover conteúdo narrativo ou solução de puzzle.
+- [ ] Chefes mantêm avisos claros e tempo suficiente para decidir nos três perfis.
+- [ ] O perfil selecionado persiste na sessão/save e é exibido no resumo/pausa.
+- [ ] Replay de capítulo não sobrescreve o save principal nem duplica recompensas/flags.
+- [ ] Teclado, gamepad e touch navegam nas telas; foco visível em todos.
+- [ ] Layout e textos são legíveis em retrato e paisagem, em pixel art 2D.
+- [ ] Bloqueios, desbloqueios, replay e save/load foram testados em build identificada.
+
+**Referência:** [Especificação de seleção de capítulo e perfil de sinal](../06_JOGO_GODOT/SELECAO_DE_CAPITULO_E_PERFIL_DE_SINAL.md).
