@@ -535,9 +535,10 @@ func _draw() -> void:
 	draw_string(ThemeDB.fallback_font, Vector2(24, 25), "ALGORTHOMUS.EXE", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color("#b99cff"))
 	draw_string(ThemeDB.fallback_font, Vector2(24, 46), "CAPÍTULO 01 // O PRIMEIRO CONTATO", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#8feef2"))
 	draw_string(ThemeDB.fallback_font, Vector2(650, 24), "OBJETIVOS", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#b99cff"))
-	var objective_terminal := "✓ Energia restaurada" if terminal_solved else "○ Restaurar energia"
-	var objective_records := "✓ Registros 2/2" if records_found.count(true) == 2 else "○ Registros " + str(records_found.count(true)) + "/2"
-	draw_string(ThemeDB.fallback_font, Vector2(650, 43), objective_terminal + "  |  " + objective_records, HORIZONTAL_ALIGNMENT_LEFT, 290, 10, Color.WHITE)
+	var objective_terminal := "ENERGIA ✓" if terminal_solved else "ENERGIA ○"
+	var objective_records := "REGISTROS " + str(records_found.count(true)) + "/2"
+	var objective_spark := "FAÍSCA ✓" if spark_disabled else "FAÍSCA ○"
+	draw_string(ThemeDB.fallback_font, Vector2(650, 43), objective_terminal + " | " + objective_records + " | " + objective_spark, HORIZONTAL_ALIGNMENT_LEFT, 290, 10, Color.WHITE)
 
 	draw_rect(Rect2(18, 465, 924, 58), Color("#080812", 0.9))
 	draw_rect(Rect2(18, 465, 924, 58), Color("#514878", 0.8), false, 1.0)
