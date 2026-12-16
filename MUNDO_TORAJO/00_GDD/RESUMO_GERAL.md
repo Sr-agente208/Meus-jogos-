@@ -33,6 +33,13 @@ A narrativa começa como uma investigação de laboratório e cresce até revela
 - Documentos, gravações e detalhes ambientais que recompensam curiosidade.
 - Progressão clara entre capítulos e cliffhangers que motivam a continuação.
 
+
+## Seleção de campanha e perfis de sinal
+
+O menu permite iniciar escolhendo um capítulo desbloqueado e, em seguida, um perfil de desafio temático: **Sinal Estável**, **Sinal Oscilante** ou **Sinal Crítico**. O primeiro oferece maior margem de recuperação; o segundo é o balanceamento padrão recomendado; o terceiro aumenta a pressão e reduz a margem para erro sem comprometer pistas, legibilidade ou acessibilidade.
+
+O Capítulo 1 começa desbloqueado e cada capítulo seguinte é liberado após concluir o anterior. **Continuar** retoma o save atual diretamente. Replays iniciados pela seleção de capítulo usam progresso separado para não sobrescrever a campanha principal. A implementação detalhada está em [Seleção de capítulo e perfil de sinal](../06_JOGO_GODOT/SELECAO_DE_CAPITULO_E_PERFIL_DE_SINAL.md).
+
 ## Sistemas centrais planejados
 
 - Corrupção/Integridade digital.
