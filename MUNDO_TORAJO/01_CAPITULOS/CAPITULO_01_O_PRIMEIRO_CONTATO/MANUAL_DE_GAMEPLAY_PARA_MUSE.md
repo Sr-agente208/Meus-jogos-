@@ -301,3 +301,7 @@ Usar sinais e dados exportados em vez de referências rígidas entre todas as sa
 - [ ] Build aberta e testada no Godot 4.x; registrar plataforma, versão e problemas encontrados.
 
 **Não marcar como concluído apenas por existir o documento.** A implementação e os testes reais são responsabilidade da etapa de integração do Muse.
+
+## 12. Adaptação do chefe C-01
+
+O Protocolo de Contenção C-01 observa comandos repetidos durante a batalha atual e recalcula a contenção da arena. Se AÇÃO for repetida, pode anunciar uma postura de bloqueio; se DEFENDER dominar, pode preparar uma pressão ambiental telegrafada. Variar comandos e usar ANALISAR deve revelar janelas de estabilização. A adaptação é de sistema automatizado, não de criatura, e não pode anular ações ou causar dano sem aviso.
