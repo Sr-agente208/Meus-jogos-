@@ -84,3 +84,8 @@ Inimigos comuns são encontros de campo top-down; chefes usam arenas laterais po
 
 ## Referências de design
 Consulte os planos dos quatro capítulos em `../01_CAPITULOS/`, a [diretriz técnica Godot](../00_GDD/DIRETRIZ_TECNICA_GODOT.md) e o [sistema de batalhas por turnos](../03_SISTEMAS/SISTEMA_DE_BATALHAS_POR_TURNOS.md).
+
+
+## Seleção de capítulo e perfil de sinal
+
+A especificação para o menu de seleção de capítulo e os três perfis temáticos está em [SELECAO_DE_CAPITULO_E_PERFIL_DE_SINAL.md](SELECAO_DE_CAPITULO_E_PERFIL_DE_SINAL.md). A tela deve ser implementada em pixel art 2D e oferecer navegação por teclado, controle físico e touch. O documento descreve desbloqueios, replay sem sobrescrever o save principal e critérios de aceite. Ainda é uma tarefa pendente de implementação e teste.
