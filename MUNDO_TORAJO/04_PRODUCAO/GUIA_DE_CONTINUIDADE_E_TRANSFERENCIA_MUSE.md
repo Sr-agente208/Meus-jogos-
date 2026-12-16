@@ -129,3 +129,10 @@ O manual de gameplay do Capítulo 1 está disponível em:
 Ele detalha cenas, controles de teclado e controle, progressão por área, comportamento do Vigia e da Faísca, chefe C-01, HUD, diário, persistência, checkpoints, assets mínimos e critérios de aceite.
 
 A produção dos manuais seguirá um capítulo por vez. O escopo atual é a versão simples 2D em pixel art; o remake é futuro e não deve ampliar os requisitos desta entrega.
+
+
+## 11. Manual de gameplay — Capítulo 2
+
+[Mundo Torajo — Capítulo 2: Manual de gameplay para Muse](../01_CAPITULOS/CAPITULO_02_ECOS_DE_VERADE/MANUAL_DE_GAMEPLAY_PARA_MUSE.md).
+
+O documento detalha a cidade como hub, rotas flexíveis, três fragmentos de frequência, puzzles, Eco Isca, Nó Parasita, chefe Repetidor, mapa, diário, flags, checkpoints e assets mínimos em pixel art 2D. Complementa o plano e o roteiro narrativo do capítulo.
