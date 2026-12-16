@@ -13,7 +13,7 @@
 
 ## Controles atuais
 - WASD ou setas: mover.
-- E: interagir com terminal, registros e checkpoint; confirmar a sequência do terminal.
+- E: interagir com terminal, registros, checkpoint, esconderijos e painel da porta corta-fogo; confirmar a sequência do terminal.
 - J: abrir/fechar o arquivo de registros coletados.
 - F5: salvar progresso manualmente em arquivo local.
 - F9: carregar o último salvamento local.
@@ -28,13 +28,15 @@
 - Cena principal e cena modular do jogador.
 - Movimento 2D com colisão.
 - Movimento 2D com colisão e animação procedural provisória do protagonista (oscilação leve ao andar e direção do olhar).
-- Sala inicial esquemática, terminal com sequência 208, dois registros, Vigia com patrulha, investigação de ruídos, perseguição com linha de visão, busca da última posição conhecida e retorno à rota; Faísca Errante com repouso, aviso, pulso e recuperação.
+- Sala inicial esquemática com terminal 208, registros, checkpoint, dois esconderijos funcionais e porta corta-fogo interativa com painel de energia; Vigia com patrulha, investigação de ruídos, perseguição, busca e retorno; Faísca com repouso, aviso, pulso e recuperação.
 - Estrutura separada para cenas e scripts.
 - Vigia de Serviço e Faísca Errante agora possuem cenas e scripts visuais independentes (`scenes/vigia.tscn`, `scenes/faisca.tscn`), instanciados pela cena principal; a lógica de encontro permanece coordenada pelo protótipo do capítulo.
 
 ## Estado atual do protótipo de Capítulo 1
 - O Vigia usa estados de patrulha, investigação, perseguição, busca e retorno. Interações importantes emitem ruídos temporários; o Vigia investiga ruídos próximos, precisa de linha de visão para iniciar/continuar a perseguição e procura a última posição conhecida quando perde o jogador. Obstáculos do mapa bloqueiam sua movimentação simplificada.
 - A Faísca Errante ocupa uma faixa territorial e alterna entre repouso, aviso visual, pulso danoso e recuperação; só causa dano durante o pulso.
+- Dois esconderijos permitem pausar o movimento e quebrar a linha de visão do Vigia; E permite sair. O Vigia continua procurando a última posição conhecida.
+- A porta corta-fogo bloqueia a passagem central até a energia ser restaurada; seu painel permite abrir/fechar a porta, e a operação gera ruído investigável. O estado da porta é salvo.
 - O checkpoint pode ser ativado com E no marcador próximo ao ponto inicial; ao perder Integridade, o jogador retorna a ele.
 - O arquivo de incidente (J) mostra os textos dos registros já coletados.
 - HUD 2D com barra de Integridade Digital, objetivos dinâmicos, contagem de registros, estado do checkpoint e lembretes de controles.
@@ -44,7 +46,7 @@
 
 ## Limites conhecidos
 - A arte é provisória e desenhada por código; ainda não existem sprites finais, tilesets ou animações.
-- Vigia e Faísca ainda usam arte procedural provisória. A IA do Vigia e o ciclo territorial da Faísca são protótipos funcionais em desenvolvimento, não comportamentos finais.
+- Vigia, Faísca, esconderijos e porta corta-fogo ainda usam arte procedural provisória. A IA do Vigia e o ciclo territorial da Faísca são protótipos funcionais em desenvolvimento, não comportamentos finais.
 - O salvamento local está implementado em GDScript, mas ainda precisa de teste real de gravação/leitura no Godot; menus completos, cutscenes e suporte mobile ainda não foram implementados.
 - Arena inicial por turnos do Protocolo C-01 implementada como cena de teste; ainda precisa de validação no editor Godot e integração narrativa completa.
 - O projeto precisa ser aberto e testado no Godot para validar a execução na versão instalada.
