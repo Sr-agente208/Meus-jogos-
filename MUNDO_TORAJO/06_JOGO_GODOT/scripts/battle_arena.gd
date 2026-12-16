@@ -142,6 +142,29 @@ func _draw() -> void:
 	draw_string(ThemeDB.fallback_font, Vector2(70, 85), "CAPÍTULO 01 // PROTOCOLO DE CONTENÇÃO C-01", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("#b99cff"))
 	draw_string(ThemeDB.fallback_font, Vector2(110, 210), "OPERADOR", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("#8feef2"))
 	draw_circle(Vector2(175, 265), 34, Color("#a98cff"))
+	# Painel de cenário muda conforme a mecânica da fase atual.
+	match phase:
+		Phase.VALVES:
+			draw_string(ThemeDB.fallback_font, Vector2(300, 145), "PRESSÃO // VÁLVULAS", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("#b99cff"))
+			for i in range(3):
+				var gauge_x := 350.0 + float(i) * 105.0
+				draw_circle(Vector2(gauge_x, 235), 30, Color("#262345"))
+				draw_arc(Vector2(gauge_x, 235), 24, 0.0, TAU * (0.35 + float(i) * 0.2), 32, Color("#8feef2") if i == 1 else Color("#746b9c"), 4.0)
+				draw_string(ThemeDB.fallback_font, Vector2(gauge_x - 7, 290), "I" if i == 0 else ("II" if i == 1 else "III"), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color.WHITE)
+		Phase.OVERLOAD:
+			draw_string(ThemeDB.fallback_font, Vector2(300, 145), "SOBRECARGA // CIRCUITO SUPERIOR", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("#ff8ca5"))
+			for i in range(4):
+				var circuit_y := 195.0 + float(i) * 42.0
+				draw_line(Vector2(310, circuit_y), Vector2(560, circuit_y), Color("#ff557c") if i == 0 else Color("#4d4773"), 5.0)
+				draw_circle(Vector2(435, circuit_y), 8, Color("#ff8ca5") if i == 0 else Color("#55506f"))
+			draw_string(ThemeDB.fallback_font, Vector2(330, 375), "PULSO IMINENTE" if overload_analyzed and not overload_defended else ("PULSO ABSORVIDO" if overload_defended else "ANALISE O CIRCUITO"), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("#ff8ca5"))
+		Phase.STABILIZE:
+			draw_string(ThemeDB.fallback_font, Vector2(300, 145), "MATRIZ // SINCRONIZAÇÃO", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("#8feef2"))
+			for i in range(3):
+				var indicator_color := Color("#8feef2") if stabilize_analyzed else Color("#4d4773")
+				draw_rect(Rect2(335 + i * 82, 220, 52, 52), indicator_color, false, 3.0)
+				draw_line(Vector2(345 + i * 82, 246), Vector2(377 + i * 82, 246), indicator_color, 3.0)
+				draw_line(Vector2(361 + i * 82, 230), Vector2(361 + i * 82, 262), indicator_color, 3.0)
 	draw_rect(Rect2(650, 225, 150, 100), Color("#31264f"))
 	draw_rect(Rect2(650, 225, 150, 100), Color("#ff557c"), false, 2.0)
 	draw_string(ThemeDB.fallback_font, Vector2(665, 270), "C-01", HORIZONTAL_ALIGNMENT_LEFT, -1, 28, Color("#ff8ca5"))
