@@ -139,3 +139,20 @@ A campanha só pode ser declarada integrada e testada quando:
 - [ ] Bloqueios, desbloqueios, replay e save/load foram testados em build identificada.
 
 **Referência:** [Especificação de seleção de capítulo e perfil de sinal](../06_JOGO_GODOT/SELECAO_DE_CAPITULO_E_PERFIL_DE_SINAL.md).
+
+## 11. Adaptação dos chefes
+
+- [ ] Os quatro chefes reconhecem padrões repetidos somente dentro da batalha atual.
+- [ ] Uma escolha isolada não dispara adaptação.
+- [ ] Cada chefe apresenta uma resposta distinta e coerente com sua identidade.
+- [ ] A mudança é anunciada antes do efeito, com pista visual/textual.
+- [ ] O jogador pode contrariar a adaptação variando comandos ou usando ANALISAR.
+- [ ] Nenhum comando é invalidado e nenhuma ação confirmada é cancelada.
+- [ ] Sinal Estável, Oscilante e Crítico ajustam a pressão sem remover contrajogo.
+- [ ] Reiniciar a batalha limpa os contadores adaptativos.
+- [ ] Não há perfil pessoal permanente nem coleta de dados fora da batalha.
+- [ ] Pistas funcionam sem áudio e sem depender apenas de cor.
+- [ ] Não existem loops de adaptação, dano inevitável ou softlocks.
+- [ ] A apresentação permanece em pixel art 2D.
+
+**Referência:** [Sistema de adaptação dos chefes](../03_SISTEMAS/SISTEMA_DE_ADAPTACAO_DOS_CHEFES.md).
