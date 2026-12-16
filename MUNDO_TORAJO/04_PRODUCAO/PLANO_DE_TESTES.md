@@ -70,3 +70,11 @@ Nenhum bloqueio de progressão, perda de save, pista obrigatória inacessível o
 - [ ] Confirmar que o disjuntor auxiliar só pode ser usado após restaurar a energia.
 - [ ] Confirmar que ativar o disjuntor interrompe o ciclo danoso da Faísca, atualiza o HUD e persiste no save.
 - [ ] Confirmar que tentar usar novamente o disjuntor já ativado não altera o progresso nem gera erro.
+
+- [ ] Em dispositivo touchscreen, confirmar que o direcional virtual aparece e move o protagonista nas quatro direções.
+- [ ] Confirmar movimento diagonal ao pressionar duas direções simultaneamente.
+- [ ] Confirmar que soltar cada botão interrompe somente aquela direção e não deixa movimento preso.
+- [ ] Confirmar que o botão E executa interações, inclusive entrar/sair de esconderijos e operar painéis.
+- [ ] Confirmar que o botão ARQ abre/fecha registros e VOLTAR fecha o painel ativo.
+- [ ] Confirmar que o teclado numérico virtual permite digitar 208, apagar e confirmar no terminal.
+- [ ] Confirmar que os controles touch não aparecem em desktop sem touchscreen.
