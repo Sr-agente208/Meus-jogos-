@@ -347,3 +347,7 @@ Preferir dados configuráveis e sinais a referências rígidas entre cenas. Pres
 - [ ] Build aberta e testada no Godot 4.x; registrar versão, plataforma e bugs.
 
 **Não declarar o capítulo implementado ou testado apenas pela existência deste manual.** A integração no projeto e a validação em execução real continuam pendentes.
+
+## 13. Adaptação do chefe Repetidor
+
+O Repetidor observa hábitos do jogador e tenta criar ecos ou atrasos dos comandos recorrentes, sempre com aviso antes do efeito. A variação de decisões quebra a previsibilidade do sinal. A adaptação reforça Eco, Falsificação e Redirecionamento sem criar uma fase extra, copiar ações sem contrajogo ou punir uma escolha isolada.
