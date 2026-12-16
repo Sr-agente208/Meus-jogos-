@@ -58,3 +58,11 @@ Nenhum bloqueio de progressão, perda de save, pista obrigatória inacessível o
 - [ ] Confirmar que o Vigia não atravessa as paredes durante deslocamento e retorno.
 - [ ] Confirmar que a Faísca passa por repouso, aviso, pulso e recuperação, sem causar dano fora do pulso.
 - [ ] Confirmar que o aviso da Faísca permanece claro e antecede o pulso com tempo suficiente.
+
+- [ ] Confirmar que o jogador consegue entrar e sair dos dois esconderijos com E.
+- [ ] Confirmar que o Vigia não detecta visualmente o jogador enquanto ele está escondido, mas continua sua busca pela última posição conhecida.
+- [ ] Confirmar que abrir o diário enquanto escondido não permite movimentação até sair do esconderijo.
+- [ ] Confirmar que a porta corta-fogo bloqueia a passagem antes da energia e que o painel só funciona após restaurá-la.
+- [ ] Confirmar que abrir/fechar a porta atualiza a colisão e emite ruído investigável.
+- [ ] Confirmar que o estado da porta corta-fogo permanece correto após salvar, carregar e reiniciar a demonstração.
+- [ ] Confirmar que o Vigia respeita a porta corta-fogo fechada tanto na visão quanto no deslocamento.
