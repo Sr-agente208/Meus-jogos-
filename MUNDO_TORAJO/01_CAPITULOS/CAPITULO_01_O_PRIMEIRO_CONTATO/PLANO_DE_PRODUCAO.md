@@ -134,5 +134,6 @@ Detalhes completos: [Catálogo de inimigos e encontros](../../../03_SISTEMAS/CAT
 ## Elementos de gameplay adicionados ao protótipo Godot
 - **Esconderijos:** dois armários em pontos de cobertura; interagir com E para entrar e sair. Enquanto escondido, o protagonista não pode ser visto pelo Vigia. Sair exige uma nova interação, evitando movimento acidental.
 - **Porta corta-fogo:** bloqueia a passagem central. O painel só libera a operação depois que a energia é restaurada. Abrir ou fechar a porta emite ruído que pode atrair o Vigia; a porta fechada bloqueia visão e deslocamento da entidade.
-- **Persistência:** o estado aberto/fechado da porta é salvo junto com o progresso. O estado de esconderijo não persiste ao carregar, para evitar reaparecer preso.
+- **Disjuntor auxiliar:** após restaurar energia e atravessar a porta corta-fogo, o jogador pode isolar o circuito da Faísca. A ameaça deixa de pulsar; a ação emite ruído e é registrada no HUD como objetivo opcional.
+- **Persistência:** o estado aberto/fechado da porta e a neutralização da Faísca são salvos junto com o progresso. O estado de esconderijo não persiste ao carregar, para evitar reaparecer preso.
 - **Arte atual:** armários, painel e porta são formas 2D provisórias desenhadas por código; sprites finais serão produzidos depois.
