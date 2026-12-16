@@ -129,7 +129,7 @@ O catálogo central agora define **um chefe por capítulo e dois inimigos comuns
 Leia [Catálogo de inimigos e encontros](../03_SISTEMAS/CATALOGO_DE_INIMIGOS_E_ENCONTROS.md) e [Sistema de batalhas](../03_SISTEMAS/SISTEMA_DE_BATALHAS_POR_TURNOS.md) antes de criar novos inimigos. Não reutilizar a mesma mecânica apenas trocando nome, velocidade ou sprite. Os documentos são especificações; só marcar como implementado depois de criar e testar cenas/scripts no Godot.
 
 
-## 10. Seleção de capítulo e dificuldade temática
+## Seleção de capítulo e dificuldade temática
 
 Implementar o fluxo **Iniciar → Selecionar capítulo → Definir estabilidade do sinal**. O jogador escolhe primeiro um dos capítulos desbloqueados e depois um perfil: **SINAL ESTÁVEL** (mais assistência e recuperação), **SINAL OSCILANTE** (balanceamento padrão recomendado) ou **SINAL CRÍTICO** (maior pressão e menor margem para erro). Não usar Fácil/Normal/Difícil como títulos.
 
