@@ -157,3 +157,10 @@ O manual detalha a Matriz Central, três áreas Eco em ordem livre, os selos de 
 Antes de considerar a campanha pronta, usar o [Checklist de QA de integração geral](QA_CHECKLIST_INTEGRACAO_GERAL.md). Ele cobre continuidade entre capítulos, flags e salvamento, sistemas compartilhados, teclado/controle/toque, acessibilidade, estabilidade e consistência visual.
 
 A regra de pixel art 2D vale para todos os capítulos e todos os tipos de asset. Os checklists individuais dos capítulos 1 a 4 também devem verificar essa regra. A existência dos roteiros de QA não significa que os testes tenham sido executados; Muse deve registrar build, plataforma, evidências e bugs reais.
+
+
+## 15. Seleção de capítulo e perfil de sinal
+
+A próxima funcionalidade de menu especificada é a seleção do capítulo antes do perfil de desafio. Os perfis são **Sinal Estável**, **Sinal Oscilante** e **Sinal Crítico**; não usar Fácil/Normal/Difícil como nomes principais. O capítulo 1 começa desbloqueado e os seguintes liberam ao concluir o anterior. **Continuar** retoma o save atual, enquanto replay usa progresso separado para proteger a campanha principal.
+
+Muse deve implementar e validar conforme [especificação completa](../06_JOGO_GODOT/SELECAO_DE_CAPITULO_E_PERFIL_DE_SINAL.md), [controles e acessibilidade](../06_JOGO_GODOT/CONTROLES_E_ACESSIBILIDADE.md) e [QA de integração geral](QA_CHECKLIST_INTEGRACAO_GERAL.md). Esta é uma especificação documental; a funcionalidade ainda não está marcada como implementada.
