@@ -138,3 +138,6 @@ O encontro segue o [Sistema de batalhas por turnos](../../../03_SISTEMAS/SISTEMA
 - **Limite narrativo:** Reflexo não é ZERAL. ZERAL continua restrito ao pós-créditos.
 
 Detalhes completos: [Catálogo de inimigos e encontros](../../../03_SISTEMAS/CATALOGO_DE_INIMIGOS_E_ENCONTROS.md).
+
+## Direção de arte obrigatória
+Este capítulo segue o padrão global de **pixel art 2D** para personagens, inimigos, chefes, cenários, objetos, efeitos, partículas e interface. Manter escala e nitidez dos pixels; não substituir assets por arte vetorial suavizada ou elementos 3D. Consultar [Diretrizes de arte pixel art](../../../04_PRODUCAO/DIRETRIZES_ARTE_PIXEL_ART.md) antes de produzir ou integrar assets.
