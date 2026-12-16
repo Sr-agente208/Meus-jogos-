@@ -136,3 +136,11 @@ Implementar o fluxo **Iniciar → Selecionar capítulo → Definir estabilidade 
 O Capítulo 1 começa desbloqueado; os capítulos seguintes liberam ao concluir o anterior. **Continuar** retoma o save sem reabrir a seleção. Replay de capítulo precisa usar ramo/slot separado para não apagar a campanha principal. Os três perfis preservam conteúdo, lógica dos puzzles, pistas obrigatórias e ataques de chefe telegrafados.
 
 Leia e siga a especificação completa: [Seleção de capítulo e perfil de sinal](../06_JOGO_GODOT/SELECAO_DE_CAPITULO_E_PERFIL_DE_SINAL.md). Esta funcionalidade está especificada, mas ainda não deve ser considerada implementada ou testada.
+
+## Mecânica adicional — chefes que aprendem durante a batalha
+
+Implementar adaptação de comportamento nos quatro chefes principais. Eles observam padrões repetidos apenas durante o confronto atual e respondem com estratégias próprias, anunciadas e com contrajogo. C-01 recalcula a contenção; Repetidor cria ecos de hábitos; Arquivista classifica padrões e reorganiza ataques já ensinados; Reflexo imita o estilo recente do jogador.
+
+A adaptação nunca deve anular um comando, punir uma escolha isolada, esconder pistas ou acessar dados fora da batalha. Reiniciar o confronto limpa os contadores. Os perfis Sinal Estável, Oscilante e Crítico ajustam a pressão e a rapidez de resposta sem tornar o combate injusto.
+
+Leia a especificação integral: [Sistema de adaptação dos chefes](../03_SISTEMAS/SISTEMA_DE_ADAPTACAO_DOS_CHEFES.md). A mecânica está documentada, mas ainda depende de implementação e testes no Godot.
