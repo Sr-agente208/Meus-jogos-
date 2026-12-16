@@ -78,3 +78,14 @@
 - **Testado:** funcionalidade foi verificada em build.
 
 Não marcar como implementado ou testado sem evidência no código ou em uma build.
+
+
+## Pacotes narrativos para Muse
+
+- [x] Criar roteiro de integração e coletáveis do Capítulo 1 — quatro registros, cenas, mensagens e flags.
+- [x] Criar roteiro de integração e coletáveis do Capítulo 3 — quatro registros, cenas, puzzles e despertar do Núcleo.
+- [x] Criar roteiro de integração e coletáveis do Capítulo 4 — quatro registros, áreas Eco, selos, confronto final e pós-créditos.
+- [x] Confirmar que o roteiro do Capítulo 2 já existe e vinculá-lo ao guia de transferência.
+- [ ] Integrar os quatro pacotes narrativos no projeto Godot.
+- [ ] Validar gatilhos, flags, salvamento, legendas e cenas em execução real.
+
