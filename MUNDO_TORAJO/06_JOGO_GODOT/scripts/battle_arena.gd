@@ -11,7 +11,7 @@ var boss_integrity := 3
 var sync_charge := 0
 var defended := false
 var turn := 1
-var message := "C-01 iniciou o protocolo. Pressione 1 para ANALISAR."
+var message := "C-01 iniciou o protocolo. Pressione 1 ou A para ANALISAR."
 var hint := "A pressão mais baixa deve ser estabilizada primeiro."
 var selected_valve := -1
 var phase_turn := 0
@@ -23,6 +23,23 @@ func _ready() -> void:
 	queue_redraw()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventJoypadButton:
+		if not event.pressed:
+			return
+		if phase == Phase.VICTORY:
+			if event.button_index == JOY_BUTTON_A or event.button_index == JOY_BUTTON_START:
+				_return_to_exploration()
+			return
+		match event.button_index:
+			JOY_BUTTON_A:
+				_resolve_command(Command.ANALYZE)
+			JOY_BUTTON_X:
+				_resolve_command(Command.ACTION)
+			JOY_BUTTON_B:
+				_resolve_command(Command.DEFEND)
+			JOY_BUTTON_Y:
+				_resolve_command(Command.SYNC)
+		return
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
 	if event.keycode == KEY_ESCAPE:
@@ -124,9 +141,9 @@ func _draw() -> void:
 	draw_rect(Rect2(40, 405, 880, 110), Color("#090a18"))
 	draw_string(ThemeDB.fallback_font, Vector2(65, 435), message, HORIZONTAL_ALIGNMENT_LEFT, 820, 16, Color.WHITE)
 	draw_string(ThemeDB.fallback_font, Vector2(65, 465), hint, HORIZONTAL_ALIGNMENT_LEFT, 820, 14, Color("#8feef2"))
-	var command_text := "     ".join(COMMANDS)
+	var command_text := "     ".join(COMMANDS) + "   |   CONTROLE: A analisar  X ação  B defender  Y sincronizar"
 	draw_string(ThemeDB.fallback_font, Vector2(65, 495), command_text, HORIZONTAL_ALIGNMENT_LEFT, 830, 13, Color("#b99cff"))
 	if phase == Phase.VICTORY:
 		draw_rect(Rect2(0, 0, 960, 540), Color("#03040b", 0.55))
 		draw_string(ThemeDB.fallback_font, Vector2(250, 250), "CONTENÇÃO ESTABILIZADA", HORIZONTAL_ALIGNMENT_LEFT, -1, 28, Color("#8feef2"))
-		draw_string(ThemeDB.fallback_font, Vector2(275, 285), "ENTER: retornar  |  ESC: sair", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color.WHITE)
+		draw_string(ThemeDB.fallback_font, Vector2(275, 285), "A/ENTER: retornar  |  B/ESC: sair", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color.WHITE)
