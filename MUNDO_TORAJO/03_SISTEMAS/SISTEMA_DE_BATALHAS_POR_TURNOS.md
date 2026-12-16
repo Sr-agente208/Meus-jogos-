@@ -77,7 +77,9 @@ O jogador não deve matar necessariamente a entidade. O objetivo pode ser interr
 ## 9. Chefes e encontros por capítulo
 
 ### Capítulo 1 — O Primeiro Contato
-**Vigia de Serviço:** não é chefe de combate. Continua como encontro de observação e perseguição curta. O primeiro capítulo ensina os fundamentos de exploração; não introduzir batalha obrigatória antes de o jogador conhecer os sistemas.
+**Chefe: Protocolo de Contenção C-01.** É o chefe ambiental tutorial na Sala de Contenção: ensina ANALISAR, AÇÃO, DEFENDER e SINCRONIZAR por meio de válvulas, circuitos e estabilização. O confronto só começa depois que o jogador teve oportunidade de aprender os comandos e observar as pistas.
+
+**Vigia de Serviço:** não é chefe de combate. Continua como encontro de observação e perseguição curta durante a exploração top-down; nunca abre a arena de chefe.
 
 ### Capítulo 2 — Ecos de Verade
 **Chefe proposto: Repetidor — Núcleo de Transmissão.**
