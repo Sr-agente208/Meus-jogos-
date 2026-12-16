@@ -122,3 +122,20 @@ Não marcar como implementado ou testado sem evidência no código ou em uma bui
 - [x] Especificar adaptação limitada e legível para os quatro chefes, com contrajogo e memória restrita à batalha atual ([documento do sistema](../03_SISTEMAS/SISTEMA_DE_ADAPTACAO_DOS_CHEFES.md)).
 - [ ] Integrar respostas adaptativas exclusivas de C-01, Repetidor, Arquivista e Reflexo no Godot.
 - [ ] Testar os três perfis de sinal, reinício de batalha, acessibilidade e prevenção de loops/dano inevitável.
+
+
+## Escopo e integração da versão base
+
+- [x] Registrar a decisão de produzir primeiro o jogo original simples, integralmente 2D em pixel art; remake permanece como etapa futura.
+- [x] Documentar limites da versão base, preparação modular e critérios de aceite ([escopo e integração dos sistemas](ESCOPO_VERSAO_BASE_E_INTEGRACAO_DE_SISTEMAS.md)).
+- [ ] Consolidar exploração, câmera, colisões e transições de área.
+- [ ] Padronizar interação com objetos, terminais, portas, personagens e itens.
+- [ ] Integrar inventário enxuto com itens-chave e progressão.
+- [ ] Integrar diário/coletáveis com flags de descoberta.
+- [ ] Consolidar flags nomeadas para puzzles, eventos, chefes e capítulos.
+- [ ] Integrar save/load e checkpoints com inventário, diário e flags.
+- [ ] Integrar o ciclo de batalha ao mapa sem perda de estado.
+- [ ] Validar navegação por teclado e gamepad em menus e gameplay.
+- [ ] Executar os critérios de aceite do documento de escopo no Godot e registrar evidências.
+
+**Regra de produção:** os itens marcados como concluídos acima indicam documentação/decisão concluída, não sistemas de jogo implementados. A versão base não deve receber requisitos exclusivos do remake.
