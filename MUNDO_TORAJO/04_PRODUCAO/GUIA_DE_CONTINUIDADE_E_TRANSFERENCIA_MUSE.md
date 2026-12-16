@@ -164,3 +164,16 @@ A regra de pixel art 2D vale para todos os capítulos e todos os tipos de asset.
 A próxima funcionalidade de menu especificada é a seleção do capítulo antes do perfil de desafio. Os perfis são **Sinal Estável**, **Sinal Oscilante** e **Sinal Crítico**; não usar Fácil/Normal/Difícil como nomes principais. O capítulo 1 começa desbloqueado e os seguintes liberam ao concluir o anterior. **Continuar** retoma o save atual, enquanto replay usa progresso separado para proteger a campanha principal.
 
 Muse deve implementar e validar conforme [especificação completa](../06_JOGO_GODOT/SELECAO_DE_CAPITULO_E_PERFIL_DE_SINAL.md), [controles e acessibilidade](../06_JOGO_GODOT/CONTROLES_E_ACESSIBILIDADE.md) e [QA de integração geral](QA_CHECKLIST_INTEGRACAO_GERAL.md). Esta é uma especificação documental; a funcionalidade ainda não está marcada como implementada.
+
+
+## 16. Escopo oficial da versão base e integração
+
+A decisão atual é concluir primeiro a versão original simples, integralmente 2D em pixel art. O remake fica para uma etapa futura, separada. Não ampliar a entrega atual com recursos visuais avançados.
+
+Usar [Escopo da versão base e integração dos sistemas](ESCOPO_VERSAO_BASE_E_INTEGRACAO_DE_SISTEMAS.md) como referência para:
+- limites do que entra na versão base;
+- preparação modular sem sobreengenharia;
+- ordem de integração entre exploração, interação, inventário, diário, flags, salvamento, checkpoints e batalhas;
+- contratos mínimos entre sistemas e critérios de aceite.
+
+A prioridade é integrar sistemas pequenos e confiáveis, validar cada etapa no Godot e só então conectá-los aos capítulos. Teclado e gamepad fazem parte da experiência-base. A especificação não significa que a implementação ou os testes já foram concluídos.
