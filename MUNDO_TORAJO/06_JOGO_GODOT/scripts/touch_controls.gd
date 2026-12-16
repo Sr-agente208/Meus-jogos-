@@ -27,10 +27,10 @@ func configure(player: CharacterBody2D) -> void:
 	target = player
 
 func _build_movement(root: Control) -> void:
-	_add_move_button(root, "↑", Vector2(92, 365), Vector2.UP)
-	_add_move_button(root, "↓", Vector2(92, 455), Vector2.DOWN)
-	_add_move_button(root, "←", Vector2(42, 410), Vector2.LEFT)
-	_add_move_button(root, "→", Vector2(142, 410), Vector2.RIGHT)
+	_add_move_button(root, "↑", Vector2(92, 335), Vector2.UP)
+	_add_move_button(root, "↓", Vector2(92, 395), Vector2.DOWN)
+	_add_move_button(root, "←", Vector2(42, 365), Vector2.LEFT)
+	_add_move_button(root, "→", Vector2(142, 365), Vector2.RIGHT)
 
 func _add_move_button(root: Control, label: String, position: Vector2, direction: Vector2) -> void:
 	var button := _make_button(root, label, position, Vector2(54, 54))
@@ -44,16 +44,16 @@ func _add_move_button(root: Control, label: String, position: Vector2, direction
 	)
 
 func _build_actions(root: Control) -> void:
-	interact_button = _make_button(root, "E", Vector2(850, 410), Vector2(76, 76))
+	interact_button = _make_button(root, "E", Vector2(850, 375), Vector2(76, 76))
 	interact_button.button_down.connect(func(): interact_pressed.emit())
-	var journal := _make_button(root, "ARQ", Vector2(850, 330), Vector2(64, 48))
+	var journal := _make_button(root, "ARQ", Vector2(850, 315), Vector2(64, 48))
 	journal.button_down.connect(func(): journal_pressed.emit())
-	var close := _make_button(root, "VOLTAR", Vector2(760, 330), Vector2(78, 48))
+	var close := _make_button(root, "VOLTAR", Vector2(760, 315), Vector2(78, 48))
 	close.button_down.connect(func(): close_pressed.emit())
 
 func _build_terminal_pad(root: Control) -> void:
 	terminal_panel = Control.new()
-	terminal_panel.position = Vector2(745, 270)
+	terminal_panel.position = Vector2(745, 235)
 	terminal_panel.size = Vector2(190, 190)
 	root.add_child(terminal_panel)
 	var positions := [Vector2(0, 0), Vector2(65, 0), Vector2(130, 0)]
