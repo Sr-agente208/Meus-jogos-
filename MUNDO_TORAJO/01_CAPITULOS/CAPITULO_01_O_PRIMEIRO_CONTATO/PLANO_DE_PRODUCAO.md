@@ -137,3 +137,6 @@ Detalhes completos: [Catálogo de inimigos e encontros](../../../03_SISTEMAS/CAT
 - **Disjuntor auxiliar:** após restaurar energia e atravessar a porta corta-fogo, o jogador pode isolar o circuito da Faísca. A ameaça deixa de pulsar; a ação emite ruído e é registrada no HUD como objetivo opcional.
 - **Persistência:** o estado aberto/fechado da porta e a neutralização da Faísca são salvos junto com o progresso. O estado de esconderijo não persiste ao carregar, para evitar reaparecer preso.
 - **Arte atual:** armários, painel e porta são formas 2D provisórias desenhadas por código; sprites finais serão produzidos depois.
+
+## Direção de arte obrigatória
+Este capítulo segue o padrão global de **pixel art 2D** para personagens, inimigos, chefes, cenários, objetos, efeitos, partículas e interface. Manter escala e nitidez dos pixels; não substituir assets por arte vetorial suavizada ou elementos 3D. Consultar [Diretrizes de arte pixel art](../../../04_PRODUCAO/DIRETRIZES_ARTE_PIXEL_ART.md) antes de produzir ou integrar assets.
