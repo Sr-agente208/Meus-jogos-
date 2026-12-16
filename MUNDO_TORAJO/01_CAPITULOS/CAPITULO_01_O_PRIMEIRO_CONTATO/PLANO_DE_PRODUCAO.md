@@ -129,3 +129,10 @@ O desenho representa conexões de gameplay, não escala arquitetônica. Criar ro
 - **Função de design:** ensinar os quatro comandos de chefe de forma simples. O Vigia permanece separado como ameaça de exploração.
 
 Detalhes completos: [Catálogo de inimigos e encontros](../../../03_SISTEMAS/CATALOGO_DE_INIMIGOS_E_ENCONTROS.md) e [Sistema de batalhas](../../../03_SISTEMAS/SISTEMA_DE_BATALHAS_POR_TURNOS.md).
+
+
+## Elementos de gameplay adicionados ao protótipo Godot
+- **Esconderijos:** dois armários em pontos de cobertura; interagir com E para entrar e sair. Enquanto escondido, o protagonista não pode ser visto pelo Vigia. Sair exige uma nova interação, evitando movimento acidental.
+- **Porta corta-fogo:** bloqueia a passagem central. O painel só libera a operação depois que a energia é restaurada. Abrir ou fechar a porta emite ruído que pode atrair o Vigia; a porta fechada bloqueia visão e deslocamento da entidade.
+- **Persistência:** o estado aberto/fechado da porta é salvo junto com o progresso. O estado de esconderijo não persiste ao carregar, para evitar reaparecer preso.
+- **Arte atual:** armários, painel e porta são formas 2D provisórias desenhadas por código; sprites finais serão produzidos depois.
