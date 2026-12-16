@@ -61,6 +61,11 @@
 - [x] Auditar a continuidade dos quatro capítulos, alinhar o chefe tutorial C-01 com o sistema de batalhas e vincular a regra de pixel art ao guia Muse, ao GDD e aos planos dos capítulos.
 - [x] Criar [relatório de consistência geral](RELATORIO_DE_CONSISTENCIA_GERAL.md) com decisões confirmadas e pendências de validação.
 
+## Nova funcionalidade de menu — seleção de capítulo e perfil de sinal
+- [x] Especificar o fluxo, os três perfis temáticos, os desbloqueios e a proteção do save principal.
+- [ ] Implementar no Godot a seleção de capítulo e os perfis Sinal Estável, Sinal Oscilante e Sinal Crítico, conforme a especificação; validar desbloqueios, replay separado e save/load.
+- [ ] Integrar telas e navegação por teclado, gamepad e touch.
+
 ## Etapa 5 — Testes e finalização
 - [x] Definir plano de testes.
 - [ ] Testar progressão e checkpoints.
