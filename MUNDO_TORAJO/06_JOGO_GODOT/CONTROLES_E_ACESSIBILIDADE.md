@@ -62,3 +62,13 @@ Permitir que ALGORTHOMUS.EXE seja jogado em PC e dispositivos móveis, mantendo 
 - [ ] Abrir menus e terminais pausa a movimentação quando necessário.
 - [ ] Opções de acessibilidade funcionam e persistem após reiniciar.
 - [ ] A experiência continua jogável sem áudio.
+
+
+## Navegação da seleção de capítulo e perfil
+
+- Teclado: setas/WASD navegam; Enter confirma; Esc volta.
+- Gamepad: direcional/analógico navega; A confirma; B volta.
+- Touch: tocar no capítulo/perfil e nos botões de confirmar/voltar.
+- A seleção deve preservar o foco ao alternar dispositivos e nunca depender exclusivamente de mouse.
+- Capítulos bloqueados não podem ser confirmados e precisam de indicação textual.
+- Especificação: [Seleção de capítulo e perfil de sinal](SELECAO_DE_CAPITULO_E_PERFIL_DE_SINAL.md).
