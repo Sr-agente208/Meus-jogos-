@@ -56,7 +56,7 @@
 - A arte é provisória e desenhada por código; ainda não existem sprites finais, tilesets ou animações.
 - Vigia, Faísca, esconderijos e porta corta-fogo ainda usam arte procedural provisória. A IA do Vigia e o ciclo territorial da Faísca são protótipos funcionais em desenvolvimento, não comportamentos finais.
 - O salvamento local está implementado em GDScript, mas ainda precisa de teste real de gravação/leitura no Godot; menus completos, cutscenes e suporte mobile ainda não foram implementados.
-- Arena inicial por turnos do Protocolo C-01 implementada como cena de teste; ainda precisa de validação no editor Godot e integração narrativa completa.
+- Arena inicial por turnos do Protocolo C-01 com três fases encadeadas: analisar válvula II e agir; analisar circuito, defender o pulso e isolar; analisar indicadores e sincronizar. A sequência bloqueia ações fora de ordem e pune moderadamente a tentativa de agir sem defesa. Ainda precisa de validação no editor Godot e integração narrativa completa.
 - O projeto precisa ser aberto e testado no Godot para validar a execução na versão instalada.
 
 ## Organização planejada
