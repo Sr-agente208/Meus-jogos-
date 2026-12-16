@@ -163,3 +163,11 @@ Cada inimigo comum precisa de território, sinal de preparação, padrão, contr
 - [ ] A batalha pode ser concluída por teclado e toque.
 - [ ] Não há dependência de reflexos rápidos nem áudio obrigatório.
 - [ ] O confronto permanece integralmente 2D.
+
+
+## 14. Adaptação de comportamento dos chefes
+
+Os quatro chefes principais observam padrões repetidos apenas durante a batalha atual e respondem com variações próprias. A adaptação precisa ser anunciada, ter contrajogo e nunca anular um comando. Não há perfil permanente do jogador nem leitura de dados fora do jogo.
+
+A implementação deve seguir [Sistema de adaptação dos chefes](SISTEMA_DE_ADAPTACAO_DOS_CHEFES.md), incluindo diferenças entre C-01, Repetidor, Arquivista e Reflexo. Os perfis Sinal Estável, Sinal Oscilante e Sinal Crítico alteram apenas a rapidez/pressão da adaptação, sem remover pistas nem tempo de decisão.
+
