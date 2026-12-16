@@ -89,3 +89,13 @@ Não marcar como implementado ou testado sem evidência no código ou em uma bui
 - [ ] Integrar os quatro pacotes narrativos no projeto Godot.
 - [ ] Validar gatilhos, flags, salvamento, legendas e cenas em execução real.
 
+
+
+## Manuais de gameplay para Muse — produção incremental
+
+- [x] Capítulo 1 — manual de gameplay, progressão por área, IA de encontros, chefe, HUD, diário, salvamento, checkpoints e critérios de aceite.
+- [ ] Capítulo 2 — manual de gameplay detalhado.
+- [ ] Capítulo 3 — manual de gameplay detalhado.
+- [ ] Capítulo 4 — manual de gameplay detalhado.
+- [ ] Integração e validação dos manuais no projeto Godot pelo Muse.
+
