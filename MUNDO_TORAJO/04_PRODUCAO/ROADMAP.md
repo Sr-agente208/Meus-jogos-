@@ -57,6 +57,8 @@
 - [x] Criar [checklist de QA do Capítulo 3](QA_CHECKLIST_CAPITULO_03.md). A criação do roteiro está concluída; os testes em build continuam pendentes.
 - [x] Criar [checklist de QA do Capítulo 4](QA_CHECKLIST_CAPITULO_04.md). A criação do roteiro está concluída; os testes em build continuam pendentes.
 - [x] Registrar [diretrizes de arte pixel art](DIRETRIZES_ARTE_PIXEL_ART.md) como padrão visual global do jogo.
+- [x] Auditar a continuidade dos quatro capítulos, alinhar o chefe tutorial C-01 com o sistema de batalhas e vincular a regra de pixel art ao guia Muse, ao GDD e aos planos dos capítulos.
+- [x] Criar [relatório de consistência geral](RELATORIO_DE_CONSISTENCIA_GERAL.md) com decisões confirmadas e pendências de validação.
 
 ## Etapa 5 — Testes e finalização
 - [x] Definir plano de testes.
