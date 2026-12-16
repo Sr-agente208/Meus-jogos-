@@ -9,15 +9,16 @@ var phase: Phase = Phase.VALVES
 var integrity := 100
 var boss_integrity := 3
 var sync_charge := 0
-var defended := false
+var valve_analyzed := false
+var overload_analyzed := false
+var overload_defended := false
+var stabilize_analyzed := false
 var turn := 1
 var message := "C-01 iniciou o protocolo. Pressione 1 ou A para ANALISAR."
-var hint := "A pressão mais baixa deve ser estabilizada primeiro."
-var selected_valve := -1
-var phase_turn := 0
+var hint := "Leia a pista antes de executar uma ação."
+var defended := false
 
 const COMMANDS := ["1 ANALISAR", "2 AÇÃO", "3 DEFENDER", "4 SINCRONIZAR"]
-const VALVE_ORDER := [1, 0, 2] # ordem didática definida pelo painel da arena
 
 func _ready() -> void:
 	queue_redraw()
@@ -72,52 +73,60 @@ func _resolve_command(command: int) -> void:
 
 func _resolve_valves(command: int) -> void:
 	if command == Command.ANALYZE:
-		message = "ANÁLISE: a válvula central (símbolo II) tem a menor pressão."
-		hint = "Use AÇÃO para selecionar a válvula II."
+		valve_analyzed = true
 		sync_charge = mini(sync_charge + 1, 3)
-	elif command == Command.ACTION:
-		boss_integrity -= 1
+		message = "ANÁLISE: a válvula central (símbolo II) tem a menor pressão."
+		hint = "A pista foi registrada. Use AÇÃO para estabilizar a válvula II."
+	elif command == Command.ACTION and valve_analyzed:
+		boss_integrity = 2
 		phase = Phase.OVERLOAD
-		phase_turn = 0
-		message = "Válvula II estabilizada. C-01 ativou a sobrecarga!"
-		hint = "O circuito superior está piscando. DEFENDER reduz o pulso."
+		overload_analyzed = false
+		overload_defended = false
+		message = "VÁLVULA II ESTABILIZADA. C-01 iniciou uma sobrecarga!"
+		hint = "A próxima fase exige identificar o circuito e se proteger do pulso."
 	else:
-		message = "O painel ainda precisa ser analisado antes da seleção."
-		hint = "ANALISAR revela a pista; AÇÃO executa a escolha."
+		message = "AÇÃO BLOQUEADA: ainda falta identificar a válvula correta."
+		hint = "Use ANALISAR. A pista informa o símbolo II."
 
 func _resolve_overload(command: int) -> void:
-	phase_turn += 1
-	if command == Command.DEFEND:
+	if command == Command.ANALYZE:
+		overload_analyzed = true
+		message = "ANÁLISE: circuito superior instável. Pulso de energia iminente."
+		hint = "DEFENDER agora absorve o pulso; depois será possível isolar o circuito."
+	elif command == Command.DEFEND:
+		overload_defended = true
 		defended = true
 		integrity = mini(integrity + 4, 100)
-		message = "DEFESA ativa. O pulso foi absorvido com segurança."
-		hint = "Agora use ANALISAR para identificar o circuito instável."
-	elif command == Command.ANALYZE:
-		sync_charge = mini(sync_charge + 1, 3)
-		message = "ANÁLISE: circuito superior instável; o inferior está seguro."
+		message = "DEFESA ATIVA. O pulso foi absorvido; o circuito ficou exposto."
 		hint = "Use AÇÃO para isolar o circuito superior."
-	elif command == Command.ACTION:
-		boss_integrity -= 1
+	elif command == Command.ACTION and overload_analyzed and overload_defended:
+		boss_integrity = 1
 		phase = Phase.STABILIZE
-		message = "Circuito isolado. A contenção está quase estável."
-		hint = "SINCRONIZAR conclui a sequência. Você já viu as pistas."
+		stabilize_analyzed = false
+		message = "CIRCUITO ISOLADO. A contenção está quase estável."
+		hint = "Analise os três indicadores e então use SINCRONIZAR."
+	elif command == Command.ACTION and overload_analyzed and not overload_defended:
+		integrity = maxi(0, integrity - 18)
+		message = "SOBRECARGA! Você tentou isolar o circuito sem se proteger."
+		hint = "A integridade caiu. Use DEFENDER antes de tentar AÇÃO novamente."
 	else:
-		message = "SINCRONIZAÇÃO prematura. Leia o aviso do circuito primeiro."
-		hint = "ANALISAR identifica o circuito; DEFENDER protege do pulso."
+		message = "COMANDO NÃO CONFIRMADO. A sequência da sobrecarga ainda não foi preparada."
+		hint = "ANALISAR identifica o circuito; DEFENDER absorve o pulso."
 
 func _resolve_stabilize(command: int) -> void:
 	if command == Command.ANALYZE:
+		stabilize_analyzed = true
 		sync_charge = mini(sync_charge + 1, 3)
-		message = "ANÁLISE: os três indicadores estão alinhados."
-		hint = "Use SINCRONIZAR para encerrar o protocolo."
-	elif command == Command.SYNC and sync_charge >= 1:
+		message = "ANÁLISE: os três indicadores estão alinhados e a matriz está estável."
+		hint = "A sequência está pronta. Use SINCRONIZAR para concluir."
+	elif command == Command.SYNC and stabilize_analyzed:
 		boss_integrity = 0
 		phase = Phase.VICTORY
 		message = "PROTOCOLO C-01 ESTABILIZADO. ACESSO LIBERADO."
-		hint = "Pressione ENTER para retornar à exploração."
+		hint = "Pressione A/ENTER para retornar à exploração."
 	else:
-		message = "A sequência ainda não está pronta."
-		hint = "ANALISAR confirma o alinhamento; depois SINCRONIZAR."
+		message = "SINCRONIZAÇÃO BLOQUEADA: a matriz ainda não foi analisada."
+		hint = "Use ANALISAR para confirmar os três indicadores."
 
 func _return_to_exploration() -> void:
 	get_tree().change_scene_to_file("res://scenes/main.tscn")
@@ -136,7 +145,7 @@ func _draw() -> void:
 	draw_rect(Rect2(650, 225, 150, 100), Color("#31264f"))
 	draw_rect(Rect2(650, 225, 150, 100), Color("#ff557c"), false, 2.0)
 	draw_string(ThemeDB.fallback_font, Vector2(665, 270), "C-01", HORIZONTAL_ALIGNMENT_LEFT, -1, 28, Color("#ff8ca5"))
-	draw_string(ThemeDB.fallback_font, Vector2(650, 350), "INTEGRIDADE: " + str(boss_integrity) + " / 3", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.WHITE)
+	draw_string(ThemeDB.fallback_font, Vector2(650, 350), "ESTÁGIO: " + str(3 - boss_integrity) + " / 3", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.WHITE)
 	draw_string(ThemeDB.fallback_font, Vector2(70, 350), "INTEGRIDADE DIGITAL: " + str(integrity) + "%", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("#8feef2"))
 	draw_rect(Rect2(40, 405, 880, 110), Color("#090a18"))
 	draw_string(ThemeDB.fallback_font, Vector2(65, 435), message, HORIZONTAL_ALIGNMENT_LEFT, 820, 16, Color.WHITE)
@@ -146,4 +155,4 @@ func _draw() -> void:
 	if phase == Phase.VICTORY:
 		draw_rect(Rect2(0, 0, 960, 540), Color("#03040b", 0.55))
 		draw_string(ThemeDB.fallback_font, Vector2(250, 250), "CONTENÇÃO ESTABILIZADA", HORIZONTAL_ALIGNMENT_LEFT, -1, 28, Color("#8feef2"))
-		draw_string(ThemeDB.fallback_font, Vector2(275, 285), "A/ENTER: retornar  |  B/ESC: sair", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color.WHITE)
+		draw_string(ThemeDB.fallback_font, Vector2(275, 285), "A/ENTER: retornar  |  ESC: sair", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color.WHITE)
