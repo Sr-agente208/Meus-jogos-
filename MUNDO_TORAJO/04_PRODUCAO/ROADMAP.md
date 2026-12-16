@@ -94,9 +94,9 @@ Não marcar como implementado ou testado sem evidência no código ou em uma bui
 ## Manuais de gameplay para Muse — produção incremental
 
 - [x] Capítulo 1 — manual de gameplay, progressão por área, IA de encontros, chefe, HUD, diário, salvamento, checkpoints e critérios de aceite.
-- [ ] Capítulo 2 — manual de gameplay detalhado.
-- [ ] Capítulo 3 — manual de gameplay detalhado.
-- [ ] Capítulo 4 — manual de gameplay detalhado.
+- [x] Capítulo 2 — manual de gameplay detalhado.
+- [x] Capítulo 3 — manual de gameplay detalhado.
+- [x] Capítulo 4 — manual de gameplay detalhado.
 - [ ] Integração e validação dos manuais no projeto Godot pelo Muse.
 
 
@@ -107,3 +107,7 @@ Não marcar como implementado ou testado sem evidência no código ou em uma bui
 
 - [x] Capítulo 3 — manual de gameplay detalhado para Muse: áreas, puzzles, inimigos, chefe, despertar, diário, persistência, checkpoints e critérios de aceite.
 - [ ] Integrar o manual do Capítulo 3 no projeto Godot e validar em execução real.
+
+
+- [x] Capítulo 4 — manual de gameplay detalhado para Muse: Matriz Central, três áreas Eco, selos, convergência, inimigos, chefe Reflexo, final e pós-créditos.
+- [ ] Integrar o manual do Capítulo 4 no projeto Godot e validar em execução real.
