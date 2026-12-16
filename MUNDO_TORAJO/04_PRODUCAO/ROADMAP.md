@@ -20,7 +20,8 @@
 - [x] Planejar cutscenes com IDs e gatilhos.
 - [x] Criar matriz de áudio e assets.
 - [ ] Produzir e validar mapas de greybox em Godot 2D, incluindo os territórios de cada inimigo e as quatro arenas de chefe.
-- [ ] Escrever diálogos e documentos coletáveis definitivos.
+- [ ] Escrever diálogos e documentos coletáveis definitivos. (Capítulo 2: roteiro narrativo e quatro coletáveis já estruturados; falta revisão final e implementação.)
+- [x] Criar pacote narrativo inicial do Capítulo 2 — [roteiro e coletáveis](../01_CAPITULOS/CAPITULO_02_ECOS_DE_VERADE/ROTEIRO_NARRATIVO_E_COLETAVEIS.md).
 - [ ] Criar fichas visuais finais das entidades.
 - [x] Definir briefings visuais e identidade dos pôsteres dos quatro capítulos.
 - [ ] Gerar/exportar as quatro artes finais e adicioná-las ao repositório.
