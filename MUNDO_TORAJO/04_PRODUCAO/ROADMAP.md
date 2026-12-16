@@ -54,6 +54,7 @@
 
 - [x] Criar [checklist de QA do Capítulo 1](QA_CHECKLIST_CAPITULO_01.md). A criação do roteiro está concluída; os testes em build continuam pendentes.
 - [x] Criar [checklist de QA do Capítulo 2](QA_CHECKLIST_CAPITULO_02.md). A criação do roteiro está concluída; os testes em build continuam pendentes.
+- [x] Criar [checklist de QA do Capítulo 3](QA_CHECKLIST_CAPITULO_03.md). A criação do roteiro está concluída; os testes em build continuam pendentes.
 
 ## Etapa 5 — Testes e finalização
 - [x] Definir plano de testes.
