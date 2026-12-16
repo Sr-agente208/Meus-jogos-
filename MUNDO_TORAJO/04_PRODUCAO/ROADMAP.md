@@ -62,8 +62,8 @@
 - [x] Criar [relatório de consistência geral](RELATORIO_DE_CONSISTENCIA_GERAL.md) com decisões confirmadas e pendências de validação.
 
 ## Nova funcionalidade de menu — seleção de capítulo e perfil de sinal
-- [x] Especificar o fluxo, os três perfis temáticos, os desbloqueios e a proteção do save principal.
-- [ ] Implementar no Godot a seleção de capítulo e os perfis Sinal Estável, Sinal Oscilante e Sinal Crítico, conforme a especificação; validar desbloqueios, replay separado e save/load.
+- [x] Especificar o fluxo, os três perfis temáticos, os desbloqueios e a proteção do save principal ([documento de seleção](../06_JOGO_GODOT/SELECAO_DE_CAPITULO_E_PERFIL_DE_SINAL.md)).
+- [ ] Implementar no Godot a seleção de capítulo e os perfis Sinal Estável, Sinal Oscilante e Sinal Crítico, conforme a [especificação](../06_JOGO_GODOT/SELECAO_DE_CAPITULO_E_PERFIL_DE_SINAL.md); validar desbloqueios, replay separado e save/load.
 - [ ] Integrar telas e navegação por teclado, gamepad e touch.
 
 ## Etapa 5 — Testes e finalização
