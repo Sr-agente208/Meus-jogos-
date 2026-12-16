@@ -36,11 +36,11 @@ func _add_move_button(root: Control, label: String, position: Vector2, direction
 	var button := _make_button(root, label, position, Vector2(54, 54))
 	button.button_down.connect(func(): 
 		if is_instance_valid(target):
-			target.set_touch_direction(direction, true)
+			target.call("set_touch_direction", direction, true)
 	)
 	button.button_up.connect(func():
 		if is_instance_valid(target):
-			target.set_touch_direction(direction, false)
+			target.call("set_touch_direction", direction, false)
 	)
 
 func _build_actions(root: Control) -> void:
