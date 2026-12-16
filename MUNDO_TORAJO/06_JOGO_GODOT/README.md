@@ -34,7 +34,7 @@
 - Cena principal e cena modular do jogador.
 - Movimento 2D com colisão.
 - Movimento 2D com colisão e animação procedural provisória do protagonista (oscilação leve ao andar e direção do olhar).
-- Sala inicial esquemática com terminal 208, registros, checkpoint, dois esconderijos funcionais, porta corta-fogo interativa e disjuntor auxiliar para neutralizar a Faísca; Vigia com patrulha, investigação de ruídos, perseguição, busca e retorno; Faísca com repouso, aviso, pulso e recuperação.
+- Sala inicial com setores visualmente diferenciados em 2D: recepção com balcão e monitor, arquivo técnico com estantes, sala de energia com gerador/conduítes e laboratório com vidro de contenção/consoles; inclui terminal 208, registros, checkpoint, dois esconderijos funcionais, porta corta-fogo interativa e disjuntor auxiliar para neutralizar a Faísca; Vigia com patrulha, investigação de ruídos, perseguição, busca e retorno; Faísca com repouso, aviso, pulso e recuperação.
 - Controles touch dinâmicos com direcional, interação, arquivo e teclado numérico do terminal; são exibidos automaticamente em dispositivos touchscreen.
 - Suporte inicial a gamepad: analógico/direcional na exploração e botões A/B/X/Y mapeados para interações e comandos da arena por turnos.
 - Estrutura separada para cenas e scripts.
@@ -53,7 +53,7 @@
 - Estes sistemas são protótipos de gameplay e ainda precisam de teste no editor Godot.
 
 ## Limites conhecidos
-- A arte é provisória e desenhada por código; ainda não existem sprites finais, tilesets ou animações.
+- A arte é provisória e desenhada por código; os setores já possuem mobiliário e sinalização 2D esquemáticos, mas ainda não existem sprites finais, tilesets ou animações.
 - Vigia, Faísca, esconderijos e porta corta-fogo ainda usam arte procedural provisória. A IA do Vigia e o ciclo territorial da Faísca são protótipos funcionais em desenvolvimento, não comportamentos finais.
 - O salvamento local está implementado em GDScript, mas ainda precisa de teste real de gravação/leitura no Godot; menus completos, cutscenes e suporte mobile ainda não foram implementados.
 - Arena inicial por turnos do Protocolo C-01 com três fases encadeadas: analisar válvula II e agir; analisar circuito, defender o pulso e isolar; analisar indicadores e sincronizar. A sequência bloqueia ações fora de ordem e pune moderadamente a tentativa de agir sem defesa. Ainda precisa de validação no editor Godot e integração narrativa completa.
