@@ -99,3 +99,12 @@ Nenhum bloqueio de progressão, perda de save, pista obrigatória inacessível o
 - [ ] Confirmar que o texto de pistas e comandos permanece legível em 960x540 e em escala mobile.
 - [ ] Confirmar que a vitória permite retornar à exploração por A/ENTER ou Start.
 - [ ] Executar no Godot 4.x e validar parser, estados e entrada física antes de aprovar.
+
+
+## Testes específicos — ambientação 2D do Capítulo 1
+- [ ] Conferir se recepção, arquivo técnico, sala de energia e laboratório são reconhecíveis sem depender apenas dos rótulos.
+- [ ] Confirmar que balcão, estantes, gerador, conduítes, vidro de contenção e consoles não cobrem o jogador nem os objetos interativos.
+- [ ] Confirmar contraste suficiente entre pisos, paredes, props e itens coletáveis.
+- [ ] Conferir que a pulsação das luzes de emergência é suave e não prejudica a leitura; adicionar opção de reduzir efeitos visuais quando a configuração de acessibilidade for implementada.
+- [ ] Verificar em 960x540 e em escala de tela mobile que o HUD e os detalhes ambientais não se sobrepõem.
+- [ ] Executar no Godot 4.x e corrigir quaisquer erros de parser/renderização antes de aprovar.
