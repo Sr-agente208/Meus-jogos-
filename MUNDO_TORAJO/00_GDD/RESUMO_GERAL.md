@@ -48,7 +48,7 @@ Os detalhes técnicos existentes estão listados em [Sistemas](../03_SISTEMAS/RE
 
 ## Formato visual — 2D
 
-O jogo será inteiramente 2D nos quatro capítulos: personagens, entidades, cenários, interface, efeitos e cutscenes. A exploração do protótipo usa visão top-down; enquadramentos diferentes podem aparecer em cenas 2D, sem modelos ou ambientes 3D. A direção completa está em [Diretriz visual 2D](DIRETRIZ_VISUAL_2D.md).
+O jogo será inteiramente 2D nos quatro capítulos: personagens, entidades, cenários, interface, efeitos e cutscenes. A exploração do protótipo usa visão top-down; enquadramentos diferentes podem aparecer em cenas 2D, sem modelos ou ambientes 3D. A direção de formato está em [Diretriz visual 2D](DIRETRIZ_VISUAL_2D.md); a linguagem artística obrigatória de todos os assets é pixel art, conforme [Diretrizes de arte pixel art](../04_PRODUCAO/DIRETRIZES_ARTE_PIXEL_ART.md).
 
 ## Tecnologia oficial
 
