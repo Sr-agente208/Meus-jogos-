@@ -117,3 +117,8 @@ Não marcar como implementado ou testado sem evidência no código ou em uma bui
 
 - [x] Capítulo 4 — manual de gameplay detalhado para Muse: Matriz Central, três áreas Eco, selos, convergência, inimigos, chefe Reflexo, final e pós-créditos.
 - [ ] Integrar o manual do Capítulo 4 no projeto Godot e validar em execução real.
+
+## Nova mecânica de combate — adaptação dos chefes
+- [x] Especificar adaptação limitada e legível para os quatro chefes, com contrajogo e memória restrita à batalha atual ([documento do sistema](../03_SISTEMAS/SISTEMA_DE_ADAPTACAO_DOS_CHEFES.md)).
+- [ ] Integrar respostas adaptativas exclusivas de C-01, Repetidor, Arquivista e Reflexo no Godot.
+- [ ] Testar os três perfis de sinal, reinício de batalha, acessibilidade e prevenção de loops/dano inevitável.
