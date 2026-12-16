@@ -23,6 +23,12 @@
 - R: reiniciar a demonstração.
 - B: abrir a arena de teste do chefe Protocolo de Contenção C-01.
 
+### Controle físico (gamepad)
+- Analógico esquerdo/direcional: mover.
+- Exploração: A interage, B fecha painéis, X abre arena de teste, Y abre o arquivo, Start fecha painéis.
+- Batalha: A ANALISAR, X AÇÃO, B DEFENDER, Y SINCRONIZAR.
+- Vitória: A ou Start retorna à exploração.
+
 ## O que esta fundação contém
 - Projeto Godot 4 configurado para renderização 2D.
 - Cena principal e cena modular do jogador.
@@ -30,6 +36,7 @@
 - Movimento 2D com colisão e animação procedural provisória do protagonista (oscilação leve ao andar e direção do olhar).
 - Sala inicial esquemática com terminal 208, registros, checkpoint, dois esconderijos funcionais, porta corta-fogo interativa e disjuntor auxiliar para neutralizar a Faísca; Vigia com patrulha, investigação de ruídos, perseguição, busca e retorno; Faísca com repouso, aviso, pulso e recuperação.
 - Controles touch dinâmicos com direcional, interação, arquivo e teclado numérico do terminal; são exibidos automaticamente em dispositivos touchscreen.
+- Suporte inicial a gamepad: analógico/direcional na exploração e botões A/B/X/Y mapeados para interações e comandos da arena por turnos.
 - Estrutura separada para cenas e scripts.
 - Vigia de Serviço e Faísca Errante agora possuem cenas e scripts visuais independentes (`scenes/vigia.tscn`, `scenes/faisca.tscn`), instanciados pela cena principal; a lógica de encontro permanece coordenada pelo protótipo do capítulo.
 
