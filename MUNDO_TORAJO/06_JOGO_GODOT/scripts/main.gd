@@ -108,17 +108,17 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.keycode == KEY_ESCAPE:
 		if terminal_open:
 			terminal_open = false
-			player.clear_touch_directions()
+			player.call("clear_touch_directions")
 			player.set_physics_process(hidden_spot_index < 0)
 		elif journal_open:
 			journal_open = false
-			player.clear_touch_directions()
+			player.call("clear_touch_directions")
 			player.set_physics_process(hidden_spot_index < 0)
 		return
 
 	if event.keycode == KEY_J and not terminal_open:
 		journal_open = not journal_open
-		player.clear_touch_directions()
+		player.call("clear_touch_directions")
 		player.set_physics_process(not journal_open and hidden_spot_index < 0)
 		return
 
@@ -207,7 +207,7 @@ func _on_touch_journal() -> void:
 	if terminal_open:
 		return
 	journal_open = not journal_open
-	player.clear_touch_directions()
+	player.call("clear_touch_directions")
 	player.set_physics_process(not journal_open and hidden_spot_index < 0)
 	queue_redraw()
 
@@ -216,7 +216,7 @@ func _on_touch_close() -> void:
 		terminal_open = false
 	elif journal_open:
 		journal_open = false
-	player.clear_touch_directions()
+	player.call("clear_touch_directions")
 	player.set_physics_process(not terminal_open and not journal_open and hidden_spot_index < 0)
 	queue_redraw()
 
@@ -404,7 +404,7 @@ func _interact() -> void:
 
 	if not terminal_solved and player.global_position.distance_to(TERMINAL_POSITION) < 58.0:
 		terminal_open = true
-		player.clear_touch_directions()
+		player.call("clear_touch_directions")
 		player.set_physics_process(false)
 		terminal_input = ""
 		status_message = "TERMINAL: digite 208 e pressione E para confirmar."
@@ -481,7 +481,7 @@ func _load_progress() -> void:
 	checkpoint_position = Vector2(data.get_value("progress", "checkpoint_x", PLAYER_START.x), data.get_value("progress", "checkpoint_y", PLAYER_START.y))
 	terminal_open = false
 	journal_open = false
-	player.clear_touch_directions()
+	player.call("clear_touch_directions")
 	hidden_spot_index = -1
 	player.set_physics_process(true)
 	if security_door_open and is_instance_valid(security_door_body):
