@@ -32,7 +32,7 @@ Leia nesta ordem para entender o projeto rapidamente:
    - [Capítulo 3 — O Despertar Azul](../01_CAPITULOS/CAPITULO_03_O_DESPERTAR_AZUL/PLANO_DE_PRODUCAO.md)
    - [Capítulo 4 — O Eco Azul](../01_CAPITULOS/CAPITULO_04_O_ECO_AZUL/PLANO_DE_PRODUCAO.md)
 6. [Catálogo de inimigos e encontros](../03_SISTEMAS/CATALOGO_DE_INIMIGOS_E_ENCONTROS.md) e [Sistema de batalhas por turnos](../03_SISTEMAS/SISTEMA_DE_BATALHAS_POR_TURNOS.md).
-7. [Diretriz visual 2D](../00_GDD/DIRETRIZ_VISUAL_2D.md) e [Diretriz técnica Godot](../00_GDD/DIRETRIZ_TECNICA_GODOT.md).
+7. [Diretriz visual 2D](../00_GDD/DIRETRIZ_VISUAL_2D.md), [diretrizes obrigatórias de pixel art](DIRETRIZES_ARTE_PIXEL_ART.md) e [Diretriz técnica Godot](../00_GDD/DIRETRIZ_TECNICA_GODOT.md). A pixel art é o padrão de todos os assets, incluindo sprites, cenários, efeitos e interface.
 
 O roteiro e os coletáveis do Capítulo 2 também estão detalhados em [Roteiro narrativo e coletáveis](../01_CAPITULOS/CAPITULO_02_ECOS_DE_VERADE/ROTEIRO_NARRATIVO_E_COLETAVEIS.md).
 
