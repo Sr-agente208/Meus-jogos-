@@ -171,3 +171,8 @@ Muda para arena lateral 2D por turnos, com ANALISAR, AÇÃO, DEFENDER e SINCRONI
 - [ ] Pistas continuam legíveis com áudio desligado e efeitos reduzidos.
 - [ ] Nenhum encontro causa softlock ou apaga progresso.
 - [ ] Tudo permanece 2D e só é marcado como concluído após teste no Godot.
+
+
+## 9. Adaptação dos quatro chefes
+
+A adaptação é uma característica exclusiva dos chefes principais, não dos inimigos comuns. C-01 recalcula contenção; Repetidor cria ecos de hábitos; Arquivista classifica e reorganiza padrões já ensinados; Reflexo imita de forma distorcida o estilo recente do jogador. Cada resposta precisa de aviso e contrajogo. Consulte [Sistema de adaptação dos chefes](SISTEMA_DE_ADAPTACAO_DOS_CHEFES.md). Não adicionar fases novas nem alterar o cânone.
