@@ -9,6 +9,7 @@ extends CharacterBody2D
 
 var facing := Vector2.DOWN
 var animation_clock := 0.0
+var touch_directions: Dictionary = {}
 
 func _physics_process(delta: float) -> void:
 	var direction := Vector2.ZERO
@@ -21,6 +22,9 @@ func _physics_process(delta: float) -> void:
 		direction.y -= 1.0
 	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
 		direction.y += 1.0
+	for touch_direction in touch_directions.keys():
+		if touch_directions[touch_direction]:
+			direction += touch_direction
 
 	if direction.length_squared() > 0.0:
 		facing = direction.normalized()
@@ -31,6 +35,12 @@ func _physics_process(delta: float) -> void:
 	velocity = direction.normalized() * speed
 	move_and_slide()
 	_update_visual()
+
+func set_touch_direction(direction: Vector2, pressed: bool) -> void:
+	touch_directions[direction] = pressed
+
+func clear_touch_directions() -> void:
+	touch_directions.clear()
 
 func _process(_delta: float) -> void:
 	if velocity.length_squared() <= 1.0:
