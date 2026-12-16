@@ -84,3 +84,18 @@ Nenhum bloqueio de progressão, perda de save, pista obrigatória inacessível o
 - [ ] Na arena, testar A/ANALISAR, X/AÇÃO, B/DEFENDER e Y/SINCRONIZAR em cada fase.
 - [ ] Após a vitória, testar A ou Start para retornar à exploração.
 - [ ] Desconectar e reconectar o gamepad durante a execução e confirmar que teclado e touch continuam funcionando.
+
+
+## Testes específicos — chefe C-01 por turnos
+- [ ] Na fase das válvulas, ANALISAR revela a válvula II e AÇÃO sem análise não avança.
+- [ ] Após estabilizar a válvula, a arena muda para a fase de sobrecarga.
+- [ ] Na sobrecarga, ANALISAR identifica o circuito superior e informa o pulso iminente.
+- [ ] DEFENDER após a análise absorve o pulso e prepara o isolamento.
+- [ ] AÇÃO só conclui a fase de sobrecarga depois de ANALISAR e DEFENDER.
+- [ ] AÇÃO sem DEFENDER causa perda moderada de Integridade Digital, sem encerrar a luta.
+- [ ] Na fase final, SINCRONIZAR sem análise não conclui o encontro.
+- [ ] ANALISAR e depois SINCRONIZAR concluem a contenção.
+- [ ] Testar todos os quatro comandos com teclado e gamepad.
+- [ ] Confirmar que o texto de pistas e comandos permanece legível em 960x540 e em escala mobile.
+- [ ] Confirmar que a vitória permite retornar à exploração por A/ENTER ou Start.
+- [ ] Executar no Godot 4.x e validar parser, estados e entrada física antes de aprovar.
