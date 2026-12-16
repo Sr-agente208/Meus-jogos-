@@ -410,3 +410,7 @@ Componentes específicos:
 - [ ] Build testada no Godot 4.x; registrar versão, plataforma e problemas reais.
 
 **Este manual não marca o capítulo como implementado ou testado.** A integração e validação em execução real continuam pendentes com Muse.
+
+## 18. Adaptação do chefe Reflexo
+
+O Reflexo é o chefe que mais evidencia a adaptação: observa os comandos mais frequentes na batalha atual e constrói uma imitação distorcida do estilo recente do jogador. Na fase Antecipação, prevê hábitos, não ações futuras com certeza absoluta. Na Ruptura da Simetria, variar decisões e compreender a regra do espelho permite quebrar a imitação. Toda mudança é anunciada e pode ser contrariada. Isso não significa acesso a dados do jogador fora da batalha.
