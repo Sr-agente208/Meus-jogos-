@@ -306,33 +306,36 @@ func _interact() -> void:
 	if player.global_position.distance_to(SECURITY_PANEL_POSITION) < 48.0:
 		if not powered:
 			status_message = "PORTA CORTA-FOGO: energia necessária para liberar o painel."
-		elif security_door_open:
+			return
+		if security_door_open:
 			security_door_open = false
 			security_door_body = _add_wall(SECURITY_DOOR_RECT)
 			_emit_noise(SECURITY_PANEL_POSITION, 3.5)
+			_save_progress()
 			status_message = "PORTA CORTA-FOGO FECHADA."
 		else:
 			security_door_open = true
 			if is_instance_valid(security_door_body):
 				security_door_body.queue_free()
 			_emit_noise(SECURITY_PANEL_POSITION, 3.5)
+			_save_progress()
 			status_message = "PORTA CORTA-FOGO ABERTA. O ruído chamou atenção."
-		_save_progress()
 		return
 
 	if player.global_position.distance_to(SPARK_BREAKER_POSITION) < 46.0:
 		if not powered:
 			status_message = "DISJUNTOR AUXILIAR: restaure a energia primeiro."
-		elif spark_disabled:
+			return
+		if spark_disabled:
 			status_message = "O circuito da Faísca já está isolado."
-		else:
-			spark_disabled = true
-			spark_state = 0
-			spark_state_time = 0.0
-			faisca_visual.call("set_state", 0)
-			_emit_noise(SPARK_BREAKER_POSITION, 3.5)
-			status_message = "CIRCUITO ISOLADO. A Faísca Errante foi neutralizada."
+			return
+		spark_disabled = true
+		spark_state = 0
+		spark_state_time = 0.0
+		faisca_visual.call("set_state", 0)
+		_emit_noise(SPARK_BREAKER_POSITION, 3.5)
 		_save_progress()
+		status_message = "CIRCUITO ISOLADO. A Faísca Errante foi neutralizada."
 		return
 
 	if player.global_position.distance_to(CHECKPOINT_POSITION) < 38.0:
