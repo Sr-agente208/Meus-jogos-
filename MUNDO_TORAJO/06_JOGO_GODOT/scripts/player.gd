@@ -12,15 +12,15 @@ var animation_clock := 0.0
 var touch_directions: Dictionary = {}
 
 func _physics_process(delta: float) -> void:
-	var direction := Vector2.ZERO
+	var direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 
-	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
+	if Input.is_key_pressed(KEY_A):
 		direction.x -= 1.0
-	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
+	if Input.is_key_pressed(KEY_D):
 		direction.x += 1.0
-	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
+	if Input.is_key_pressed(KEY_W):
 		direction.y -= 1.0
-	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
+	if Input.is_key_pressed(KEY_S):
 		direction.y += 1.0
 	for touch_direction in touch_directions.keys():
 		if touch_directions[touch_direction]:
