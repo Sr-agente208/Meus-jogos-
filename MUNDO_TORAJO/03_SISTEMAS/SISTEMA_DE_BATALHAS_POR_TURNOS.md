@@ -125,7 +125,7 @@ O jogador não deve matar necessariamente a entidade. O objetivo pode ser interr
 - Indicadores por texto e símbolo, não apenas por cor.
 - Mensagens importantes podem ser revistas no registro de batalha.
 
-## 13. Diferença entre chefe e inimigo comum
+## 12. Diferença entre chefe e inimigo comum
 
 O sistema por turnos é reservado aos quatro confrontos de chefe. Inimigos comuns usam confrontos de campo integrados à exploração top-down: perseguição, varredura, controle de território, imitação ou engano ambiental. Eles não abrem a arena lateral e não são versões menores dos chefes.
 
@@ -153,7 +153,7 @@ A arena usa teclado (1–4) e gamepad (A/X/B/Y). O comando não é aceito fora d
 
 Cada inimigo comum precisa de território, sinal de preparação, padrão, contrajogo e condição de saída próprios. Não compartilhar o mesmo comportamento mudando apenas velocidade ou aparência.
 
-## 12. Critérios de aceite
+## 13. Critérios de aceite
 - [ ] A transição entre exploração e batalha funciona sem recarregar a página.
 - [ ] Todos os comandos têm descrição contextual.
 - [ ] O chefe telegrava ações e mudanças de fase.
