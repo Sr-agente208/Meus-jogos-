@@ -1,6 +1,6 @@
 # Controles e acessibilidade — Godot 2D
 
-**Status:** especificação para implementação futura no projeto principal.
+**Status:** teclado implementado; primeiro conjunto de controles touch integrado ao protótipo Godot, aguardando validação em dispositivo real.
 
 ## Objetivo
 Permitir que ALGORTHOMUS.EXE seja jogado em PC e dispositivos móveis, mantendo comandos consistentes e acessíveis. A exploração e as batalhas permanecem inteiramente 2D.
@@ -13,9 +13,10 @@ Permitir que ALGORTHOMUS.EXE seja jogado em PC e dispositivos móveis, mantendo 
 - Menu de batalha: setas para navegar, Enter para selecionar, Esc para voltar.
 
 ## Touch
-- Direcional virtual com quatro direções e diagonais.
-- Botão de interação separado do direcional.
+- Direcional virtual com quatro direções; diagonais podem ser combinadas pressionando duas direções simultaneamente.
+- Botão de interação separado do direcional; botão de arquivo e botão para fechar painéis.
 - Botões grandes o suficiente para uso confortável.
+- Teclado numérico virtual (2, 0, 8), apagar e confirmar para o terminal do Capítulo 1.
 - Suporte a toque simultâneo sem deixar movimento preso.
 - Interface reorganizada para retrato e paisagem.
 - Não depender de vibração ou sensores do aparelho.
@@ -36,6 +37,8 @@ Permitir que ALGORTHOMUS.EXE seja jogado em PC e dispositivos móveis, mantendo 
 ## Critérios de aceite
 - [ ] Exploração pode ser concluída por teclado.
 - [ ] Interações podem ser concluídas por touch.
+- [ ] Confirmar direcional simultâneo e liberação de todos os botões em Android.
+- [ ] Confirmar teclado numérico virtual no terminal em Android.
 - [ ] Menus e batalhas podem ser navegados por teclado.
 - [ ] Controles físicos são reconhecidos quando disponíveis.
 - [ ] Perda de foco limpa entradas pressionadas.
