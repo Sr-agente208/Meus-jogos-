@@ -66,3 +66,7 @@ Nenhum bloqueio de progressão, perda de save, pista obrigatória inacessível o
 - [ ] Confirmar que abrir/fechar a porta atualiza a colisão e emite ruído investigável.
 - [ ] Confirmar que o estado da porta corta-fogo permanece correto após salvar, carregar e reiniciar a demonstração.
 - [ ] Confirmar que o Vigia respeita a porta corta-fogo fechada tanto na visão quanto no deslocamento.
+
+- [ ] Confirmar que o disjuntor auxiliar só pode ser usado após restaurar a energia.
+- [ ] Confirmar que ativar o disjuntor interrompe o ciclo danoso da Faísca, atualiza o HUD e persiste no save.
+- [ ] Confirmar que tentar usar novamente o disjuntor já ativado não altera o progresso nem gera erro.
