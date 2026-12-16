@@ -12,8 +12,8 @@
 4. Abra o projeto e pressione **F6** para testar a cena atual ou **F5** para executar o projeto.
 
 ## Controles atuais
-- WASD ou setas: mover.
-- E: interagir com terminal, registros, checkpoint, esconderijos e painel da porta corta-fogo; confirmar a sequência do terminal.
+- WASD ou setas: mover no PC. Em dispositivos com tela sensível ao toque, o direcional virtual aparece automaticamente.
+- E: interagir com terminal, registros, checkpoint, esconderijos e painéis; confirmar a sequência do terminal. No touch, use o botão E e o teclado numérico virtual.
 - J: abrir/fechar o arquivo de registros coletados.
 - F5: salvar progresso manualmente em arquivo local.
 - F9: carregar o último salvamento local.
@@ -29,6 +29,7 @@
 - Movimento 2D com colisão.
 - Movimento 2D com colisão e animação procedural provisória do protagonista (oscilação leve ao andar e direção do olhar).
 - Sala inicial esquemática com terminal 208, registros, checkpoint, dois esconderijos funcionais, porta corta-fogo interativa e disjuntor auxiliar para neutralizar a Faísca; Vigia com patrulha, investigação de ruídos, perseguição, busca e retorno; Faísca com repouso, aviso, pulso e recuperação.
+- Controles touch dinâmicos com direcional, interação, arquivo e teclado numérico do terminal; são exibidos automaticamente em dispositivos touchscreen.
 - Estrutura separada para cenas e scripts.
 - Vigia de Serviço e Faísca Errante agora possuem cenas e scripts visuais independentes (`scenes/vigia.tscn`, `scenes/faisca.tscn`), instanciados pela cena principal; a lógica de encontro permanece coordenada pelo protótipo do capítulo.
 
