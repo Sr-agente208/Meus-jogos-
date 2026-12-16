@@ -95,15 +95,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.keycode == KEY_ESCAPE:
 		if terminal_open:
 			terminal_open = false
-			player.set_physics_process(true)
+			player.set_physics_process(hidden_spot_index < 0)
 		elif journal_open:
 			journal_open = false
-			player.set_physics_process(true)
+			player.set_physics_process(hidden_spot_index < 0)
 		return
 
 	if event.keycode == KEY_J and not terminal_open:
 		journal_open = not journal_open
-		player.set_physics_process(not journal_open)
+		player.set_physics_process(not journal_open and hidden_spot_index < 0)
 		return
 
 	if event.keycode == KEY_F5 and not terminal_open:
@@ -230,12 +230,16 @@ func _vigia_can_see_player() -> bool:
 	for wall in wall_rects:
 		if wall.intersects_segment(entity_position, player.global_position):
 			return false
+	if not security_door_open and SECURITY_DOOR_RECT.intersects_segment(entity_position, player.global_position):
+		return false
 	return true
 
 func _vigia_position_blocked(point: Vector2) -> bool:
 	for wall in wall_rects:
 		if wall.grow(15.0).has_point(point):
 			return true
+	if not security_door_open and SECURITY_DOOR_RECT.grow(15.0).has_point(point):
+		return true
 	return false
 
 func _emit_noise(at_position: Vector2, duration: float = 2.5) -> void:
