@@ -7,7 +7,7 @@ Permitir que ALGORTHOMUS.EXE seja jogado em PC e dispositivos móveis, mantendo 
 
 ## Teclado
 - WASD e setas: movimentação.
-- E ou Enter: interagir/confirmar, conforme o contexto.
+- E ou Enter: interagir/confirmar, conforme o contexto; entrar/sair de esconderijos e operar o painel da porta corta-fogo.
 - Esc: voltar/fechar painel.
 - R: reiniciar apenas em protótipos de desenvolvimento; não será atalho de reinício na versão final sem confirmação.
 - Menu de batalha: setas para navegar, Enter para selecionar, Esc para voltar.
