@@ -12,6 +12,7 @@ const SPARK_BREAKER_POSITION := Vector2(720, 330)
 const HIDE_SPOTS := [Rect2(270, 405, 42, 42), Rect2(700, 395, 42, 42)]
 const VIGIA_SCENE: PackedScene = preload("res://scenes/vigia.tscn")
 const FAISCA_SCENE: PackedScene = preload("res://scenes/faisca.tscn")
+const TOUCH_CONTROLS_SCRIPT = preload("res://scripts/touch_controls.gd")
 
 @onready var player: CharacterBody2D = $Player
 
@@ -22,6 +23,7 @@ var spark_disabled := false
 var hidden_spot_index := -1
 var vigia_visual: Node2D
 var faisca_visual: Node2D
+var touch_controls: Node
 
 var wall_rects: Array[Rect2] = [
 	Rect2(0, 0, 960, 24),
@@ -71,6 +73,15 @@ func _ready() -> void:
 	faisca_visual = FAISCA_SCENE.instantiate() as Node2D
 	faisca_visual.position = SPARK_RECT.position
 	add_child(faisca_visual)
+	touch_controls = TOUCH_CONTROLS_SCRIPT.new()
+	add_child(touch_controls)
+	touch_controls.configure(player)
+	touch_controls.interact_pressed.connect(_on_touch_interact)
+	touch_controls.submit_pressed.connect(_on_touch_submit)
+	touch_controls.digit_pressed.connect(_on_touch_digit)
+	touch_controls.backspace_pressed.connect(_on_touch_backspace)
+	touch_controls.journal_pressed.connect(_on_touch_journal)
+	touch_controls.close_pressed.connect(_on_touch_close)
 	queue_redraw()
 
 func _create_colliders() -> void:
@@ -97,14 +108,17 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.keycode == KEY_ESCAPE:
 		if terminal_open:
 			terminal_open = false
+			player.clear_touch_directions()
 			player.set_physics_process(hidden_spot_index < 0)
 		elif journal_open:
 			journal_open = false
+			player.clear_touch_directions()
 			player.set_physics_process(hidden_spot_index < 0)
 		return
 
 	if event.keycode == KEY_J and not terminal_open:
 		journal_open = not journal_open
+		player.clear_touch_directions()
 		player.set_physics_process(not journal_open and hidden_spot_index < 0)
 		return
 
@@ -144,6 +158,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_reset_demo()
 
 func _process(delta: float) -> void:
+	if is_instance_valid(touch_controls):
+		touch_controls.call("set_terminal_mode", terminal_open)
 	if finished:
 		queue_redraw()
 		return
@@ -162,6 +178,46 @@ func _process(delta: float) -> void:
 		finished = true
 		status_message = "CONEXÃO LOCAL: 02 USUÁRIOS — FIM DO PROTÓTIPO."
 
+	queue_redraw()
+
+func _on_touch_interact() -> void:
+	if finished:
+		return
+	if terminal_open:
+		_submit_terminal()
+	else:
+		_interact()
+
+func _on_touch_submit() -> void:
+	if terminal_open:
+		_submit_terminal()
+
+func _on_touch_digit(value: String) -> void:
+	if terminal_open and terminal_input.length() < 3:
+		terminal_input += value
+		status_message = "Sequência: " + terminal_input + "  |  OK: confirmar"
+		queue_redraw()
+
+func _on_touch_backspace() -> void:
+	if terminal_open:
+		terminal_input = terminal_input.left(maxi(0, terminal_input.length() - 1))
+		queue_redraw()
+
+func _on_touch_journal() -> void:
+	if terminal_open:
+		return
+	journal_open = not journal_open
+	player.clear_touch_directions()
+	player.set_physics_process(not journal_open and hidden_spot_index < 0)
+	queue_redraw()
+
+func _on_touch_close() -> void:
+	if terminal_open:
+		terminal_open = false
+	elif journal_open:
+		journal_open = false
+	player.clear_touch_directions()
+	player.set_physics_process(not terminal_open and not journal_open and hidden_spot_index < 0)
 	queue_redraw()
 
 func _update_vigia(delta: float) -> void:
@@ -348,6 +404,7 @@ func _interact() -> void:
 
 	if not terminal_solved and player.global_position.distance_to(TERMINAL_POSITION) < 58.0:
 		terminal_open = true
+		player.clear_touch_directions()
 		player.set_physics_process(false)
 		terminal_input = ""
 		status_message = "TERMINAL: digite 208 e pressione E para confirmar."
@@ -424,6 +481,7 @@ func _load_progress() -> void:
 	checkpoint_position = Vector2(data.get_value("progress", "checkpoint_x", PLAYER_START.x), data.get_value("progress", "checkpoint_y", PLAYER_START.y))
 	terminal_open = false
 	journal_open = false
+	player.clear_touch_directions()
 	hidden_spot_index = -1
 	player.set_physics_process(true)
 	if security_door_open and is_instance_valid(security_door_body):
