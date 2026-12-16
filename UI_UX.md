@@ -291,3 +291,20 @@ Antes de considerar a interface pronta, verificar:
 - A leitura funciona em tensão e movimento?
 
 Se a resposta for sim, a interface está cumprindo o papel dela.
+
+
+## Seleção de capítulo e perfil de sinal
+
+A navegação de início deve seguir esta ordem: **Iniciar → Selecionar capítulo → Definir estabilidade do sinal → Confirmar → Jogar**. **Continuar** retoma diretamente o save atual e não abre as seleções.
+
+A tela de capítulos mostra os quatro capítulos, com capítulos ainda não liberados visíveis e identificados como **SINAL NÃO REGISTRADO**. O capítulo 1 começa liberado; cada capítulo seguinte é liberado ao concluir o anterior.
+
+Depois de escolher um capítulo liberado, apresentar três perfis temáticos:
+
+- **SINAL ESTÁVEL** — mais margem para recuperação, ameaças menos punitivas e pistas contextuais mais presentes.
+- **SINAL OSCILANTE** — balanceamento padrão recomendado.
+- **SINAL CRÍTICO** — maior pressão e menor margem para erro, sem retirar pistas obrigatórias nem tornar ataques impossíveis de ler.
+
+Não usar Fácil/Normal/Difícil como nomes principais. Os três perfis preservam a narrativa e a lógica dos puzzles. Todos mantêm tempo suficiente para ler e escolher comandos nas batalhas.
+
+Replay de capítulo usa um ramo/slot separado para não sobrescrever a campanha principal. A especificação completa está em [Seleção de capítulo e perfil de sinal](MUNDO_TORAJO/06_JOGO_GODOT/SELECAO_DE_CAPITULO_E_PERFIL_DE_SINAL.md).
